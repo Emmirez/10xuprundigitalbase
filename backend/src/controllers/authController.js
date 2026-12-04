@@ -1,3 +1,8 @@
+// Real visitor IP behind Render's proxy (first address in X-Forwarded-For)
+const clientIp = (req) =>
+  String(req.headers["x-forwarded-for"] || "")
+    .split(",")[0]
+    .trim() || req.ip;
 import crypto from "crypto";
 import User from "../models/UserModel.js";
 import {
@@ -227,7 +232,7 @@ export const login = async (req, res) => {
       $set: {
         refreshTokens: recentTokens,
         lastLoginAt: new Date(),
-        lastLoginIp: req.ip,
+      lastLoginIp: clientIp(req), 
       },
     }).catch((err) =>
       console.error("[login] Failed to update tokens:", err.message),
@@ -239,8 +244,8 @@ export const login = async (req, res) => {
       user._id,
       "security",
       "New Login Detected",
-      `A new login was detected from IP: ${req.ip || "Unknown location"}. If this wasn't you, please secure your account immediately.`,
-      { ip: req.ip, loginTime: new Date() },
+      `A new login was detected from IP: ${clientIp(req) || "Unknown location"}. If this wasn't you, please secure your account immediately.`,
+      { ip: clientIp(req), loginTime: new Date() },
       "/security",
     );
 

@@ -638,8 +638,8 @@ export default function DashboardNav() {
                           padding: 0,
                         }}
                       >
-                        <CheckCheck style={{ width: 11, height: 11 }} /> All
-                        {t("all_read")}
+                      <CheckCheck style={{ width: 11, height: 11 }} />
+                        {t("mark_all_read")}
                       </button>
                     )}
                     <button
