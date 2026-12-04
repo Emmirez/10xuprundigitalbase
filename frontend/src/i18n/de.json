@@ -2651,5 +2651,12 @@
   "pay_with": "Bezahlen mit",
   "pay_will_use": "{{amount}} werden verwendet",
   "pay_not_enough": "Nicht genug {{coin}} – wählen Sie eine andere Währung oder einen kleineren Betrag",
-  "pay_paid_back_usdt": "Gewinne und Erträge werden in der Währung ausgezahlt, mit der Sie bezahlen"
+  "pay_paid_back_usdt": "Gewinne und Erträge werden in der Währung ausgezahlt, mit der Sie bezahlen",
+  "profile_photo_change": "Foto ändern",
+  "profile_photo_remove": "Entfernen",
+  "profile_photo_uploading": "Wird hochgeladen…",
+  "profile_photo_updated": "Profilfoto aktualisiert",
+  "profile_photo_removed": "Profilfoto entfernt",
+  "profile_photo_failed": "Foto konnte nicht hochgeladen werden. Bitte ein anderes Bild versuchen.",
+  "profile_photo_too_big": "Das Bild darf höchstens 5 MB groß sein"
 }

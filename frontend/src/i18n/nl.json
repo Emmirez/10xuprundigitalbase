@@ -2651,5 +2651,12 @@
   "pay_with": "Betalen met",
   "pay_will_use": "{{amount}} wordt gebruikt",
   "pay_not_enough": "Niet genoeg {{coin}} — kies een andere munt of verlaag het bedrag",
-  "pay_paid_back_usdt": "Winsten en rendementen worden uitbetaald in de munt waarmee je betaalt"
+  "pay_paid_back_usdt": "Winsten en rendementen worden uitbetaald in de munt waarmee je betaalt",
+  "profile_photo_change": "Foto wijzigen",
+  "profile_photo_remove": "Verwijderen",
+  "profile_photo_uploading": "Uploaden…",
+  "profile_photo_updated": "Profielfoto bijgewerkt",
+  "profile_photo_removed": "Profielfoto verwijderd",
+  "profile_photo_failed": "Foto kon niet worden geüpload. Probeer een andere afbeelding.",
+  "profile_photo_too_big": "Afbeelding mag maximaal 5 MB zijn"
 }

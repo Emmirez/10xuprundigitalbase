@@ -836,13 +836,18 @@ export default function DashboardNav() {
                     width: 28,
                     height: 28,
                     borderRadius: "50%",
-                    background: "rgba(245,158,11,0.2)",
+                     background: "rgba(245,158,11,0.2)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
+                    overflow: "hidden",
                   }}
                 >
-                  <User style={{ width: 13, height: 13, color: "#f59e0b" }} />
+                  {user?.avatar ? (
+                    <img src={user.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  ) : (
+                    <User style={{ width: 13, height: 13, color: "#f59e0b" }} />
+                  )}
                 </div>
                 {/* Small dropdown indicator */}
                 <div
@@ -912,13 +917,18 @@ export default function DashboardNav() {
                         background: "rgba(245,158,11,0.2)",
                         display: "flex",
                         alignItems: "center",
-                        justifyContent: "center",
+                                 justifyContent: "center",
                         flexShrink: 0,
+                        overflow: "hidden",
                       }}
                     >
-                      <User
-                        style={{ width: 14, height: 14, color: "#f59e0b" }}
-                      />
+                      {user?.avatar ? (
+                        <img src={user.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      ) : (
+                        <User
+                          style={{ width: 14, height: 14, color: "#f59e0b" }}
+                        />
+                      )}
                     </div>
                     <div>
                       <div
@@ -1190,9 +1200,14 @@ export default function DashboardNav() {
               alignItems: "center",
               justifyContent: "center",
               flexShrink: 0,
+              overflow: "hidden",
             }}
           >
-            <User style={{ width: 16, height: 16, color: "#020617" }} />
+            {user?.avatar ? (
+              <img src={user.avatar} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <User style={{ width: 16, height: 16, color: "#020617" }} />
+            )}
           </div>
           <div style={{ minWidth: 0 }}>
             <div

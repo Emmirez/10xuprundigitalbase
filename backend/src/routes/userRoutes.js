@@ -15,6 +15,31 @@ router.use(protect);
 
 router.get("/me", userController.getMyProfile);
 router.patch("/me", userController.updateMyProfile);
+
+// Profile photo — images only, max 5MB
+const avatarUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter(req, file, cb) {
+    if (!file.mimetype.startsWith("image/"))
+      return cb(new Error("Only image files are allowed"));
+    cb(null, true);
+  },
+}).single("avatar");
+router.post(
+  "/me/avatar",
+  (req, res, next) =>
+    avatarUpload(req, res, (err) => {
+      if (!err) return next();
+      const message =
+        err.code === "LIMIT_FILE_SIZE"
+          ? "Image must be 5MB or smaller"
+          : err.message;
+      return res.status(400).json({ success: false, message });
+    }),
+  userController.uploadAvatar,
+);
+router.delete("/me/avatar", userController.removeAvatar);
 router.get("/dashboard", userController.getDashboardStats);
 router.get("/trades", userController.getMyTrades);
 router.get("/transactions", userController.getMyTransactions);

@@ -2651,6 +2651,13 @@
   "pay_with": "Betaal met",
   "pay_will_use": "{{amount}} sal gebruik word",
   "pay_not_enough": "Nie genoeg {{coin}} nie — kies 'n ander munt of verlaag die bedrag",
-  "pay_paid_back_usdt": "Winste en opbrengste word terugbetaal in die munt waarmee jy betaal"
+  "pay_paid_back_usdt": "Winste en opbrengste word terugbetaal in die munt waarmee jy betaal",
+  "profile_photo_change": "Verander foto",
+  "profile_photo_remove": "Verwyder",
+  "profile_photo_uploading": "Laai op…",
+  "profile_photo_updated": "Profielfoto opgedateer",
+  "profile_photo_removed": "Profielfoto verwyder",
+  "profile_photo_failed": "Kon nie die foto oplaai nie. Probeer 'n ander prent.",
+  "profile_photo_too_big": "Prent moet 5 MB of kleiner wees"
   
 }

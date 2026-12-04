@@ -2651,6 +2651,13 @@
   "pay_with": "Şununla öde",
   "pay_will_use": "{{amount}} kullanılacak",
   "pay_not_enough": "Yeterli {{coin}} yok — başka bir coin seçin veya tutarı düşürün",
-  "pay_paid_back_usdt": "Kârlar ve getiriler ödediğiniz coin ile geri ödenir"
+  "pay_paid_back_usdt": "Kârlar ve getiriler ödediğiniz coin ile geri ödenir",
+  "profile_photo_change": "Fotoğrafı değiştir",
+  "profile_photo_remove": "Kaldır",
+  "profile_photo_uploading": "Yükleniyor…",
+  "profile_photo_updated": "Profil fotoğrafı güncellendi",
+  "profile_photo_removed": "Profil fotoğrafı kaldırıldı",
+  "profile_photo_failed": "Fotoğraf yüklenemedi. Lütfen başka bir görsel deneyin.",
+  "profile_photo_too_big": "Görsel en fazla 5 MB olmalıdır"
   
 }

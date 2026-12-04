@@ -383,3 +383,43 @@ export const submitKYC = async (req, res) => {
     return errorResponse(res, 500, "Server error: " + err.message);
   }
 };
+
+
+// POST /api/users/me/avatar  (multipart, field "avatar")
+export const uploadAvatar = async (req, res) => {
+  try {
+    if (!req.file) return errorResponse(res, 400, "Choose an image to upload");
+    const url = await uploadBuffer(req.file.buffer, req.file.mimetype, "avatars");
+    // Square crop around the face at 300px — small and fast to load
+    const avatar = url.replace(
+      "/upload/",
+      "/upload/c_fill,g_face,w_300,h_300,q_auto,f_auto/",
+    );
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { avatar },
+      { returnDocument: "after" },
+    );
+    return successResponse(res, 200, "Profile photo updated", {
+      user: user.toSafeObject(),
+    });
+  } catch (err) {
+    return errorResponse(res, 500, err.message);
+  }
+};
+
+// DELETE /api/users/me/avatar
+export const removeAvatar = async (req, res) => {
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user._id,
+      { avatar: "" },
+      { returnDocument: "after" },
+    );
+    return successResponse(res, 200, "Profile photo removed", {
+      user: user.toSafeObject(),
+    });
+  } catch (err) {
+    return errorResponse(res, 500, err.message);
+  }
+};

@@ -2651,5 +2651,12 @@
   "pay_with": "支払い方法",
   "pay_will_use": "{{amount}} を使用します",
   "pay_not_enough": "{{coin}} が不足しています — 別のコインを選ぶか金額を減らしてください",
-  "pay_paid_back_usdt": "利益とリターンは支払いに使ったコインで返されます"
+  "pay_paid_back_usdt": "利益とリターンは支払いに使ったコインで返されます",
+  "profile_photo_change": "写真を変更",
+  "profile_photo_remove": "削除",
+  "profile_photo_uploading": "アップロード中…",
+  "profile_photo_updated": "プロフィール写真を更新しました",
+  "profile_photo_removed": "プロフィール写真を削除しました",
+  "profile_photo_failed": "写真をアップロードできませんでした。別の画像をお試しください。",
+  "profile_photo_too_big": "画像は5MB以下にしてください"
 }

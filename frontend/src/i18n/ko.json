@@ -2651,5 +2651,12 @@
   "pay_with": "결제 수단",
   "pay_will_use": "{{amount}}이(가) 사용됩니다",
   "pay_not_enough": "{{coin}} 잔액 부족 — 다른 코인을 선택하거나 금액을 줄이세요",
-  "pay_paid_back_usdt": "수익과 리턴은 결제한 코인으로 지급됩니다"
+  "pay_paid_back_usdt": "수익과 리턴은 결제한 코인으로 지급됩니다",
+  "profile_photo_change": "사진 변경",
+  "profile_photo_remove": "삭제",
+  "profile_photo_uploading": "업로드 중…",
+  "profile_photo_updated": "프로필 사진이 업데이트되었습니다",
+  "profile_photo_removed": "프로필 사진이 삭제되었습니다",
+  "profile_photo_failed": "사진을 업로드할 수 없습니다. 다른 이미지를 시도해 주세요.",
+  "profile_photo_too_big": "이미지는 5MB 이하여야 합니다"
 }

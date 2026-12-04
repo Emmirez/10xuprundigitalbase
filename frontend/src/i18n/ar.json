@@ -2651,5 +2651,12 @@
   "pay_with": "الدفع بواسطة",
   "pay_will_use": "سيتم استخدام {{amount}}",
   "pay_not_enough": "رصيد {{coin}} غير كافٍ — اختر عملة أخرى أو قلّل المبلغ",
-  "pay_paid_back_usdt": "تُدفع الأرباح والعوائد بنفس العملة التي تدفع بها"
+  "pay_paid_back_usdt": "تُدفع الأرباح والعوائد بنفس العملة التي تدفع بها",
+    "profile_photo_change": "تغيير الصورة",
+  "profile_photo_remove": "إزالة",
+  "profile_photo_uploading": "جارٍ الرفع…",
+  "profile_photo_updated": "تم تحديث صورة الملف الشخصي",
+  "profile_photo_removed": "تمت إزالة صورة الملف الشخصي",
+  "profile_photo_failed": "تعذّر رفع الصورة. جرّب صورة أخرى.",
+  "profile_photo_too_big": "يجب ألا يتجاوز حجم الصورة 5 ميغابايت"
 }

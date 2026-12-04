@@ -2651,5 +2651,12 @@
   "pay_with": "इससे भुगतान करें",
   "pay_will_use": "{{amount}} उपयोग होगा",
   "pay_not_enough": "{{coin}} पर्याप्त नहीं — दूसरा कॉइन चुनें या राशि कम करें",
-  "pay_paid_back_usdt": "लाभ और रिटर्न उसी कॉइन में लौटाए जाते हैं जिससे आप भुगतान करते हैं"
+  "pay_paid_back_usdt": "लाभ और रिटर्न उसी कॉइन में लौटाए जाते हैं जिससे आप भुगतान करते हैं",
+  "profile_photo_change": "फ़ोटो बदलें",
+  "profile_photo_remove": "हटाएँ",
+  "profile_photo_uploading": "अपलोड हो रहा है…",
+  "profile_photo_updated": "प्रोफ़ाइल फ़ोटो अपडेट हुई",
+  "profile_photo_removed": "प्रोफ़ाइल फ़ोटो हटाई गई",
+  "profile_photo_failed": "फ़ोटो अपलोड नहीं हो सकी। कोई दूसरी इमेज आज़माएँ।",
+  "profile_photo_too_big": "इमेज 5MB या उससे छोटी होनी चाहिए"
 }

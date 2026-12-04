@@ -2651,5 +2651,12 @@
   "pay_with": "Pay with",
   "pay_will_use": "{{amount}} will be used",
   "pay_not_enough": "Not enough {{coin}} — choose another coin or lower the amount",
-  "pay_paid_back_usdt": "Profits and returns are paid back in the coin you pay with"
+  "pay_paid_back_usdt": "Profits and returns are paid back in the coin you pay with",
+  "profile_photo_change": "Change photo",
+  "profile_photo_remove": "Remove",
+  "profile_photo_uploading": "Uploading…",
+  "profile_photo_updated": "Profile photo updated",
+  "profile_photo_removed": "Profile photo removed",
+  "profile_photo_failed": "Could not upload the photo. Please try another image.",
+  "profile_photo_too_big": "Image must be 5MB or smaller"
 }

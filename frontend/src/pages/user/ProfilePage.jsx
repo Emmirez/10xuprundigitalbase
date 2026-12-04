@@ -212,6 +212,10 @@ export default function ProfilePage() {
   );
 
   const [saving, setSaving] = useState(false);
+  // Profile photo
+  const avatarInput = useRef(null);
+  const [avatarBusy, setAvatarBusy] = useState(false);
+  const [avatarMsg, setAvatarMsg] = useState(null); // { text, type }
   const [savingPw, setSavingPw] = useState(false);
   const [success, setSuccess] = useState(false);
   const [successPw, setSuccessPw] = useState(false);
@@ -266,6 +270,52 @@ export default function ProfilePage() {
       setError(err.response?.data?.message || t("failed_to_save_profile"));
     } finally {
       setSaving(false);
+    }
+  };
+
+  const showAvatarMsg = (text, type = "success") => {
+    setAvatarMsg({ text, type });
+    setTimeout(() => setAvatarMsg(null), 3500);
+  };
+
+  const handleAvatarPick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // allow picking the same file again
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showAvatarMsg(t("profile_photo_failed"), "error");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showAvatarMsg(t("profile_photo_too_big"), "error");
+      return;
+    }
+    setAvatarBusy(true);
+    try {
+      const fd = new FormData();
+      fd.append("avatar", file);
+      const res = await api.post("/users/me/avatar", fd, {
+        headers: { "Content-Type": "multipart/form-data" },
+      });
+      if (res.data?.data?.user) updateUser(res.data.data.user);
+      showAvatarMsg(t("profile_photo_updated"));
+    } catch (err) {
+      showAvatarMsg(err.response?.data?.message || t("profile_photo_failed"), "error");
+    } finally {
+      setAvatarBusy(false);
+    }
+  };
+
+  const handleAvatarRemove = async () => {
+    setAvatarBusy(true);
+    try {
+      const res = await api.delete("/users/me/avatar");
+      if (res.data?.data?.user) updateUser(res.data.data.user);
+      showAvatarMsg(t("profile_photo_removed"));
+    } catch (err) {
+      showAvatarMsg(err.response?.data?.message || t("profile_photo_failed"), "error");
+    } finally {
+      setAvatarBusy(false);
     }
   };
 
@@ -450,7 +500,15 @@ export default function ProfilePage() {
             }}
           >
             <div style={{ position: "relative", flexShrink: 0 }}>
+              <input
+                ref={avatarInput}
+                type="file"
+                accept="image/*"
+                onChange={handleAvatarPick}
+                style={{ display: "none" }}
+              />
               <div
+                onClick={() => !avatarBusy && avatarInput.current?.click()}
                 style={{
                   width: 72,
                   height: 72,
@@ -462,28 +520,65 @@ export default function ProfilePage() {
                   fontSize: "1.5rem",
                   fontWeight: 800,
                   color: "#020617",
+                  overflow: "hidden",
+                  position: "relative",
+                  cursor: avatarBusy ? "wait" : "pointer",
                 }}
               >
-                {initials}
+                {user?.avatar ? (
+                  <img
+                    src={user.avatar}
+                    alt=""
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                ) : (
+                  initials
+                )}
+                {avatarBusy && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      background: "rgba(2,6,23,0.55)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    <Loader
+                      style={{
+                        width: 20,
+                        height: 20,
+                        color: "#f59e0b",
+                        animation: "spin 1s linear infinite",
+                      }}
+                    />
+                  </div>
+                )}
               </div>
-              <div
+              <button
+                type="button"
+                onClick={() => avatarInput.current?.click()}
+                disabled={avatarBusy}
+                title={t("profile_photo_change")}
                 style={{
                   position: "absolute",
-                  bottom: 0,
-                  right: 0,
-                  width: 24,
-                  height: 24,
+                  bottom: -2,
+                  right: -2,
+                  width: 28,
+                  height: 28,
                   borderRadius: "50%",
                   background: "#f59e0b",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  cursor: "pointer",
-                  border: `2px solid ${cardBg}`,
+                  cursor: avatarBusy ? "wait" : "pointer",
+                  border: `2px solid ${darkMode ? "#0f172a" : "#ffffff"}`,
+                  padding: 0,
                 }}
               >
-                <Camera style={{ width: 11, height: 11, color: "#020617" }} />
-              </div>
+                <Camera style={{ width: 13, height: 13, color: "#020617" }} />
+              </button>
             </div>
             <div>
               <div
@@ -509,6 +604,60 @@ export default function ProfilePage() {
                   {user?.role?.toUpperCase() || "USER"}
                 </span>
               </div>
+              <div
+                style={{
+                  marginTop: 8,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  flexWrap: "wrap",
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => avatarInput.current?.click()}
+                  disabled={avatarBusy}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    color: "#f59e0b",
+                    fontSize: "0.75rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  {avatarBusy ? t("profile_photo_uploading") : t("profile_photo_change")}
+                </button>
+                {user?.avatar && !avatarBusy && (
+                  <button
+                    type="button"
+                    onClick={handleAvatarRemove}
+                    style={{
+                      background: "none",
+                      border: "none",
+                      padding: 0,
+                      color: "#f87171",
+                      fontSize: "0.75rem",
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    {t("profile_photo_remove")}
+                  </button>
+                )}
+              </div>
+              {avatarMsg && (
+                <div
+                  style={{
+                    marginTop: 6,
+                    fontSize: "0.72rem",
+                    color: avatarMsg.type === "error" ? "#f87171" : "#34d399",
+                  }}
+                >
+                  {avatarMsg.text}
+                </div>
+              )}
             </div>
           </div>
 

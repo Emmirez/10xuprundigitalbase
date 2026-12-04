@@ -2651,5 +2651,12 @@
   "pay_with": "Payer avec",
   "pay_will_use": "{{amount}} sera utilisé",
   "pay_not_enough": "Pas assez de {{coin}} — choisissez une autre crypto ou réduisez le montant",
-   "pay_paid_back_usdt": "Les gains et rendements sont versés dans la crypto utilisée pour payer"
+  "pay_paid_back_usdt": "Les gains et rendements sont versés dans la crypto utilisée pour payer",
+  "profile_photo_change": "Changer la photo",
+  "profile_photo_remove": "Supprimer",
+  "profile_photo_uploading": "Envoi…",
+  "profile_photo_updated": "Photo de profil mise à jour",
+  "profile_photo_removed": "Photo de profil supprimée",
+  "profile_photo_failed": "Impossible d'envoyer la photo. Essayez une autre image.",
+  "profile_photo_too_big": "L'image doit faire 5 Mo maximum"
 }
