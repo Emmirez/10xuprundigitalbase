@@ -70,7 +70,7 @@ export default function Footer(darkMode,) {
                 textDecoration: "none",
               }}
             >
-                          <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="w-10 h-10" style={{ objectFit: "contain", flexShrink: 0 }} /> 
+              <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="w-12 h-12" style={{ objectFit: "contain", flexShrink: 0 }} />
               <span
                 className="font-display font-bold text-xl"
                 style={{ color: "#f1f5f9" }}

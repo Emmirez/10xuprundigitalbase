@@ -432,7 +432,7 @@ export default function DashboardNav() {
         }
         @media (max-width:420px){
           .dash-brand-text{font-size:0.8rem;}
-          .dash-logo{width:30px!important;height:30px!important;}
+          .dash-logo{width:38px!important;height:38px!important;}
         }
         @media (max-width:370px){
           .dash-brand-text{display:none;}
@@ -501,7 +501,7 @@ export default function DashboardNav() {
               className="dash-logo"
               src="/android-chrome-192x192.png"
               alt="10xUprunDigitalBase"
-              style={{ width: 36, height: 36, flexShrink: 0, objectFit: "contain" }}
+              style={{ width: 44, height: 44, flexShrink: 0, objectFit: "contain" }}
             />
                     <span
               className="dash-brand-text"

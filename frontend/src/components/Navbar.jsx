@@ -126,13 +126,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
         .navbar-logo-text{white-space:nowrap;}
         @media (max-width:640px){
           .navbar-logo-text{font-size:1.05rem!important;}
-          .navbar-logo-img{width:36px!important;height:36px!important;}
+                   .navbar-logo-img{width:44px!important;height:44px!important;}
           .navbar-logo-link{gap:4px!important;}
           .navbar-right{gap:6px!important;}
         }
         @media (max-width:420px){
           .navbar-logo-text{font-size:0.88rem!important;}
-          .navbar-logo-img{width:32px!important;height:32px!important;}
+                   .navbar-logo-img{width:40px!important;height:40px!important;} 
         }
         @media (max-width:340px){
           .navbar-logo-text{display:none;}
@@ -151,7 +151,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                           className="navbar-logo-link flex items-center gap-1"     
               style={{ textDecoration: "none", minWidth: 0 }} 
             >
-                       <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="navbar-logo-img w-10 h-10" style={{ objectFit: "contain", flexShrink: 0 }} />
+                       <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="navbar-logo-img w-12 h-12" style={{ objectFit: "contain", flexShrink: 0 }} />
                            <span
                 className="font-bold text-xl navbar-logo-text"
                 style={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 800, letterSpacing: "-0.02em" }}
