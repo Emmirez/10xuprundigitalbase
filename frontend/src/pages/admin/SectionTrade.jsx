@@ -8,6 +8,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import api from "../../services/apiService";
+import PayWithPicker, { usePayPrices } from "../../components/PayWithPicker";
 import { fmtUSD, fmtDate, Badge, Skel, PaginationBar } from "./AdminShared";
 
 const SideBadge = ({ side }) => (
@@ -56,6 +57,7 @@ function AdminOpenTradeModal({
     quantity: "",
     price: "",
     note: "",
+    payWith: "USDT", // coin the user's trade is paid with
   });
   const [saving, setSaving] = useState(false);
   const [users, setUsers] = useState([]);
@@ -137,6 +139,13 @@ function AdminOpenTradeModal({
   const fee = total * 0.001;
   const totalCost = total + fee;
 
+  // USD value of the chosen "Pay with" coin for this user
+  const payPrices = usePayPrices();
+  const payBal = userBalance?.balances?.[form.payWith] || 0;
+  const payAvailUsd =
+    payBal * (payPrices[form.payWith] || (["USDT", "USD"].includes(form.payWith) ? 1 : 0));
+  const payNeeded = form.side === "buy" ? totalCost : total;
+
   const iStyle = {
     width: "100%",
     padding: "9px 11px",
@@ -171,15 +180,11 @@ function AdminOpenTradeModal({
     }
 
     // Check if user has sufficient balance before submitting
-    if (form.side === "buy" && userBalance) {
-      const required = totalCost;
-      const available = userBalance.balances?.available || 0;
-      if (available < required) {
-        setError(
-          `Insufficient funds! Required: $${required.toFixed(2)} USDT, Available: $${available.toFixed(2)} USDT (Total: $${userBalance.balances?.USDT?.toFixed(2) || 0}, Locked: $${userBalance.balances?.locked?.toFixed(2) || 0})`,
-        );
-        return;
-      }
+    if (userBalance && payAvailUsd + 1e-6 < payNeeded) {
+      setError(
+        `Insufficient ${form.payWith}! Required: $${payNeeded.toFixed(2)}, ${form.payWith} available: ≈ $${payAvailUsd.toFixed(2)}`,
+      );
+      return;
     }
 
     setSaving(true);
@@ -416,15 +421,12 @@ function AdminOpenTradeModal({
               <span
                 style={{
                   color:
-                    userBalance.balances?.available < totalCost &&
-                    form.side === "buy"
-                      ? "#f87171"
-                      : "#f59e0b",
+                    payAvailUsd < payNeeded ? "#f87171" : "#f59e0b",
                   fontWeight: 700,
                   fontFamily: "monospace",
                 }}
               >
-                ${userBalance.balances?.available?.toLocaleString() || 0} USDT
+                ≈ ${payAvailUsd.toLocaleString("en-US", { maximumFractionDigits: 2 })} ({form.payWith})
               </span>
             </div>
             <div
@@ -436,11 +438,23 @@ function AdminOpenTradeModal({
             >
               <span style={{ color: muted }}>Total / Locked</span>
               <span style={{ color: muted, fontFamily: "monospace" }}>
-                ${userBalance.balances?.USDT?.toLocaleString() || 0} / $
+                ${(userBalance.balances?.tradable ?? userBalance.balances?.USDT ?? 0).toLocaleString()} / $
                 {userBalance.balances?.locked?.toLocaleString() || 0}
               </span>
             </div>
           </div>
+        )}
+
+        {/* Pay with: which of the user's coins pays for this trade */}
+        {userBalance && (
+          <PayWithPicker
+            value={form.payWith}
+            onChange={(c) => setForm((f) => ({ ...f, payWith: c }))}
+            balances={userBalance.balances}
+            usdNeeded={payNeeded}
+            label="PAY WITH (user's coin)"
+            style={{ marginBottom: 14 }}
+          />
         )}
 
         {[
@@ -633,27 +647,25 @@ function AdminOpenTradeModal({
                   fontFamily: "monospace",
                 }}
               >
-                ${totalCost.toFixed(2)} USDT
+                ${payNeeded.toFixed(2)}
               </span>
             </div>
-            {form.side === "buy" && userBalance && totalCost > 0 && (
+            {userBalance && payNeeded > 0 && (
               <div
                 style={{
                   marginTop: 6,
                   paddingTop: 4,
                   fontSize: "0.65rem",
                   color:
-                    userBalance.balances?.available >= totalCost
-                      ? "#34d399"
-                      : "#f87171",
+                    payAvailUsd >= payNeeded ? "#34d399" : "#f87171",
                 }}
               >
-                {userBalance.balances?.available >= totalCost ? (
-                  "✓ Sufficient balance"
+                {payAvailUsd >= payNeeded ? (
+                  `✓ Sufficient ${form.payWith} balance`
                 ) : (
                   <span>
-                    ⚠️ Insufficient balance! Need ${totalCost.toFixed(2)}, have
-                    ${userBalance.balances?.available?.toFixed(2)}
+                    ⚠️ Not enough {form.payWith}! Need ${payNeeded.toFixed(2)}, have ≈
+                    ${payAvailUsd.toFixed(2)}
                   </span>
                 )}
               </div>

@@ -27,6 +27,7 @@ import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useTranslation } from "react-i18next";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker from "../../components/PayWithPicker";
 
 function Toast({ toasts, t }) {
   return (
@@ -204,6 +205,7 @@ function FollowModal({
   const [allocationAmount, setAllocationAmount] = useState(100);
   const [allocationPercentage, setAllocationPercentage] = useState(10);
   const [autoMirror, setAutoMirror] = useState(true);
+  const [payWith, setPayWith] = useState("USDT"); // coin for fee + copied trades
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -229,6 +231,7 @@ function FollowModal({
         allocationPercentage:
           allocationType === "percentage" ? allocationPercentage : 0,
         autoMirror,
+        payWith,
       });
       showToast(t("now_following", { username: trader.username }), "success");
       onSuccess();
@@ -475,10 +478,17 @@ function FollowModal({
           />
           <span style={{ color: textClr, fontSize: "0.84rem" }}>
             {t("auto_mirror_trades")}
-          </span>
+              </span>
         </label>
 
-        {error && (
+        <PayWithPicker
+          value={payWith}
+          onChange={setPayWith}
+          usdNeeded={trader.subscriptionFee || 0}
+          style={{ marginBottom: 14 }}
+        />
+
+        {error && ( 
           <div
             style={{
               display: "flex",

@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "निकासी जमा करने में विफल",
   "withdrawal_submitted": "निकासी जमा कर दी गई!",
   "withdrawal_submitted_message": "आपकी {{amount}} {{coin}} की निकासी प्रोसेस हो रही है। राशि जल्द ही आपके वॉलेट में भेज दी जाएगी। ज़्यादा ट्रेड करें, ज़्यादा कमाएँ!",
-"withdrawal_submitted_message_account": "आपकी {{amount}} {{coin}} की निकासी प्रोसेस हो रही है। राशि जल्द ही आपके खाते में भेज दी जाएगी। ज़्यादा ट्रेड करें, ज़्यादा कमाएँ!",
+  "withdrawal_submitted_message_account": "आपकी {{amount}} {{coin}} की निकासी प्रोसेस हो रही है। राशि जल्द ही आपके खाते में भेज दी जाएगी। ज़्यादा ट्रेड करें, ज़्यादा कमाएँ!",
   "to_address": "पते पर",
   "pending_processing": "लंबित प्रसंस्करण",
   "new_withdrawal": "नई निकासी",
@@ -2647,5 +2647,9 @@
   "paypal_email": "PayPal ईमेल",
   "skrill_email": "Skrill ईमेल",
   "fiat_withdraw_note": "आपके USDT बैलेंस (USD सहित) से भुगतान। समीक्षा के बाद 24 घंटे में प्रोसेस।",
-  "payout_details_required": "कृपया सभी भुगतान विवरण भरें"
+  "payout_details_required": "कृपया सभी भुगतान विवरण भरें",
+  "pay_with": "इससे भुगतान करें",
+  "pay_will_use": "{{amount}} उपयोग होगा",
+  "pay_not_enough": "{{coin}} पर्याप्त नहीं — दूसरा कॉइन चुनें या राशि कम करें",
+  "pay_paid_back_usdt": "लाभ और रिटर्न USDT में दिए जाते हैं"
 }

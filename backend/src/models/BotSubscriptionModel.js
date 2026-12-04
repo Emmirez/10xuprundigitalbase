@@ -6,6 +6,8 @@ const botSubscriptionSchema = new mongoose.Schema(
     user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
     bot: { type: mongoose.Schema.Types.ObjectId, ref: "Bot", required: true },
     allocationAmount: { type: Number, required: true },
+    // Coin used to pay the monthly fee and each bot trade allocation
+    payWith: { type: String, default: "USDT" },
     status: { type: String, enum: ["active", "cancelled"], default: "active" },
     subscriptionEndDate: { type: Date },
     totalInvested: { type: Number, default: 0 },

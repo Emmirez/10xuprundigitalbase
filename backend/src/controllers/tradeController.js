@@ -11,6 +11,14 @@ import {
 import { sendNotification } from "../utils/notificationHelper.js";
 import { sendAdminNotification } from "../utils/adminNotificationHelper.js";
 import SignalSubscription from "../models/SignalSubscriptionModel.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithFields,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 const genRef = () =>
   `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
@@ -40,7 +48,12 @@ export const placeTrade = async (req, res) => {
       assetClass,
       signalId,
       leverage = 1,
+      payWith,
     } = req.body;
+
+    // Coin used to pay (USDT, USD, BTC, ETH, SOL, BNB)
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
 
     //  Validate leverage
     const lev = Math.max(1, Math.min(100, parseInt(leverage) || 1));
@@ -55,12 +68,14 @@ export const placeTrade = async (req, res) => {
     const openFee = parseFloat((notional * FEE_RATE).toFixed(8));
     const cost = parseFloat((margin + openFee).toFixed(8));
 
-    const usdtBalance = user.wallet?.balances?.USDT ?? 0;
-    if (usdtBalance < cost) {
+    // Price the cost in the chosen coin and check that coin's balance
+    const payQuote = await quotePayment(user, payCoin, cost);
+    const usdtBalance = payQuote.balanceUsd; // USD value of the chosen coin's balance
+    if (!payQuote.enough) {
       return errorResponse(
         res,
         400,
-        `Insufficient balance. Required: $${cost.toFixed(2)} (margin $${margin.toFixed(2)} + fee $${openFee.toFixed(2)}), Available: $${usdtBalance.toFixed(2)}`,
+        `${insufficientMessage(payQuote)} — margin $${margin.toFixed(2)} + fee $${openFee.toFixed(2)}`,
       );
     }
 
@@ -104,7 +119,15 @@ export const placeTrade = async (req, res) => {
     const liqPrice =
       lev > 1 ? calcLiquidationPrice(side, marketPrice, lev) : null;
 
+    // Take payment now (atomic) and lock the margin — before creating the trade
+    try {
+      await chargePayment(req.user._id, payQuote, { "wallet.locked": margin });
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
+    }
+
     const trade = await Trade.create({
+      ...paidWithFields(payQuote),
       user: req.user._id,
       symbol,
       side,
@@ -139,13 +162,7 @@ export const placeTrade = async (req, res) => {
       },
     });
 
-    //  Fire and forget — deduct margin + fee, lock margin
-    User.findByIdAndUpdate(req.user._id, {
-      $inc: {
-        "wallet.balances.USDT": -cost,
-        "wallet.locked": margin,
-      },
-    }).catch((err) => console.error("[placeTrade] wallet:", err.message));
+    // (Payment was already taken above with chargePayment)
 
     if (type === "market") {
       Transaction.create({
@@ -155,7 +172,7 @@ export const placeTrade = async (req, res) => {
         amount: openFee,
         currency: "USDT",
         reference: genRef(),
-        note: `Open fee ${side.toUpperCase()} ${lev}x ${symbol} — notional $${notional.toFixed(2)}`,
+        note: `Open fee ${side.toUpperCase()} ${lev}x ${symbol} — notional $${notional.toFixed(2)}${paidWithNote(payQuote)}`,
         processedAt: new Date(),
       }).catch(() => {});
     }

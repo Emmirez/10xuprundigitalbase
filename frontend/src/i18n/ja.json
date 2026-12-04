@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "引き出しの送信に失敗しました",
   "withdrawal_submitted": "引き出しを送信しました！",
   "withdrawal_submitted_message": "{{amount}} {{coin}} の出金を処理しています。まもなくウォレットに送金されます。もっと取引して、もっと稼ごう！",
-"withdrawal_submitted_message_account": "{{amount}} {{coin}} の出金を処理しています。まもなく口座に送金されます。もっと取引して、もっと稼ごう！",
+  "withdrawal_submitted_message_account": "{{amount}} {{coin}} の出金を処理しています。まもなく口座に送金されます。もっと取引して、もっと稼ごう！",
   "to_address": "送金先アドレス",
   "pending_processing": "処理待ち",
   "new_withdrawal": "新規引き出し",
@@ -2647,5 +2647,9 @@
   "paypal_email": "PayPal メールアドレス",
   "skrill_email": "Skrill メールアドレス",
   "fiat_withdraw_note": "USDT残高（USD含む）から支払われます。審査後24時間以内に処理されます。",
-  "payout_details_required": "すべての受取情報を入力してください"
+  "payout_details_required": "すべての受取情報を入力してください",
+  "pay_with": "支払い方法",
+  "pay_will_use": "{{amount}} を使用します",
+  "pay_not_enough": "{{coin}} が不足しています — 別のコインを選ぶか金額を減らしてください",
+  "pay_paid_back_usdt": "利益とリターンは USDT で支払われます"
 }

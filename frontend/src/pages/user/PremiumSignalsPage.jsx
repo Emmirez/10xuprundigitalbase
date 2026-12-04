@@ -25,6 +25,7 @@ import DashboardNav from "./DashboardNav";
 import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker from "../../components/PayWithPicker";
 
 // Toast Component
 function Toast({ message, type, onClose, t }) {
@@ -86,6 +87,7 @@ function SubscribeModal({
 }) {
   const { money } = useCurrency();
   const [plan, setPlan] = useState("basic");
+  const [payWith, setPayWith] = useState("USDT"); // coin used to pay the plan
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -131,7 +133,7 @@ function SubscribeModal({
     setLoading(true);
     setError("");
     try {
-      await api.post("/signals/subscribe", { plan });
+      await api.post("/signals/subscribe", { plan, payWith });
       showToast(t("subscribed_success", { plan }), "success");
       onSuccess();
       onClose();
@@ -249,6 +251,13 @@ function SubscribeModal({
             </div>
           ))}
         </div>
+
+        <PayWithPicker
+          value={payWith}
+          onChange={setPayWith}
+          usdNeeded={plans[plan].price}
+          style={{ marginBottom: 14 }}
+        />
 
         {error && (
           <div style={{ color: "#f87171", marginBottom: 12 }}>{error}</div>

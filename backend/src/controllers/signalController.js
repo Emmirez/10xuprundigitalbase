@@ -9,6 +9,13 @@ import {
   errorResponse,
   paginatedResponse,
 } from "../utils/responseUtils.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 //  USER CONTROLLERS
 
@@ -99,7 +106,9 @@ export const getSignalById = async (req, res) => {
 // Subscribe to signals
 export const subscribeToSignals = async (req, res) => {
   try {
-    const { plan } = req.body;
+    const { plan, payWith } = req.body;
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
     const plans = {
       basic: { price: 500, duration: 30 },
       pro: { price: 1200, duration: 30 },
@@ -124,17 +133,17 @@ export const subscribeToSignals = async (req, res) => {
     if (subscription) {
       const planData = plans[plan];
       const currency = "USDT";
-      
-      // Check if user has enough balance
-      const userBalance = user.wallet?.balances?.[currency] || 0;
-      if (userBalance < planData.price) {
-        return errorResponse(res, 400, `Insufficient ${currency} balance for ${plan} plan ($${planData.price}). Available: $${userBalance}`);
-      }
 
-      // Deduct from wallet
-      user.wallet.balances[currency] = parseFloat((user.wallet.balances[currency] - planData.price).toFixed(8));
-      user.wallet.balance = parseFloat((user.wallet.balance - planData.price).toFixed(8));
-      await user.save();
+      // Pay the plan price with the chosen coin
+      const payQuote = await quotePayment(user, payCoin, planData.price);
+      if (!payQuote.enough) {
+        return errorResponse(res, 400, `${insufficientMessage(payQuote)} — ${plan} plan`);
+      }
+      try {
+        await chargePayment(req.user._id, payQuote, { "wallet.balance": -planData.price });
+      } catch (payErr) {
+        return errorResponse(res, 400, payErr.message);
+      }
 
       // Create transaction
       await Transaction.create({
@@ -143,7 +152,7 @@ export const subscribeToSignals = async (req, res) => {
         status: "completed",
         amount: planData.price,
         currency: currency,
-        note: `Signal subscription - ${plan} plan (renewal)`,
+        note: `Signal subscription - ${plan} plan (renewal)${paidWithNote(payQuote)}`,
         processedAt: new Date(),
       });
 
@@ -170,16 +179,17 @@ export const subscribeToSignals = async (req, res) => {
     // No existing subscription - create new one
     const planData = plans[plan];
     const currency = "USDT";
-    
-    const userBalance = user.wallet?.balances?.[currency] || 0;
-    if (userBalance < planData.price) {
-      return errorResponse(res, 400, `Insufficient ${currency} balance for ${plan} plan ($${planData.price}). Available: $${userBalance}`);
-    }
 
-    // Deduct from wallet
-    user.wallet.balances[currency] = parseFloat((user.wallet.balances[currency] - planData.price).toFixed(8));
-    user.wallet.balance = parseFloat((user.wallet.balance - planData.price).toFixed(8));
-    await user.save();
+    // Pay the plan price with the chosen coin
+    const payQuote = await quotePayment(user, payCoin, planData.price);
+    if (!payQuote.enough) {
+      return errorResponse(res, 400, `${insufficientMessage(payQuote)} — ${plan} plan`);
+    }
+    try {
+      await chargePayment(req.user._id, payQuote, { "wallet.balance": -planData.price });
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
+    }
 
     // Create transaction
     await Transaction.create({
@@ -188,7 +198,7 @@ export const subscribeToSignals = async (req, res) => {
       status: "completed",
       amount: planData.price,
       currency: currency,
-      note: `Signal subscription - ${plan} plan`,
+      note: `Signal subscription - ${plan} plan${paidWithNote(payQuote)}`,
       processedAt: new Date(),
     });
 

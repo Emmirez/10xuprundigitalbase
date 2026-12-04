@@ -2179,7 +2179,7 @@
   "withdrawal_failed_withdraw": "Не удалось отправить заявку на вывод",
   "withdrawal_submitted": "Заявка на вывод отправлена!",
   "withdrawal_submitted_message": "Ваш вывод {{amount}} {{coin}} обрабатывается. Средства скоро поступят на ваш кошелёк. Торгуйте больше — зарабатывайте больше!",
-"withdrawal_submitted_message_account": "Ваш вывод {{amount}} {{coin}} обрабатывается. Средства скоро поступят на ваш счёт. Торгуйте больше — зарабатывайте больше!",
+  "withdrawal_submitted_message_account": "Ваш вывод {{amount}} {{coin}} обрабатывается. Средства скоро поступят на ваш счёт. Торгуйте больше — зарабатывайте больше!",
   "to_address": "На адрес",
   "pending_processing": "Ожидает обработки",
   "new_withdrawal": "Новый вывод",
@@ -2647,5 +2647,9 @@
   "paypal_email": "Email PayPal",
   "skrill_email": "Email Skrill",
   "fiat_withdraw_note": "Выплачивается с баланса USDT (вкл. USD). Обрабатывается в течение 24 часов после проверки.",
-  "payout_details_required": "Заполните все платёжные реквизиты"
+  "payout_details_required": "Заполните все платёжные реквизиты",
+  "pay_with": "Оплатить с помощью",
+  "pay_will_use": "Будет использовано {{amount}}",
+  "pay_not_enough": "Недостаточно {{coin}} — выберите другую монету или уменьшите сумму",
+  "pay_paid_back_usdt": "Прибыль и доходы выплачиваются в USDT"
 }

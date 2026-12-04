@@ -17,6 +17,8 @@ const copyTradeSchema = new mongoose.Schema(
       enum: ["fixed", "percentage"],
       default: "fixed",
     },
+    // Coin used to pay the subscription fee and each copied trade
+    payWith: { type: String, default: "USDT" },
     allocationAmount: {
       type: Number,
       required: true,

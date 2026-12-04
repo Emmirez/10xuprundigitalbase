@@ -8,6 +8,14 @@ import {
   errorResponse,
   paginatedResponse,
 } from "../utils/responseUtils.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithFields,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 // USER CONTROLLERS
 // Get available investment plans
@@ -94,7 +102,9 @@ export const getInvestmentSummary = async (req, res) => {
 // Create investment
 export const createInvestment = async (req, res) => {
   try {
-    const { market, planType, planId, amount, customROI, customDuration, notes } = req.body;
+    const { market, planType, planId, amount, customROI, customDuration, notes, payWith } = req.body;
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
 
     if (!market || !amount || amount <= 0) {
       return errorResponse(res, 400, "Market and valid amount are required");
@@ -103,10 +113,12 @@ export const createInvestment = async (req, res) => {
     const user = await User.findById(req.user._id).select("wallet");
     if (!user) return errorResponse(res, 404, "User not found");
 
-    const currency    = "USDT";
-    const userBalance = user.wallet?.balances?.[currency] || 0;
-    if (userBalance < amount) {
-      return errorResponse(res, 400, `Insufficient balance. Required: ${amount} ${currency}`);
+    const currency    = "USDT"; // returns are always paid back in USDT
+
+    // Pay with the chosen coin (amount is in USD)
+    const payQuote = await quotePayment(user, payCoin, Number(amount));
+    if (!payQuote.enough) {
+      return errorResponse(res, 400, insufficientMessage(payQuote));
     }
 
     let expectedROI, duration, planDetails = null;
@@ -131,7 +143,15 @@ export const createInvestment = async (req, res) => {
     const maturityDate = new Date();
     maturityDate.setDate(maturityDate.getDate() + duration);
 
+    // Take payment now (atomic), right before creating the investment
+    try {
+      await chargePayment(req.user._id, payQuote, { "wallet.balance": -Number(amount) });
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
+    }
+
     const investment = await Investment.create({
+      ...paidWithFields(payQuote),
       user:         req.user._id,
       market,
       planType,
@@ -148,12 +168,7 @@ export const createInvestment = async (req, res) => {
     successResponse(res, 201, "Investment created successfully", { investment });
 
     //  Fire and forget
-    User.findByIdAndUpdate(req.user._id, {
-      $inc: {
-        [`wallet.balances.${currency}`]: -amount,
-        "wallet.balance":                -amount,
-      }
-    }).catch(err => console.error("[createInvestment] wallet deduct:", err.message));
+    // (Payment was already taken above with chargePayment)
 
     Transaction.create({
       user:        req.user._id,
@@ -161,7 +176,7 @@ export const createInvestment = async (req, res) => {
       status:      "completed",
       amount,
       currency,
-      note:        `Investment in ${market}${planDetails ? ` - ${planDetails.name}` : ""}`,
+      note:        `Investment in ${market}${planDetails ? ` - ${planDetails.name}` : ""}${paidWithNote(payQuote)}`,
       processedAt: new Date(),
     }).catch(err => console.error("[createInvestment] txn:", err.message));
 

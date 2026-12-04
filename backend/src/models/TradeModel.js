@@ -38,6 +38,10 @@ const tradeSchema = new mongoose.Schema(
     },
     exchange: { type: String, default: "10xUprunDigitalBase" },
     notes: { type: String },
+    // How this was paid (USDT, USD, BTC, ETH, SOL, BNB) — results are paid back in USDT
+    payCoin: { type: String, default: "USDT" },
+    payAmount: { type: Number },
+    payPrice: { type: Number },
     signalId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Signal",

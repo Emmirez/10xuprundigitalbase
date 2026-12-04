@@ -9,6 +9,13 @@ import { sendNotification } from "../utils/notificationHelper.js";
 import { sendAdminNotification } from "../utils/adminNotificationHelper.js";
 import { successResponse, errorResponse } from "../utils/responseUtils.js";
 import { v2 as cloudinary } from "cloudinary";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 function uploadAvatarBuffer(buffer, folder) {
   return new Promise((resolve, reject) => {
@@ -140,7 +147,12 @@ export const followTrader = async (req, res) => {
       autoMirror,
       maxPositionSize,
       stopLoss,
+      payWith,
     } = req.body;
+
+    // Coin used for the subscription fee and every copied trade
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
 
     const trader = await CopyTrader.findById(traderId).lean();
     if (!trader) return errorResponse(res, 404, "Trader not found");
@@ -153,15 +165,18 @@ export const followTrader = async (req, res) => {
     if (existingActiveFollow)
       return errorResponse(res, 400, "You are already following this trader");
 
-    // Check balance for subscription fee
+    // Check + take the subscription fee in the chosen coin
+    let feeQuote = null;
     if (trader.subscriptionFee > 0) {
       const user = await User.findById(req.user._id).select("wallet");
-      if ((user.wallet?.balances?.USDT ?? 0) < trader.subscriptionFee) {
-        return errorResponse(
-          res,
-          400,
-          `Insufficient balance for subscription fee of $${trader.subscriptionFee}`,
-        );
+      feeQuote = await quotePayment(user, payCoin, trader.subscriptionFee);
+      if (!feeQuote.enough) {
+        return errorResponse(res, 400, insufficientMessage(feeQuote));
+      }
+      try {
+        await chargePayment(req.user._id, feeQuote);
+      } catch (payErr) {
+        return errorResponse(res, 400, payErr.message);
       }
     }
 
@@ -176,6 +191,7 @@ export const followTrader = async (req, res) => {
     const copyTrade = await CopyTrade.create({
       follower: req.user._id,
       trader: traderId,
+      payWith: payCoin,
       allocationType,
       allocationAmount: allocationType === "fixed" ? allocationAmount : 0,
       allocationPercentage:
@@ -195,19 +211,14 @@ export const followTrader = async (req, res) => {
 
     // Fire and forget
     if (trader.subscriptionFee > 0) {
-      User.findByIdAndUpdate(req.user._id, {
-        $inc: { "wallet.balances.USDT": -trader.subscriptionFee },
-      }).catch((err) =>
-        console.error("[followTrader] fee deduct:", err.message),
-      );
-
+      // (fee was already taken above with chargePayment)
       Transaction.create({
         user: req.user._id,
         type: "fee",
         status: "completed",
         amount: trader.subscriptionFee,
         currency: "USDT",
-        note: `Copy trading subscription fee for ${trader.username}`,
+        note: `Copy trading subscription fee for ${trader.username}${paidWithNote(feeQuote)}`,
         processedAt: new Date(),
       }).catch((err) => console.error("[followTrader] fee txn:", err.message));
     }
@@ -647,21 +658,24 @@ export const openTraderTrade = async (req, res) => {
       const user = userMap[follow.follower.toString()];
       if (!user) continue;
 
-      // Calculate allocation
+      // Coin this follower pays with (chosen when they followed)
+      const payCoin = normalizePayWith(follow.payWith) || "USDT";
+
+      // Calculate allocation (in USD)
       let amount = 0;
       if (follow.allocationType === "fixed") {
         amount = follow.allocationAmount;
       } else {
-        amount =
-          ((user.wallet.balances?.USDT ?? 0) * follow.allocationPercentage) /
-          100;
+        const balQuote = await quotePayment(user, payCoin, 0);
+        amount = (balQuote.balanceUsd * follow.allocationPercentage) / 100;
       }
       if (follow.maxAllocation > 0 && amount > follow.maxAllocation) {
         amount = follow.maxAllocation;
       }
 
-      const availableBalance = user.wallet.balances?.USDT ?? 0;
-      if (availableBalance < amount || amount <= 0) continue;
+      if (amount <= 0) continue;
+      const payQuote = await quotePayment(user, payCoin, amount);
+      if (!payQuote.enough) continue;
 
       const followerQuantity = amount / entryPrice;
 
@@ -677,7 +691,7 @@ export const openTraderTrade = async (req, res) => {
         amountInvested: amount,
       });
 
-      walletUpdates.push({ userId: follow.follower, deduct: amount });
+      walletUpdates.push({ userId: follow.follower, quote: payQuote });
 
       transactionDocs.push({
         user: follow.follower,
@@ -685,7 +699,7 @@ export const openTraderTrade = async (req, res) => {
         status: "completed",
         amount,
         currency: "USDT",
-        note: `Copy trade opened: ${side.toUpperCase()} ${symbol} @ $${entryPrice} — $${amount.toFixed(2)} invested (following ${trader.username})`,
+        note: `Copy trade opened: ${side.toUpperCase()} ${symbol} @ $${entryPrice} — $${amount.toFixed(2)} invested (following ${trader.username})${paidWithNote(payQuote)}`,
         processedAt: new Date(),
         reference: `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
       });
@@ -706,10 +720,10 @@ export const openTraderTrade = async (req, res) => {
 
     await Promise.all([
       CopiedTrade.insertMany(copiedTrades),
-      ...walletUpdates.map(({ userId, deduct }) =>
-        User.findByIdAndUpdate(userId, {
-          $inc: { "wallet.balances.USDT": -deduct },
-        }),
+      ...walletUpdates.map(({ userId, quote }) =>
+        chargePayment(userId, quote).catch((err) =>
+          console.error("[copy mirror] charge:", err.message),
+        ),
       ),
       Transaction.insertMany(transactionDocs),
       ...copyTradeIncrements.map(({ id, amount }) =>

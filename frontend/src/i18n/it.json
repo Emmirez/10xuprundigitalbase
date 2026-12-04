@@ -2647,5 +2647,9 @@
   "paypal_email": "Email PayPal",
   "skrill_email": "Email Skrill",
   "fiat_withdraw_note": "Pagato dal tuo saldo USDT (USD incluso). Elaborato entro 24 ore dopo la verifica.",
-  "payout_details_required": "Compila tutti i dati di pagamento"
+  "payout_details_required": "Compila tutti i dati di pagamento",
+    "pay_with": "Paga con",
+  "pay_will_use": "Verranno usati {{amount}}",
+  "pay_not_enough": "{{coin}} insufficiente: scegli un'altra moneta o riduci l'importo",
+  "pay_paid_back_usdt": "Profitti e rendimenti vengono pagati in USDT"
 }

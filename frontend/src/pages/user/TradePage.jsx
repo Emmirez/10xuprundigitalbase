@@ -21,6 +21,7 @@ import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useTranslation } from "react-i18next";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker, { usePayPrices } from "../../components/PayWithPicker";
 
 const Spinner = ({ size = 12, color = "#f87171" }) => (
   <svg
@@ -1571,6 +1572,8 @@ function TradePanel({
   placeOrder,
   setAmountPct,
   t,
+  payWith,
+  setPayWith,
 }) {
   const accentBuy = "#22c55e";
   const accentSell = "#ef4444";
@@ -1854,7 +1857,7 @@ function TradePanel({
             {t("amount_label", { base: selectedPair.base })}
           </label>
           <span style={{ color: muted, fontSize: "0.68rem" }}>
-          {t("available_short")}: {money(availBalance || 0, { decimals: 2 })}
+            {t("available_short")}: {money(availBalance || 0, { decimals: 2 })}
           </span>
         </div>
         <input
@@ -1908,6 +1911,14 @@ function TradePanel({
         ))}
       </div>
 
+      {/* Pay with (USDT, USD, BTC, ETH, SOL, BNB) */}
+      <PayWithPicker
+        value={payWith}
+        onChange={setPayWith}
+        usdNeeded={(margin || 0) + (fee || 0)}
+        style={{ marginBottom: 14 }}
+      />
+
       {/*  Summary box (position / margin / liq)*/}
       <div
         style={{
@@ -1919,7 +1930,7 @@ function TradePanel({
         }}
       >
         {[
-          { label: t("position_size"), value: money(total || 0, { decimals: 2 }) },  
+          { label: t("position_size"), value: money(total || 0, { decimals: 2 }) },
           {
             label: t("margin_x", { leverage }),
             value: money(margin || 0, { decimals: 2 }),
@@ -1928,7 +1939,7 @@ function TradePanel({
           { label: t("open_fee_0_1"), value: money(fee || 0, { decimals: 2 }) },
           {
             label: t("cost_label"),
-                      value:
+            value:
               money((margin || 0) + (fee || 0), { decimals: 2 }) +
               (!isUSD && margin > 0 ? ` (≈ ${usd((margin || 0) + (fee || 0))})` : ""),
             color: textClr,
@@ -2071,7 +2082,7 @@ function TradePanel({
           {t("fee_percent")}
         </span>
         <span style={{ color: muted, fontSize: "0.68rem" }}>
-        {money(fee || 0, { decimals: 2 })} {t("est_fee")}
+          {money(fee || 0, { decimals: 2 })} {t("est_fee")}
         </span>
       </div>
     </div>
@@ -2096,6 +2107,7 @@ export default function TradePage() {
   const [side, setSide] = useState("buy");
   const [orderType, setOrderType] = useState("market");
   const [amount, setAmount] = useState("");
+  const [payWith, setPayWith] = useState("USDT"); // coin used to pay for the trade
   const [limitPrice, setLimitPrice] = useState("");
   const [stopLoss, setStopLoss] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -2120,7 +2132,11 @@ export default function TradePage() {
   const divLine = darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)";
   const inputBg = darkMode ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.04)";
 
-  const availBalance = user?.wallet?.balances?.USDT || 0;
+  // Balance (in USD) of the coin chosen in "Pay with"
+  const payPrices = usePayPrices();
+  const availBalance =
+    (user?.wallet?.balances?.[payWith] || 0) *
+    (payPrices[payWith] || (payWith === "USDT" || payWith === "USD" ? 1 : 0));
   const currentPrice = priceData?.price || 0;
   const isUp = (priceData?.change24h ?? 0) >= 0;
 
@@ -2359,7 +2375,7 @@ export default function TradePage() {
     //  Balance checks
     if (cost > availBalance) {
       showToast(
-              t("insufficient_balance_lev", { required: "__R__", available: "__A__" })
+        t("insufficient_balance_lev", { required: "__R__", available: "__A__" })
           .replace("$__R__", money(cost, { decimals: 2 }))
           .replace("__R__", money(cost, { decimals: 2 }))
           .replace("$__A__", money(availBalance, { decimals: 2 }))
@@ -2412,6 +2428,7 @@ export default function TradePage() {
         assetClass: selectedPair.assetClass,
         signalId,
         leverage,
+        payWith,
       });
       showToast(
         orderType === "market"
@@ -2533,6 +2550,8 @@ export default function TradePage() {
     setLeverage,
     margin,
     liqPrice,
+    payWith,
+    setPayWith,
   };
 
   const MOBILE_CHART_HEIGHT = 400;

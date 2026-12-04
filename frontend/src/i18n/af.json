@@ -2647,6 +2647,10 @@
   "paypal_email": "PayPal-e-pos",
   "skrill_email": "Skrill-e-pos",
   "fiat_withdraw_note": "Betaal uit jou USDT-saldo (insl. USD). Verwerk binne 24 uur na hersiening.",
-  "payout_details_required": "Vul asseblief alle uitbetalingsbesonderhede in"
+  "payout_details_required": "Vul asseblief alle uitbetalingsbesonderhede in",
+  "pay_with": "Betaal met",
+  "pay_will_use": "{{amount}} sal gebruik word",
+  "pay_not_enough": "Nie genoeg {{coin}} nie — kies 'n ander munt of verlaag die bedrag",
+  "pay_paid_back_usdt": "Winste en opbrengste word in USDT terugbetaal"
   
 }

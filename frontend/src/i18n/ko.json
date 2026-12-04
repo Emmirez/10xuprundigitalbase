@@ -2647,5 +2647,9 @@
   "paypal_email": "PayPal 이메일",
   "skrill_email": "Skrill 이메일",
   "fiat_withdraw_note": "USDT 잔액(USD 포함)에서 지급됩니다. 검토 후 24시간 이내에 처리됩니다.",
-  "payout_details_required": "모든 수취 정보를 입력하세요"
+  "payout_details_required": "모든 수취 정보를 입력하세요",
+  "pay_with": "결제 수단",
+  "pay_will_use": "{{amount}}이(가) 사용됩니다",
+  "pay_not_enough": "{{coin}} 잔액 부족 — 다른 코인을 선택하거나 금액을 줄이세요",
+  "pay_paid_back_usdt": "수익과 리턴은 USDT로 지급됩니다"
 }

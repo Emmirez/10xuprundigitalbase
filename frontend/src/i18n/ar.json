@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "فشل إرسال السحب",
   "withdrawal_submitted": "تم إرسال السحب!",
   "withdrawal_submitted_message": "جارٍ معالجة سحبك البالغ {{amount}} {{coin}}. سيتم إرسال الأموال إلى محفظتك قريبًا. تداول أكثر واربح أكثر!",
-"withdrawal_submitted_message_account": "جارٍ معالجة سحبك البالغ {{amount}} {{coin}}. سيتم إرسال الأموال إلى حسابك قريبًا. تداول أكثر واربح أكثر!",
+  "withdrawal_submitted_message_account": "جارٍ معالجة سحبك البالغ {{amount}} {{coin}}. سيتم إرسال الأموال إلى حسابك قريبًا. تداول أكثر واربح أكثر!",
   "to_address": "إلى العنوان",
   "pending_processing": "في انتظار المعالجة",
   "new_withdrawal": "سحب جديد",
@@ -2647,5 +2647,9 @@
   "paypal_email": "بريد PayPal الإلكتروني",
   "skrill_email": "بريد Skrill الإلكتروني",
   "fiat_withdraw_note": "يُدفع من رصيد USDT (بما في ذلك USD). تتم المعالجة خلال 24 ساعة بعد المراجعة.",
-  "payout_details_required": "يرجى ملء جميع بيانات الدفع"
+  "payout_details_required": "يرجى ملء جميع بيانات الدفع",
+  "pay_with": "الدفع بواسطة",
+  "pay_will_use": "سيتم استخدام {{amount}}",
+  "pay_not_enough": "رصيد {{coin}} غير كافٍ — اختر عملة أخرى أو قلّل المبلغ",
+  "pay_paid_back_usdt": "تُدفع الأرباح والعوائد بعملة USDT"
 }

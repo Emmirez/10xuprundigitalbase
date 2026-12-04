@@ -2647,6 +2647,10 @@
   "paypal_email": "PayPal E-postası",
   "skrill_email": "Skrill E-postası",
   "fiat_withdraw_note": "USDT bakiyenizden (USD dahil) ödenir. İncelemeden sonra 24 saat içinde işlenir.",
-  "payout_details_required": "Lütfen tüm ödeme bilgilerini doldurun"
+  "payout_details_required": "Lütfen tüm ödeme bilgilerini doldurun",
+  "pay_with": "Şununla öde",
+  "pay_will_use": "{{amount}} kullanılacak",
+  "pay_not_enough": "Yeterli {{coin}} yok — başka bir coin seçin veya tutarı düşürün",
+  "pay_paid_back_usdt": "Kârlar ve getiriler USDT olarak ödenir"
   
 }

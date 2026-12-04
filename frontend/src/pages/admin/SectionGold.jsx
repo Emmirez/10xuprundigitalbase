@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Search, TrendingUp, RefreshCw, X, Loader } from "lucide-react";
 import api from "../../services/apiService";
+import PayWithPicker from "../../components/PayWithPicker";
 import { Skel } from "./AdminShared";
 
 export default function SectionGold({
@@ -23,6 +24,7 @@ export default function SectionGold({
   const [userPosition, setUserPosition] = useState(null);
   const [tradeMode, setTradeMode] = useState("buy"); // buy | sell
   const [usdtAmount, setUsdtAmount] = useState("");
+  const [payWith, setPayWith] = useState("USDT"); // user's coin that pays for the gold
   const [gramsAmount, setGramsAmount] = useState("");
   const [tradeNote, setTradeNote] = useState("");
   const [executing, setExecuting] = useState(false);
@@ -101,6 +103,7 @@ export default function SectionGold({
           userId: selectedUser._id,
           usdtAmount: amount,
           note: tradeNote,
+          payWith,
         });
         showToast(`Bought gold for ${selectedUser.firstName}`, "success");
         setUsdtAmount("");
@@ -606,9 +609,9 @@ export default function SectionGold({
                   fontWeight: 600,
                   display: "block",
                   marginBottom: 4,
-                }}
+                     }}
               >
-                USDT Amount to spend
+                Amount to spend (USD)
               </label>
               <input
                 type="number"
@@ -628,6 +631,16 @@ export default function SectionGold({
                   ).toFixed(6)}
                   g gold
                 </div>
+              )}
+              {userPosition?.user?.wallet?.balances && (
+                <PayWithPicker
+                  value={payWith}
+                  onChange={setPayWith}
+                  balances={userPosition.user.wallet.balances}
+                  usdNeeded={parseFloat(usdtAmount) || 0}
+                  label="Pay with (user's coin)"
+                  style={{ marginTop: 12 }}
+                />
               )}
             </div>
           ) : (

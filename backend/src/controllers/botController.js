@@ -8,6 +8,13 @@ import Transaction from "../models/TransactionModel.js";
 import { successResponse, errorResponse } from "../utils/responseUtils.js";
 import { sendNotification } from "../utils/notificationHelper.js";
 import { sendAdminNotification } from "../utils/adminNotificationHelper.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 //  USER 
 
@@ -79,7 +86,11 @@ export const getBotStats = async (req, res) => {
 
 export const subscribeBot = async (req, res) => {
   try {
-    const { botId, allocationAmount } = req.body;
+    const { botId, allocationAmount, payWith } = req.body;
+
+    // Coin used for the monthly fee and every bot trade
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
 
     const bot = await Bot.findById(botId).lean();
     if (!bot) return errorResponse(res, 404, "Bot not found");
@@ -95,19 +106,32 @@ export const subscribeBot = async (req, res) => {
     if (existing) return errorResponse(res, 400, "Already subscribed to this bot");
 
     const user = await User.findById(req.user._id).select("wallet");
-    const usdtBalance = user.wallet?.balances?.USDT ?? 0;
     const totalCost   = bot.monthlyFee + allocationAmount;
 
-    if (usdtBalance < totalCost) {
+    // The chosen coin must cover allocation + fee
+    const costQuote = await quotePayment(user, payCoin, totalCost);
+    if (!costQuote.enough) {
       return errorResponse(res, 400,
-        `Insufficient balance. Need $${totalCost} (allocation + $${bot.monthlyFee} fee)`
+        `${insufficientMessage(costQuote)} — allocation + $${bot.monthlyFee} fee`
       );
+    }
+
+    // Take the monthly fee now (allocation is taken per bot trade)
+    let feeQuote = null;
+    if (bot.monthlyFee > 0) {
+      feeQuote = await quotePayment(user, payCoin, bot.monthlyFee);
+      try {
+        await chargePayment(req.user._id, feeQuote);
+      } catch (payErr) {
+        return errorResponse(res, 400, payErr.message);
+      }
     }
 
     const subscription = await BotSubscription.create({
       user:                req.user._id,
       bot:                 botId,
       allocationAmount,
+      payWith:             payCoin,
       subscriptionEndDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     });
 
@@ -116,17 +140,14 @@ export const subscribeBot = async (req, res) => {
 
     //  Fire and forget all writes
     if (bot.monthlyFee > 0) {
-      User.findByIdAndUpdate(req.user._id, {
-        $inc: { "wallet.balances.USDT": -bot.monthlyFee }
-      }).catch(err => console.error("[subscribeBot] fee deduct:", err.message));
-
+      // (fee was already taken above with chargePayment)
       Transaction.create({
         user:        req.user._id,
         type:        "fee",
         status:      "completed",
         amount:      bot.monthlyFee,
         currency:    "USDT",
-        note:        `Monthly fee for AI Bot: ${bot.name}`,
+        note:        `Monthly fee for AI Bot: ${bot.name}${paidWithNote(feeQuote)}`,
         processedAt: new Date(),
       }).catch(err => console.error("[subscribeBot] fee txn:", err.message));
     }
@@ -337,9 +358,15 @@ export const adminOpenBotTrade = async (req, res) => {
     for (const sub of subscriptions) {
       const user = userMap[sub.user.toString()];
       const amount = sub.allocationAmount;
-      const usdtBalance = user?.wallet?.balances?.USDT ?? 0;
+      if (!user || amount <= 0) continue;
 
-      if (!user || usdtBalance < amount || amount <= 0) continue;
+      // Pay with the coin chosen when subscribing
+      const payQuote = await quotePayment(
+        user,
+        normalizePayWith(sub.payWith) || "USDT",
+        amount,
+      );
+      if (!payQuote.enough) continue;
 
       copiedTrades.push({
         botTrade: botTrade._id,
@@ -354,7 +381,7 @@ export const adminOpenBotTrade = async (req, res) => {
         entryAt: new Date(),
       });
 
-      walletUpdates.push({ userId: sub.user, deduct: amount });
+      walletUpdates.push({ userId: sub.user, quote: payQuote });
       subUpdates.push({ id: sub._id, amount });
       transactions.push({
         user: sub.user,
@@ -362,7 +389,7 @@ export const adminOpenBotTrade = async (req, res) => {
         status: "completed",
         amount,
         currency: "USDT",
-        note: `Bot trade opened: ${side.toUpperCase()} ${symbol} @ $${entryPrice} (${bot.name})`,
+        note: `Bot trade opened: ${side.toUpperCase()} ${symbol} @ $${entryPrice} (${bot.name})${paidWithNote(payQuote)}`,
         processedAt: new Date(),
       });
       notifications.push(
@@ -380,10 +407,10 @@ export const adminOpenBotTrade = async (req, res) => {
     await Promise.all([
       BotCopiedTrade.insertMany(copiedTrades),
       // Deduct from wallet.balances.USDT
-      ...walletUpdates.map(({ userId, deduct }) =>
-        User.findByIdAndUpdate(userId, {
-          $inc: { "wallet.balances.USDT": -deduct },
-        }),
+      ...walletUpdates.map(({ userId, quote }) =>
+        chargePayment(userId, quote).catch((err) =>
+          console.error("[bot mirror] charge:", err.message),
+        ),
       ),
       // ✅ Use create() so pre-save hook runs and reference is auto-generated
       ...transactions.map((txn) => Transaction.create(txn)),

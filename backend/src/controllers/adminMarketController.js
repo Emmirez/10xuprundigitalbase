@@ -15,6 +15,14 @@ import {
   updateLockedFunds,
   getUserBalanceInfo,
 } from "../utils/balanceHelpers.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithFields,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 // Get all transactions (admin) — filterable by type/status/user
 export const getAllTransactions = async (req, res) => {
@@ -537,7 +545,12 @@ export const adminOpenTrade = async (req, res) => {
       takeProfit,
       assetClass = "crypto",
       note,
+      payWith,
     } = req.body;
+
+    // Coin used to pay (USDT, USD, BTC, ETH, SOL, BNB)
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
 
     // Validation
     if (!userId || !symbol || !side || !quantity || !price) {
@@ -564,37 +577,33 @@ export const adminOpenTrade = async (req, res) => {
       return errorResponse(res, 404, "User not found");
     }
 
-    const totalUsdt = user.wallet?.balances?.USDT || 0;
-    const locked = user.wallet?.locked || 0;
-    const available = totalUsdt - locked;
 
     const total = parseFloat((quantity * price).toFixed(8));
     const fee = parseFloat((total * 0.001).toFixed(8));
     const cost = total + fee;
 
-    // BALANCE CHECK BASED ON SIDE
-    if (side === "buy") {
-      if (available < cost) {
-        return errorResponse(
-          res,
-          400,
-          `Insufficient available balance. Required: $${cost.toFixed(2)}, Available: $${available.toFixed(2)} (Total: $${totalUsdt.toFixed(2)}, Locked: $${locked.toFixed(2)})`,
-        );
-      }
-    } else if (side === "sell") {
-      if (available < total) {
-        return errorResponse(
-          res,
-          400,
-          `Insufficient margin for short position. Required: $${total.toFixed(2)}, Available: $${available.toFixed(2)} (Total: $${totalUsdt.toFixed(2)}, Locked: $${locked.toFixed(2)})`,
-        );
-      }
+    // BALANCE CHECK in the chosen coin (buy pays cost incl. fee, sell locks margin)
+    const payQuote = await quotePayment(
+      user,
+      payCoin,
+      side === "buy" ? cost : total,
+    );
+    if (!payQuote.enough) {
+      return errorResponse(res, 400, insufficientMessage(payQuote));
+    }
+
+    // Take payment now (atomic) and lock the position value / margin
+    try {
+      await chargePayment(userId, payQuote, { "wallet.locked": total });
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
     }
 
     // Create trade record
     const status = type === "market" ? "filled" : "pending";
 
     const trade = await Trade.create({
+      ...paidWithFields(payQuote),
       user: userId,
       symbol,
       side,
@@ -612,26 +621,7 @@ export const adminOpenTrade = async (req, res) => {
       notes: note ? `[Admin] ${note}` : "[Admin trade]",
     });
 
-    // FIRE AND FORGET - No await, update balances
-    if (side === "buy") {
-      User.findByIdAndUpdate(userId, {
-        $inc: {
-          "wallet.balances.USDT": -cost,
-          "wallet.locked": total,
-        },
-      }).catch((err) =>
-        console.error("[adminOpenTrade] buy balance error:", err.message),
-      );
-    } else if (side === "sell") {
-      User.findByIdAndUpdate(userId, {
-        $inc: {
-          "wallet.balances.USDT": -total, // Deduct margin
-          "wallet.locked": total, // Lock margin
-        },
-      }).catch((err) =>
-        console.error("[adminOpenTrade] sell balance error:", err.message),
-      );
-    }
+    // (Payment was already taken above with chargePayment)
 
     // FIRE AND FORGET - Transactions
     if (side === "buy") {
@@ -642,7 +632,7 @@ export const adminOpenTrade = async (req, res) => {
         amount: total,
         currency: "USDT",
         reference: trade._id.toString(),
-        note: `[Admin] Bought ${quantity} ${symbol} at $${price} (Fee: $${fee})`,
+        note: `[Admin] Bought ${quantity} ${symbol} at $${price} (Fee: $${fee})${paidWithNote(payQuote)}`,
         processedAt: new Date(),
       }).catch((err) =>
         console.error("[adminTrade] transaction error:", err.message),
@@ -655,7 +645,7 @@ export const adminOpenTrade = async (req, res) => {
         amount: total,
         currency: "USDT",
         reference: trade._id.toString(),
-        note: `[Admin] Sold (Short) ${quantity} ${symbol} at $${price} - Margin locked: $${total}`,
+        note: `[Admin] Sold (Short) ${quantity} ${symbol} at $${price} - Margin locked: $${total}${paidWithNote(payQuote)}`,
         processedAt: new Date(),
       }).catch((err) =>
         console.error("[adminTrade] transaction error:", err.message),

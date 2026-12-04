@@ -2647,5 +2647,9 @@
 "paypal_email": "PayPal Email",
 "skrill_email": "Skrill Email",
 "fiat_withdraw_note": "Paid from your USDT balance (incl. USD). Processed within 24 hours after review.",
-"payout_details_required": "Please fill in all payout details"
+"payout_details_required": "Please fill in all payout details",
+  "pay_with": "Pay with",
+  "pay_will_use": "{{amount}} will be used",
+  "pay_not_enough": "Not enough {{coin}} — choose another coin or lower the amount",
+  "pay_paid_back_usdt": "Profits and returns are paid back in USDT"
 }

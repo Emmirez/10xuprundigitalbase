@@ -18,6 +18,7 @@ import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useTranslation } from "react-i18next";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker from "../../components/PayWithPicker";
 
 function fmt(n, d = 2) {
   if (!n && n !== 0) return "—";
@@ -112,6 +113,7 @@ export default function GoldPage() {
 
   const [tab, setTab] = useState("buy"); // buy | sell
   const [usdtInput, setUsdtInput] = useState("");
+  const [payWith, setPayWith] = useState("USDT"); // coin used to buy gold
   const [gramsInput, setGramsInput] = useState("");
   const [loading, setLoading] = useState(true);
   const [executing, setExecuting] = useState(false);
@@ -198,7 +200,7 @@ export default function GoldPage() {
       );
     setExecuting(true);
     try {
-      const res = await api.post("/gold/buy", { usdtAmount: amount });
+      const res = await api.post("/gold/buy", { usdtAmount: amount, payWith });
       const data = res.data?.data;
       showToast(
         t("bought_gold_success", { grams: data.grams, amount }),
@@ -655,8 +657,14 @@ export default function GoldPage() {
                       <span style={{ color: muted, fontSize: "0.75rem" }}>
                         {money(usdtInput ? toUSD(parseFloat(usdtInput)) * 0.005 : 0, { decimals: 2 })}
                       </span>
-                    </div>
                   </div>
+                  </div>
+                  <PayWithPicker
+                    value={payWith}
+                    onChange={setPayWith}
+                    usdNeeded={usdtInput ? toUSD(parseFloat(usdtInput)) : 0}
+                    style={{ marginBottom: 14 }}
+                  />
                   <button
                     onClick={handleBuy}
                     disabled={executing || !usdtInput}

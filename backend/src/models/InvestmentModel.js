@@ -59,6 +59,10 @@ const investmentSchema = new mongoose.Schema(
     },
     paidAt: Date,
     notes: String,
+    // How this was paid (USDT, USD, BTC, ETH, SOL, BNB) — results are paid back in USDT
+    payCoin: { type: String, default: "USDT" },
+    payAmount: { type: Number },
+    payPrice: { type: Number },
   },
   { timestamps: true }
 );

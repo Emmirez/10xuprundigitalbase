@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "Falha ao enviar o saque",
   "withdrawal_submitted": "Saque Enviado!",
   "withdrawal_submitted_message": "Seu saque de {{amount}} {{coin}} está sendo processado. Os fundos serão enviados para sua carteira em breve. Negocie mais e ganhe mais!",
-"withdrawal_submitted_message_account": "Seu saque de {{amount}} {{coin}} está sendo processado. Os fundos serão enviados para sua conta em breve. Negocie mais e ganhe mais!",
+  "withdrawal_submitted_message_account": "Seu saque de {{amount}} {{coin}} está sendo processado. Os fundos serão enviados para sua conta em breve. Negocie mais e ganhe mais!",
   "to_address": "Para Endereço",
   "pending_processing": "Processamento Pendente",
   "new_withdrawal": "Novo Saque",
@@ -2647,5 +2647,9 @@
   "paypal_email": "E-mail do PayPal",
   "skrill_email": "E-mail do Skrill",
   "fiat_withdraw_note": "Pago do seu saldo USDT (incl. USD). Processado em até 24 horas após a análise.",
-  "payout_details_required": "Preencha todos os dados de pagamento"
+  "payout_details_required": "Preencha todos os dados de pagamento",
+  "pay_with": "Pagar com",
+  "pay_will_use": "Serão usados {{amount}}",
+  "pay_not_enough": "{{coin}} insuficiente — escolha outra moeda ou reduza o valor",
+  "pay_paid_back_usdt": "Lucros e retornos são pagos em USDT"
 }

@@ -6,6 +6,13 @@ import Transaction from "../models/TransactionModel.js";
 import { successResponse, errorResponse } from "../utils/responseUtils.js";
 import { sendNotification } from "../utils/notificationHelper.js";
 import { sendAdminNotification } from "../utils/adminNotificationHelper.js";
+import {
+  normalizePayWith,
+  quotePayment,
+  chargePayment,
+  insufficientMessage,
+  paidWithNote,
+} from "../utils/payWith.js";
 
 const genRef = () =>
   `GLD-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
@@ -136,8 +143,10 @@ export const getMyGoldHistory = async (req, res) => {
 // POST /api/gold/buy
 export const buyGold = async (req, res) => {
   try {
-    const { usdtAmount } = req.body;
+    const { usdtAmount, payWith } = req.body;
     const amount = parseFloat(usdtAmount);
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
     if (!amount || amount <= 0)
       return errorResponse(res, 400, "Valid USDT amount required");
     if (amount < 10)
@@ -148,13 +157,15 @@ export const buyGold = async (req, res) => {
     );
     if (!user) return errorResponse(res, 404, "User not found");
 
-    const usdtBalance = user.wallet?.balances?.USDT ?? 0;
-    if (usdtBalance < amount) {
-      return errorResponse(
-        res,
-        400,
-        `Insufficient USDT. Available: $${usdtBalance.toFixed(2)}`,
-      );
+    // Pay with the chosen coin (amount is in USD)
+    const payQuote = await quotePayment(user, payCoin, amount);
+    if (!payQuote.enough) {
+      return errorResponse(res, 400, insufficientMessage(payQuote));
+    }
+    try {
+      await chargePayment(req.user._id, payQuote);
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
     }
 
     const rates = await getLiveGoldRate();
@@ -174,10 +185,7 @@ export const buyGold = async (req, res) => {
     });
 
     //  Fire and forget all writes
-    // 1. Deduct USDT
-    User.findByIdAndUpdate(req.user._id, {
-      $inc: { "wallet.balances.USDT": -amount },
-    }).catch((err) => console.error("[gold/buy] wallet deduct:", err.message));
+    // 1. (Payment was already taken above with chargePayment)
 
     // 2. Update gold position
     GoldPosition.findOne({ user: req.user._id })
@@ -233,7 +241,7 @@ export const buyGold = async (req, res) => {
       amount,
       currency: "USDT",
       reference: ref,
-      note: `Bought ${grams}g XAU @ $${rates.pricePerGram}/g (fee: $${fee})`,
+      note: `Bought ${grams}g XAU @ $${rates.pricePerGram}/g (fee: $${fee})${paidWithNote(payQuote)}`,
       processedAt: new Date(),
     }).catch((err) => console.error("[gold/buy] transaction:", err.message));
 
@@ -418,8 +426,10 @@ export const adminGetUserPosition = async (req, res) => {
 // POST /api/gold/admin/buy-for-user
 export const adminBuyForUser = async (req, res) => {
   try {
-    const { userId, usdtAmount, note } = req.body;
+    const { userId, usdtAmount, note, payWith } = req.body;
     const amount = parseFloat(usdtAmount);
+    const payCoin = normalizePayWith(payWith);
+    if (!payCoin) return errorResponse(res, 400, "Unsupported payment coin");
     if (!userId || !amount || amount <= 0) {
       return errorResponse(res, 400, "userId and valid usdtAmount required");
     }
@@ -429,13 +439,15 @@ export const adminBuyForUser = async (req, res) => {
     );
     if (!user) return errorResponse(res, 404, "User not found");
 
-    const usdtBalance = user.wallet?.balances?.USDT ?? 0;
-    if (usdtBalance < amount) {
-      return errorResponse(
-        res,
-        400,
-        `User has insufficient USDT. Available: $${usdtBalance.toFixed(2)}`,
-      );
+    // Pay with the chosen coin (amount is in USD)
+    const payQuote = await quotePayment(user, payCoin, amount);
+    if (!payQuote.enough) {
+      return errorResponse(res, 400, `User: ${insufficientMessage(payQuote)}`);
+    }
+    try {
+      await chargePayment(userId, payQuote);
+    } catch (payErr) {
+      return errorResponse(res, 400, payErr.message);
     }
 
     const rates = await getLiveGoldRate();
@@ -454,9 +466,7 @@ export const adminBuyForUser = async (req, res) => {
     });
 
     //  Fire and forget
-    User.findByIdAndUpdate(userId, {
-      $inc: { "wallet.balances.USDT": -amount },
-    }).catch((err) => console.error("[gold/admin/buy] wallet:", err.message));
+    // (Payment was already taken above with chargePayment)
 
     GoldPosition.findOne({ user: userId })
       .then(async (pos) => {
@@ -507,7 +517,7 @@ export const adminBuyForUser = async (req, res) => {
       amount,
       currency: "USDT",
       reference: ref,
-      note: note || `Admin: Bought ${grams}g XAU @ $${rates.pricePerGram}/g`,
+      note: (note || `Admin: Bought ${grams}g XAU @ $${rates.pricePerGram}/g`) + paidWithNote(payQuote),
       processedAt: new Date(),
     }).catch(() => {});
 

@@ -24,6 +24,7 @@ import BottomNav from "./BottomNav";
 import { useTranslation } from "react-i18next";
 import api from "../../services/apiService";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker from "../../components/PayWithPicker";
 
 const RISK_COLORS = {
   Low: { bg: "rgba(52,211,153,0.12)", color: "#34d399", icon: Shield },
@@ -100,6 +101,7 @@ function InvestModal({
   const [customDuration, setCustomDuration] = useState(30);
   const [planType, setPlanType] = useState("fixed");
   const [loading, setLoading] = useState(false);
+  const [payWith, setPayWith] = useState("USDT"); // coin used to invest
   const [error, setError] = useState("");
 
   const minAmount = plan?.minAmount || 100;
@@ -130,6 +132,7 @@ function InvestModal({
         market: "crypto",
         planType,
         amount,
+        payWith,
       };
 
       if (planType === "fixed" && plan) {
@@ -471,6 +474,13 @@ function InvestModal({
             </span>
           </div>
         </div>
+
+        <PayWithPicker
+          value={payWith}
+          onChange={setPayWith}
+          usdNeeded={Number(amount) || 0}
+          style={{ marginBottom: 14 }}
+        />
 
         {error && (
           <div

@@ -25,6 +25,7 @@ import BottomNav from "./BottomNav";
 import { useTranslation } from "react-i18next";
 import api from "../../services/apiService";
 import { useCurrency } from "../../context/CurrencyContext";
+import PayWithPicker from "../../components/PayWithPicker";
 
 const STRATEGY_CONFIG = {
   grid: {
@@ -74,6 +75,7 @@ function SubscribeModal({
   const { t } = useTranslation();
   const { money, usd, isUSD, currency, toUSD, inputValue } = useCurrency();
   const [amount, setAmount] = useState(bot.minDeposit || 100);
+  const [payWith, setPayWith] = useState("USDT"); // coin for fee + bot trades
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -88,6 +90,7 @@ function SubscribeModal({
       await api.post("/bots/subscribe", {
         botId: bot._id,
         allocationAmount: amount,
+        payWith,
       });
       showToast(`${t("subscribed_to")} ${bot.name}!`, "success");
       onSuccess();
@@ -336,8 +339,15 @@ function SubscribeModal({
             <span style={{ color: textClr, fontWeight: 700 }}>
               {money(bot.monthlyFee > 0 ? bot.monthlyFee : 0)}
             </span>
-          </div>
+             </div>
         </div>
+
+        <PayWithPicker
+          value={payWith}
+          onChange={setPayWith}
+          usdNeeded={(Number(amount) || 0) + (bot.monthlyFee || 0)}
+          style={{ marginBottom: 14 }}
+        />
 
         {error && (
           <div

@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "提交提款失败",
   "withdrawal_submitted": "提款已提交！",
   "withdrawal_submitted_message": "您的 {{amount}} {{coin}} 提现正在处理中，资金将很快发送到您的钱包。多交易，多收益！",
-"withdrawal_submitted_message_account": "您的 {{amount}} {{coin}} 提现正在处理中，资金将很快发送到您的账户。多交易，多收益！",
+  "withdrawal_submitted_message_account": "您的 {{amount}} {{coin}} 提现正在处理中，资金将很快发送到您的账户。多交易，多收益！",
   "to_address": "至地址",
   "pending_processing": "待处理",
   "new_withdrawal": "新提款",
@@ -2647,5 +2647,9 @@
   "paypal_email": "PayPal 邮箱",
   "skrill_email": "Skrill 邮箱",
   "fiat_withdraw_note": "从您的 USDT 余额（含 USD）支付，审核后 24 小时内处理。",
-  "payout_details_required": "请填写所有收款信息"
+  "payout_details_required": "请填写所有收款信息",
+  "pay_with": "支付方式",
+  "pay_will_use": "将使用 {{amount}}",
+  "pay_not_enough": "{{coin}} 余额不足——请选择其他币种或降低金额",
+  "pay_paid_back_usdt": "收益和回报以 USDT 返还"
 }
