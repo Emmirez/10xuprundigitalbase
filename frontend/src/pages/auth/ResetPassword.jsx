@@ -124,7 +124,7 @@ export default function ResetPassword() {
         </div>
         <span
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.2rem",
             color: textClr,
@@ -168,7 +168,7 @@ export default function ResetPassword() {
             </div>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.6rem",
                 color: textClr,
@@ -209,7 +209,7 @@ export default function ResetPassword() {
           <>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.6rem",
                 color: textClr,

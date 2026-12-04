@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   TrendingUp,
   TrendingDown,
@@ -54,9 +54,19 @@ const FEATURES = [
 
 const STATS = [
   { value: "125x", label: "fut_max_leverage", icon: Zap, color: "#f59e0b" },
-  { value: "0.02%", label: "fut_maker_fee", icon: DollarSign, color: "#34d399" },
+  {
+    value: "0.02%",
+    label: "fut_maker_fee",
+    icon: DollarSign,
+    color: "#34d399",
+  },
   { value: "100M+", label: "daily_volume", icon: Activity, color: "#60a5fa" },
-  { value: "24/7", label: "fut_trading_hours", icon: RefreshCw, color: "#a78bfa" },
+  {
+    value: "24/7",
+    label: "fut_trading_hours",
+    icon: RefreshCw,
+    color: "#a78bfa",
+  },
 ];
 
 export default function Futures() {
@@ -124,7 +134,7 @@ export default function Futures() {
               fontWeight: 700,
               fontSize: "1.2rem",
               marginBottom: 20,
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
             }}
           >
             {t("futures_calculator")}
@@ -299,7 +309,9 @@ export default function Futures() {
                 </span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between" }}>
-                <span style={{ color: mutedClr }}>{t("liquidation_price")}</span>
+                <span style={{ color: mutedClr }}>
+                  {t("liquidation_price")}
+                </span>
                 <span style={{ color: "#f87171", fontWeight: 600 }}>
                   ≈ {formatPrice(price * (1 - 1 / leverage))}
                 </span>
@@ -310,14 +322,15 @@ export default function Futures() {
 
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_trade_futures_on")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_trade_futures_on")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{
@@ -328,7 +341,12 @@ export default function Futures() {
           }}
         >
           {FEATURES.map((f) => (
-            <FeatureCard key={f.title} {...f} title={t(f.title)} desc={t(f.desc)} />
+            <FeatureCard
+              key={f.title}
+              {...f}
+              title={t(f.title)}
+              desc={t(f.desc)}
+            />
           ))}
         </div>
       </div>

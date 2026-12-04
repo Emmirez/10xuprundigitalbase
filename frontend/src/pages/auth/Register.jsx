@@ -759,7 +759,7 @@ export default function Register() {
             {/* Title */}
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.8rem",
                 color: headClr,
@@ -946,7 +946,7 @@ export default function Register() {
           <div style={{ position: "relative" }}>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 900,
                 fontSize: "clamp(2rem,3.5vw,2.8rem)",
                 color: h2Clr,
@@ -1075,7 +1075,7 @@ export default function Register() {
                 </div>
                 <span
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.2rem",
                     color: headClr,
@@ -1102,7 +1102,7 @@ export default function Register() {
             >
               <h3
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.4rem",
                   color: headClr,
@@ -1115,7 +1115,8 @@ export default function Register() {
               <p
                 style={{ color: subClr, fontSize: "0.82rem", marginBottom: 20 }}
               >
-                {t("step_x_of_y", { current: step + 1, total: STEPS.length })} — {t(STEPS[step])}
+                {t("step_x_of_y", { current: step + 1, total: STEPS.length })} —{" "}
+                {t(STEPS[step])}
               </p>
 
               <StepBar current={step} />

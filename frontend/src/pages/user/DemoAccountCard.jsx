@@ -130,7 +130,7 @@ export default function DemoAccountCard() {
             </div>
             <div
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.25rem",
                 lineHeight: 1.25,

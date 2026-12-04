@@ -22,7 +22,7 @@ import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useCurrency } from "../../context/CurrencyContext";
 
-// DEFAULT coins (always shown immediately, admin can change addresses) 
+// DEFAULT coins (always shown immediately, admin can change addresses)
 const DEFAULT_COINS = [
   {
     id: "USDT",
@@ -488,7 +488,7 @@ export default function DepositPage() {
           </div>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "1.6rem",
               color: textClr,
@@ -531,7 +531,12 @@ export default function DepositPage() {
                 value: `${amount} ${method === "bank" ? "USD" : selectedCoin.id}`,
               },
               ...(!isUSD && usdAmountForSummary > 0
-                ? [{ label: `≈ ${currency}`, value: money(usdAmountForSummary) }]
+                ? [
+                    {
+                      label: `≈ ${currency}`,
+                      value: money(usdAmountForSummary),
+                    },
+                  ]
                 : []),
               {
                 label: t("method"),
@@ -633,7 +638,7 @@ export default function DepositPage() {
       <div
         style={{ maxWidth: 560, margin: "0 auto", padding: "80px 20px 120px" }}
       >
-           <BackButton />
+        <BackButton />
         <div
           style={{
             display: "flex",
@@ -645,7 +650,7 @@ export default function DepositPage() {
         >
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "clamp(1.5rem,4vw,2rem)",
               color: textClr,
@@ -1082,11 +1087,7 @@ export default function DepositPage() {
                 marginBottom: 14,
               }}
             >
-              <StepLabel
-                num="3"
-                label={t("submitDetails")}
-                textClr={textClr}
-              />
+              <StepLabel num="3" label={t("submitDetails")} textClr={textClr} />
 
               {/* Amount toggle */}
               <div style={{ marginBottom: 14 }}>
@@ -1341,7 +1342,10 @@ export default function DepositPage() {
                     coin: selectedCoin.id,
                   })}
                   {coinPrice && !isUSD && (
-                    <span> (≈ {money(MIN_DEPOSIT[selectedCoin.id] * coinPrice)})</span>
+                    <span>
+                      {" "}
+                      (≈ {money(MIN_DEPOSIT[selectedCoin.id] * coinPrice)})
+                    </span>
                   )}
                   {coinPrice && selectedCoin.id !== "USDT" && (
                     <span
@@ -1529,7 +1533,9 @@ export default function DepositPage() {
               />
               <DepInput
                 label={
-                  isUSD ? t("amountSentUsd") : `${t("amountSent")} (${currency})`
+                  isUSD
+                    ? t("amountSentUsd")
+                    : `${t("amountSent")} (${currency})`
                 }
                 type="number"
                 placeholder="0.00"
@@ -1900,7 +1906,9 @@ function ReceiptUpload({
         }}
       >
         {t("uploadReceipt")}{" "}
-        <span style={{ color: muted, fontWeight: 400 }}>({t("optional_deposit")})</span>
+        <span style={{ color: muted, fontWeight: 400 }}>
+          ({t("optional_deposit")})
+        </span>
       </label>
       {!receipt ? (
         <div

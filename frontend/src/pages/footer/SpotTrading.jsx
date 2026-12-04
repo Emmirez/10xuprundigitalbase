@@ -148,10 +148,25 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { value: "200+", label: "spot_spot_pairs", icon: BarChart3, color: "#f59e0b" },
-  { value: "0.08%", label: "spot_maker_fee", icon: DollarSign, color: "#34d399" },
+  {
+    value: "200+",
+    label: "spot_spot_pairs",
+    icon: BarChart3,
+    color: "#f59e0b",
+  },
+  {
+    value: "0.08%",
+    label: "spot_maker_fee",
+    icon: DollarSign,
+    color: "#34d399",
+  },
   { value: "<10ms", label: "spot_execution", icon: Zap, color: "#60a5fa" },
-  { value: "24/7", label: "spot_market_hours", icon: RefreshCw, color: "#a78bfa" },
+  {
+    value: "24/7",
+    label: "spot_market_hours",
+    icon: RefreshCw,
+    color: "#a78bfa",
+  },
 ];
 
 //  Helpers
@@ -247,7 +262,7 @@ export default function SpotTrading() {
     return () => clearInterval(timerRef.current);
   }, [fetchPrices]);
 
-  //  Derive current pair live data from prices state 
+  //  Derive current pair live data from prices state
   const coinData = prices[selectedPair.cgId] || {};
   const currentPrice = coinData.usd || 0;
   const change24h = coinData.usd_24h_change || 0;
@@ -543,7 +558,7 @@ export default function SpotTrading() {
                     color: textClr,
                     fontWeight: 700,
                     fontSize: "1rem",
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     margin: 0,
                   }}
                 >
@@ -871,7 +886,7 @@ export default function SpotTrading() {
                   color: textClr,
                   fontWeight: 700,
                   fontSize: "1rem",
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   margin: 0,
                 }}
               >
@@ -1135,9 +1150,7 @@ export default function SpotTrading() {
                 marginTop: 8,
               }}
             >
-              {!isLoggedIn
-                ? t("login_to_place_trades")
-                : t("fee_info")}
+              {!isLoggedIn ? t("login_to_place_trades") : t("fee_info")}
             </p>
 
             {/* Market prices list — live from API */}
@@ -1249,14 +1262,15 @@ export default function SpotTrading() {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_spot_trade_on")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_spot_trade_on")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{

@@ -252,7 +252,7 @@ export default function APIDoc() {
         {/* Quick start */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.4rem",
             color: textClr,
@@ -341,7 +341,7 @@ client.ws.subscribe('ticker:BTC/USDT', (data) => {
               fontWeight: 700,
               fontSize: "1.05rem",
               marginBottom: 12,
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
             }}
           >
             {t("api_authentication")}
@@ -382,7 +382,7 @@ headers: {
         {/* Endpoints */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.4rem",
             color: textClr,
@@ -418,7 +418,7 @@ headers: {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.4rem",
             color: textClr,

@@ -312,7 +312,7 @@ export default function Contact() {
                 </div>
                 <h3
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.4rem",
                     color: textClr,
@@ -360,7 +360,7 @@ export default function Contact() {
               <>
                 <h3
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.3rem",
                     color: textClr,
@@ -606,14 +606,15 @@ export default function Contact() {
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             <h3
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.2rem",
                 color: textClr,
                 marginBottom: 4,
               }}
             >
-              {t("offices_lead")} <span className="gold-text">{t("offices")}</span>
+              {t("offices_lead")}{" "}
+              <span className="gold-text">{t("offices")}</span>
             </h3>
             {OFFICES.map((office) => (
               <div
@@ -795,14 +796,15 @@ export default function Contact() {
         {/* FAQ */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 6,
           }}
         >
-          {t("common_questions")} <span className="gold-text">{t("questions")}</span>
+          {t("common_questions")}{" "}
+          <span className="gold-text">{t("questions")}</span>
         </h2>
         <p style={{ color: mutedClr, fontSize: "0.875rem", marginBottom: 20 }}>
           {t("faq_subtitle")}
@@ -888,7 +890,7 @@ export default function Contact() {
       </div>
 
       <CTABanner
-       title={t("still_need_help")}
+        title={t("still_need_help")}
         subtitle={t("still_need_help_desc")}
       />
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>

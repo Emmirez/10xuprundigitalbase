@@ -90,7 +90,11 @@ const FIAT_NETWORKS = {
   skrill: { id: "SKRILL", label: "Skrill", fee: 0, minWithdraw: 10 },
 };
 const METHODS = [
-  { id: "crypto", image: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png", round: true },
+  {
+    id: "crypto",
+    image: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png",
+    round: true,
+  },
   { id: "bank", image: "/withdraw/bank.png" },
   { id: "paypal", image: "/withdraw/paypal.png" },
   { id: "skrill", image: "/withdraw/skrill.png", zoom: 1.8 }, // logo has a lot of white space
@@ -170,7 +174,10 @@ export default function WithdrawPage() {
   const coinPrice = prices[selectedCoin.id] || null;
   const amtUSD = coinPrice ? amt * coinPrice : 0;
   const coinDigits = selectedCoin.id === "USDT" ? 2 : 8;
-  const fmtCoin = (v) => Number(v).toFixed(coinDigits).replace(/\.?0+$/, "");
+  const fmtCoin = (v) =>
+    Number(v)
+      .toFixed(coinDigits)
+      .replace(/\.?0+$/, "");
 
   // KYC check
   const kycApproved = user?.kyc?.status === "approved";
@@ -204,7 +211,9 @@ export default function WithdrawPage() {
     setAmount(val);
     const n = parseFloat(val);
     setLocalAmount(
-      n > 0 && coinPrice ? String(Math.round(toLocal(n * coinPrice) * 100) / 100) : "",
+      n > 0 && coinPrice
+        ? String(Math.round(toLocal(n * coinPrice) * 100) / 100)
+        : "",
     );
   };
 
@@ -281,7 +290,14 @@ export default function WithdrawPage() {
   const payoutSummary = !isFiat
     ? ""
     : method === "bank"
-      ? [payout.accountName, payout.bankName, payout.accountNumber, payout.routingNumber && `Routing ${payout.routingNumber}`, payout.swiftCode && `SWIFT ${payout.swiftCode}`, payout.country]
+      ? [
+          payout.accountName,
+          payout.bankName,
+          payout.accountNumber,
+          payout.routingNumber && `Routing ${payout.routingNumber}`,
+          payout.swiftCode && `SWIFT ${payout.swiftCode}`,
+          payout.country,
+        ]
           .filter(Boolean)
           .join(" · ")
       : payout.email.trim();
@@ -337,8 +353,13 @@ export default function WithdrawPage() {
     }
     if (isFiat) {
       if (method === "bank") {
-        const { accountName, bankName, accountNumber, swiftCode, country } = payout;
-        if (![accountName, bankName, accountNumber, swiftCode, country].every((v) => v.trim())) {
+        const { accountName, bankName, accountNumber, swiftCode, country } =
+          payout;
+        if (
+          ![accountName, bankName, accountNumber, swiftCode, country].every(
+            (v) => v.trim(),
+          )
+        ) {
           setError(t("payout_details_required"));
           return false;
         }
@@ -380,9 +401,7 @@ export default function WithdrawPage() {
       });
       setOtpSent(true);
     } catch (err) {
-      setOtpError(
-        err.response?.data?.message || t("failed_send_code"),
-      );
+      setOtpError(err.response?.data?.message || t("failed_send_code"));
     } finally {
       setOtpSending(false);
     }
@@ -465,7 +484,7 @@ export default function WithdrawPage() {
           </div>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "1.6rem",
               color: textClr,
@@ -482,10 +501,15 @@ export default function WithdrawPage() {
               marginBottom: 28,
             }}
           >
-            {t(isFiat ? "withdrawal_submitted_message_account" : "withdrawal_submitted_message", { 
-              amount,
-              coin: selectedCoin.id,
-            })}
+            {t(
+              isFiat
+                ? "withdrawal_submitted_message_account"
+                : "withdrawal_submitted_message",
+              {
+                amount,
+                coin: selectedCoin.id,
+              },
+            )}
           </p>
           <div
             style={{
@@ -631,7 +655,7 @@ export default function WithdrawPage() {
 
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "1.8rem",
               color: textClr,
@@ -1013,7 +1037,7 @@ export default function WithdrawPage() {
 
         <h1
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 800,
             fontSize: "clamp(1.5rem,4vw,2rem)",
             color: textClr,
@@ -1051,7 +1075,9 @@ export default function WithdrawPage() {
                 style={{
                   border: `1.5px solid ${active ? "#f59e0b" : border}`,
                   background: active ? "rgba(245,158,11,0.08)" : cardBg,
-                  boxShadow: active ? "0 6px 20px rgba(245,158,11,0.15)" : "none",
+                  boxShadow: active
+                    ? "0 6px 20px rgba(245,158,11,0.15)"
+                    : "none",
                 }}
               >
                 <span
@@ -1064,8 +1090,10 @@ export default function WithdrawPage() {
                   <img
                     src={m.image}
                     alt=""
-                    style={m.zoom ? { transform: `scale(${m.zoom})` } : undefined}
-                  />  
+                    style={
+                      m.zoom ? { transform: `scale(${m.zoom})` } : undefined
+                    }
+                  />
                 </span>
                 <span
                   style={{
@@ -1112,7 +1140,8 @@ export default function WithdrawPage() {
               {t("daily_withdrawal_limit")}
             </span>
             <span style={{ color: "#f59e0b", fontWeight: 700 }}>
-              {money(dailyLimit.used)} / {money(dailyLimit.limit, { decimals: 0 })}
+              {money(dailyLimit.used)} /{" "}
+              {money(dailyLimit.limit, { decimals: 0 })}
             </span>
           </div>
           <div
@@ -1411,178 +1440,178 @@ export default function WithdrawPage() {
           </div>
         </div>
 
-               <form onSubmit={handleReview} ref={formRef}> 
+        <form onSubmit={handleReview} ref={formRef}>
           {/* Coin select */}
           {!isFiat && (
-          <div
-            style={{
-              background: cardBg,
-              border: `1px solid ${border}`,
-              borderRadius: 20,
-              padding: "20px 22px",
-              marginBottom: 16,
-            }}
-          >
             <div
               style={{
-                color: textClr,
-                fontWeight: 700,
-                fontSize: "0.875rem",
-                marginBottom: 14,
+                background: cardBg,
+                border: `1px solid ${border}`,
+                borderRadius: 20,
+                padding: "20px 22px",
+                marginBottom: 16,
               }}
             >
-              {t("select_asset_network")}
-            </div>
-
-            <div style={{ position: "relative", marginBottom: 12 }}>
-              <button
-                type="button"
-                onClick={() => setCoinDropdown((o) => !o)}
+              <div
                 style={{
-                  width: "100%",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: "12px 14px",
-                  borderRadius: 12,
-                  border: `1px solid ${border}`,
-                  background: inputBg,
-                  cursor: "pointer",
+                  color: textClr,
+                  fontWeight: 700,
+                  fontSize: "0.875rem",
+                  marginBottom: 14,
                 }}
               >
-                <img
-                  src={selectedCoin.image}
-                  alt={selectedCoin.id}
-                  width={28}
-                  height={28}
-                  style={{ borderRadius: "50%" }}
-                />
-                <span
+                {t("select_asset_network")}
+              </div>
+
+              <div style={{ position: "relative", marginBottom: 12 }}>
+                <button
+                  type="button"
+                  onClick={() => setCoinDropdown((o) => !o)}
                   style={{
-                    color: textClr,
-                    fontWeight: 700,
-                    fontSize: "0.9rem",
-                    flex: 1,
-                    textAlign: "left",
-                  }}
-                >
-                  {t(selectedCoin.labelKey)}
-                </span>
-                <ChevronDown
-                  style={{
-                    width: 14,
-                    height: 14,
-                    color: muted,
-                    transition: "transform 0.2s",
-                    transform: coinDropdown ? "rotate(180deg)" : "none",
-                  }}
-                />
-              </button>
-              {coinDropdown && (
-                <div
-                  style={{
-                    position: "absolute",
-                    top: "calc(100% + 6px)",
-                    left: 0,
-                    right: 0,
-                    zIndex: 50,
-                    background: darkMode ? "rgba(10,16,35,0.99)" : "#fff",
+                    width: "100%",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
+                    padding: "12px 14px",
+                    borderRadius: 12,
                     border: `1px solid ${border}`,
-                    borderRadius: 14,
-                    padding: 6,
-                    boxShadow: "0 16px 40px rgba(0,0,0,0.2)",
+                    background: inputBg,
+                    cursor: "pointer",
                   }}
                 >
-                  {COINS.map((coin) => (
-                    <button
-                      type="button"
-                      key={coin.id}
-                      className="coin-option"
-                      onClick={() => handleCoinSelect(coin)}
-                      style={{
-                        width: "100%",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 12,
-                        padding: "10px 12px",
-                        borderRadius: 10,
-                        border: "none",
-                        background:
-                          selectedCoin.id === coin.id
-                            ? "rgba(245,158,11,0.1)"
-                            : "transparent",
-                        cursor: "pointer",
-                      }}
-                    >
-                      <img
-                        src={coin.image}
-                        alt={coin.id}
-                        width={26}
-                        height={26}
-                        style={{ borderRadius: "50%" }}
-                      />
-                      <span
+                  <img
+                    src={selectedCoin.image}
+                    alt={selectedCoin.id}
+                    width={28}
+                    height={28}
+                    style={{ borderRadius: "50%" }}
+                  />
+                  <span
+                    style={{
+                      color: textClr,
+                      fontWeight: 700,
+                      fontSize: "0.9rem",
+                      flex: 1,
+                      textAlign: "left",
+                    }}
+                  >
+                    {t(selectedCoin.labelKey)}
+                  </span>
+                  <ChevronDown
+                    style={{
+                      width: 14,
+                      height: 14,
+                      color: muted,
+                      transition: "transform 0.2s",
+                      transform: coinDropdown ? "rotate(180deg)" : "none",
+                    }}
+                  />
+                </button>
+                {coinDropdown && (
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: "calc(100% + 6px)",
+                      left: 0,
+                      right: 0,
+                      zIndex: 50,
+                      background: darkMode ? "rgba(10,16,35,0.99)" : "#fff",
+                      border: `1px solid ${border}`,
+                      borderRadius: 14,
+                      padding: 6,
+                      boxShadow: "0 16px 40px rgba(0,0,0,0.2)",
+                    }}
+                  >
+                    {COINS.map((coin) => (
+                      <button
+                        type="button"
+                        key={coin.id}
+                        className="coin-option"
+                        onClick={() => handleCoinSelect(coin)}
                         style={{
-                          color:
-                            selectedCoin.id === coin.id ? "#f59e0b" : textClr,
-                          fontWeight: 600,
-                          fontSize: "0.875rem",
+                          width: "100%",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 12,
+                          padding: "10px 12px",
+                          borderRadius: 10,
+                          border: "none",
+                          background:
+                            selectedCoin.id === coin.id
+                              ? "rgba(245,158,11,0.1)"
+                              : "transparent",
+                          cursor: "pointer",
                         }}
                       >
-                        {t(coin.labelKey)}
+                        <img
+                          src={coin.image}
+                          alt={coin.id}
+                          width={26}
+                          height={26}
+                          style={{ borderRadius: "50%" }}
+                        />
+                        <span
+                          style={{
+                            color:
+                              selectedCoin.id === coin.id ? "#f59e0b" : textClr,
+                            fontWeight: 600,
+                            fontSize: "0.875rem",
+                          }}
+                        >
+                          {t(coin.labelKey)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {selectedCoin.networks.length > 1 && (
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                  {selectedCoin.networks.map((net) => (
+                    <button
+                      type="button"
+                      key={net.id}
+                      className="net-btn"
+                      onClick={() => {
+                        setSelectedNetwork(net);
+                        setOtp("");
+                        setOtpSent(false);
+                        setOtpError("");
+                      }}
+                      style={{
+                        padding: "6px 14px",
+                        borderRadius: 8,
+                        border: `1px solid ${selectedNetwork.id === net.id ? selectedCoin.color : border}`,
+                        background:
+                          selectedNetwork.id === net.id
+                            ? `${selectedCoin.color}15`
+                            : "transparent",
+                        color:
+                          selectedNetwork.id === net.id
+                            ? selectedCoin.color
+                            : muted,
+                        fontSize: "0.78rem",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                        transition: "all 0.15s",
+                      }}
+                    >
+                      {net.id}
+                      <span
+                        style={{
+                          opacity: 0.7,
+                          fontSize: "0.65rem",
+                          marginLeft: 4,
+                        }}
+                      >
+                        {t("fee_label")}: {net.fee} {selectedCoin.id}
                       </span>
                     </button>
                   ))}
                 </div>
               )}
             </div>
-
-            {selectedCoin.networks.length > 1 && (
-              <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                {selectedCoin.networks.map((net) => (
-                  <button
-                    type="button"
-                    key={net.id}
-                    className="net-btn"
-                    onClick={() => {
-                      setSelectedNetwork(net);
-                      setOtp("");
-                      setOtpSent(false);
-                      setOtpError("");
-                    }}
-                    style={{
-                      padding: "6px 14px",
-                      borderRadius: 8,
-                      border: `1px solid ${selectedNetwork.id === net.id ? selectedCoin.color : border}`,
-                      background:
-                        selectedNetwork.id === net.id
-                          ? `${selectedCoin.color}15`
-                          : "transparent",
-                      color:
-                        selectedNetwork.id === net.id
-                          ? selectedCoin.color
-                          : muted,
-                      fontSize: "0.78rem",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      transition: "all 0.15s",
-                    }}
-                  >
-                    {net.id}
-                    <span
-                      style={{
-                        opacity: 0.7,
-                        fontSize: "0.65rem",
-                        marginLeft: 4,
-                      }}
-                    >
-                      {t("fee_label")}: {net.fee} {selectedCoin.id}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
           )}
 
           {/* Amount + address */}
@@ -1623,111 +1652,111 @@ export default function WithdrawPage() {
                   })}
                 </label>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                {coinPrice && (
-                  <div
+                  {coinPrice && (
+                    <div
+                      style={{
+                        display: "flex",
+                        borderRadius: 8,
+                        overflow: "hidden",
+                        border: `1px solid ${border}`,
+                      }}
+                    >
+                      {["local", "coin"].map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setAmountMode(m)}
+                          style={{
+                            padding: "3px 10px",
+                            border: "none",
+                            background:
+                              amountMode === m
+                                ? "rgba(245,158,11,0.18)"
+                                : "transparent",
+                            color: amountMode === m ? "#f59e0b" : muted,
+                            fontSize: "0.7rem",
+                            fontWeight: 700,
+                            cursor: "pointer",
+                          }}
+                        >
+                          {m === "local" ? currency : selectedCoin.id}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={setMaxAmount}
                     style={{
-                      display: "flex",
-                      borderRadius: 8,
-                      overflow: "hidden",
-                      border: `1px solid ${border}`,
+                      background: "none",
+                      border: "none",
+                      color: "#f59e0b",
+                      fontSize: "0.72rem",
+                      fontWeight: 700,
+                      cursor: "pointer",
                     }}
                   >
-                    {["local", "coin"].map((m) => (
-                      <button
-                        key={m}
-                        type="button"
-                        onClick={() => setAmountMode(m)}
-                        style={{
-                          padding: "3px 10px",
-                          border: "none",
-                          background:
-                            amountMode === m
-                              ? "rgba(245,158,11,0.18)"
-                              : "transparent",
-                          color: amountMode === m ? "#f59e0b" : muted,
-                          fontSize: "0.7rem",
-                          fontWeight: 700,
-                          cursor: "pointer",
-                        }}
-                      >
-                        {m === "local" ? currency : selectedCoin.id}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <button
-                  type="button"
-                  onClick={setMaxAmount}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "#f59e0b",
-                    fontSize: "0.72rem",
-                    fontWeight: 700,
-                    cursor: "pointer",
-                  }}
-                >
-                  {t("max")}
-                </button>
+                    {t("max")}
+                  </button>
                 </div>
               </div>
               {(() => {
                 const localMode = amountMode === "local" && coinPrice;
                 return (
-              <div style={{ position: "relative" }}>
-                {localMode && inputSymbol && (
-                  <span
-                    style={{
-                      position: "absolute",
-                      left: 14,
-                      top: "50%",
-                      transform: "translateY(-50%)",
-                      color: muted,
-                      fontSize: "0.9rem",
-                      fontWeight: 600,
-                    }}
-                  >
-                    {inputSymbol}
-                  </span>
-                )}
-                <input
-                  className="wd-input"
-                  type="number"
-                  placeholder="0.00"
-                  min="0"
-                  step="any"
-                  value={localMode ? localAmount : amount}
-                  onChange={(e) =>
-                    localMode
-                      ? handleLocalChange(e.target.value)
-                      : handleCoinChange(e.target.value)
-                  }
-                  style={{
-                    width: "100%",
-                    padding: `11px 70px 11px ${localMode && inputSymbol ? 30 : 14}px`,
-                    borderRadius: 10,
-                    border: `1px solid ${border}`,
-                    background: inputBg,
-                    color: textClr,
-                    fontSize: "0.9rem",
-                    boxSizing: "border-box",
-                    fontFamily: "monospace",
-                  }}
-                />
-                <span
-                  style={{
-                    position: "absolute",
-                    right: 14,
-                    top: "50%",
-                    transform: "translateY(-50%)",
-                    color: localMode ? "#60a5fa" : selectedCoin.color,
-                    fontSize: "0.78rem",
-                    fontWeight: 700,
-                  }}
-                >
-                  {localMode ? currency : selectedCoin.id}
-                </span>
-              </div>
+                  <div style={{ position: "relative" }}>
+                    {localMode && inputSymbol && (
+                      <span
+                        style={{
+                          position: "absolute",
+                          left: 14,
+                          top: "50%",
+                          transform: "translateY(-50%)",
+                          color: muted,
+                          fontSize: "0.9rem",
+                          fontWeight: 600,
+                        }}
+                      >
+                        {inputSymbol}
+                      </span>
+                    )}
+                    <input
+                      className="wd-input"
+                      type="number"
+                      placeholder="0.00"
+                      min="0"
+                      step="any"
+                      value={localMode ? localAmount : amount}
+                      onChange={(e) =>
+                        localMode
+                          ? handleLocalChange(e.target.value)
+                          : handleCoinChange(e.target.value)
+                      }
+                      style={{
+                        width: "100%",
+                        padding: `11px 70px 11px ${localMode && inputSymbol ? 30 : 14}px`,
+                        borderRadius: 10,
+                        border: `1px solid ${border}`,
+                        background: inputBg,
+                        color: textClr,
+                        fontSize: "0.9rem",
+                        boxSizing: "border-box",
+                        fontFamily: "monospace",
+                      }}
+                    />
+                    <span
+                      style={{
+                        position: "absolute",
+                        right: 14,
+                        top: "50%",
+                        transform: "translateY(-50%)",
+                        color: localMode ? "#60a5fa" : selectedCoin.color,
+                        fontSize: "0.78rem",
+                        fontWeight: 700,
+                      }}
+                    >
+                      {localMode ? currency : selectedCoin.id}
+                    </span>
+                  </div>
                 );
               })()}
               {/* Equivalent line */}
@@ -1804,54 +1833,59 @@ export default function WithdrawPage() {
                   coin: selectedCoin.id,
                 })}
                 {coinPrice && !isUSD && (
-                  <span> (≈ {money(selectedNetwork.minWithdraw * coinPrice)})</span>
+                  <span>
+                    {" "}
+                    (≈ {money(selectedNetwork.minWithdraw * coinPrice)})
+                  </span>
                 )}
               </div>
             </div>
 
             {/* Destination address (crypto) / payout details (bank, PayPal, Skrill) */}
             {!isFiat ? (
-            <div>
-              <label
-                style={{
-                  color: muted,
-                  fontSize: "0.75rem",
-                  fontWeight: 500,
-                  display: "block",
-                  marginBottom: 6,
-                }}
-              >
-                {t("destination_address")}
-              </label>
-              <input
-                className="wd-input"
-                type="text"
-                placeholder={t("address_placeholder", {
-                  coin: selectedCoin.id,
-                  network: selectedNetwork.id,
-                })}
-                value={address}
-                onChange={(e) => setAddress(e.target.value)}
-                style={{
-                  width: "100%",
-                  padding: "11px 14px",
-                  borderRadius: 10,
-                  border: `1px solid ${border}`,
-                  background: inputBg,
-                  color: textClr,
-                  fontSize: "0.82rem",
-                  boxSizing: "border-box",
-                  fontFamily: "monospace",
-                }}
-              />
-              <div style={{ color: muted, fontSize: "0.7rem", marginTop: 4 }}>
-                <Trans
-                  i18nKey="address_network_warning"
-                  values={{ network: selectedNetwork.label }}
-                  components={{ strong: <strong style={{ color: "#f59e0b" }} /> }}
+              <div>
+                <label
+                  style={{
+                    color: muted,
+                    fontSize: "0.75rem",
+                    fontWeight: 500,
+                    display: "block",
+                    marginBottom: 6,
+                  }}
+                >
+                  {t("destination_address")}
+                </label>
+                <input
+                  className="wd-input"
+                  type="text"
+                  placeholder={t("address_placeholder", {
+                    coin: selectedCoin.id,
+                    network: selectedNetwork.id,
+                  })}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  style={{
+                    width: "100%",
+                    padding: "11px 14px",
+                    borderRadius: 10,
+                    border: `1px solid ${border}`,
+                    background: inputBg,
+                    color: textClr,
+                    fontSize: "0.82rem",
+                    boxSizing: "border-box",
+                    fontFamily: "monospace",
+                  }}
                 />
+                <div style={{ color: muted, fontSize: "0.7rem", marginTop: 4 }}>
+                  <Trans
+                    i18nKey="address_network_warning"
+                    values={{ network: selectedNetwork.label }}
+                    components={{
+                      strong: <strong style={{ color: "#f59e0b" }} />,
+                    }}
+                  />
+                </div>
               </div>
-            </div>
             ) : (
               <div>
                 <div
@@ -1866,17 +1900,47 @@ export default function WithdrawPage() {
                 </div>
                 {(method === "bank"
                   ? [
-                      { key: "accountName", label: t("accountName"), ph: "John Smith" },
-                      { key: "bankName", label: t("bankName"), ph: "UBS / Deutsche Bank" },
-                      { key: "accountNumber", label: t("account_number_iban"), ph: "CH93 0076 2011 6238 5295 7", mono: true },
-                      { key: "routingNumber", label: `${t("routingNumber")} ${t("optional")}`, ph: "021000021", mono: true },
-                      { key: "swiftCode", label: t("swiftCode"), ph: "UBSWCHZH80A", mono: true },
-                      { key: "country", label: t("country"), ph: "Switzerland" },
+                      {
+                        key: "accountName",
+                        label: t("accountName"),
+                        ph: "John Smith",
+                      },
+                      {
+                        key: "bankName",
+                        label: t("bankName"),
+                        ph: "UBS / Deutsche Bank",
+                      },
+                      {
+                        key: "accountNumber",
+                        label: t("account_number_iban"),
+                        ph: "CH93 0076 2011 6238 5295 7",
+                        mono: true,
+                      },
+                      {
+                        key: "routingNumber",
+                        label: `${t("routingNumber")} ${t("optional")}`,
+                        ph: "021000021",
+                        mono: true,
+                      },
+                      {
+                        key: "swiftCode",
+                        label: t("swiftCode"),
+                        ph: "UBSWCHZH80A",
+                        mono: true,
+                      },
+                      {
+                        key: "country",
+                        label: t("country"),
+                        ph: "Switzerland",
+                      },
                     ]
                   : [
                       {
                         key: "email",
-                        label: method === "paypal" ? t("paypal_email") : t("skrill_email"),
+                        label:
+                          method === "paypal"
+                            ? t("paypal_email")
+                            : t("skrill_email"),
                         ph: "name@example.com",
                         type: "email",
                       },
@@ -1917,7 +1981,9 @@ export default function WithdrawPage() {
                     />
                   </div>
                 ))}
-                <div style={{ color: muted, fontSize: "0.7rem", lineHeight: 1.5 }}>
+                <div
+                  style={{ color: muted, fontSize: "0.7rem", lineHeight: 1.5 }}
+                >
                   {t("fiat_withdraw_note")}
                 </div>
               </div>

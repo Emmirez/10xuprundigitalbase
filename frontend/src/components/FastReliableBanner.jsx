@@ -5,9 +5,24 @@ import { useTheme } from "../context/ThemeContext";
 const SUPPORT_EMAIL = "support@10xuprundigitalbase.com";
 
 const LOGOS = [
-  { src: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png", alt: "BTC", top: 0, left: 18 },
-  { src: "https://assets.coingecko.com/coins/images/279/small/ethereum.png", alt: "ETH", top: 18, left: 0 },
-  { src: "https://assets.coingecko.com/coins/images/325/small/Tether.png", alt: "USDT", top: 22, left: 30 },
+  {
+    src: "https://assets.coingecko.com/coins/images/1/small/bitcoin.png",
+    alt: "BTC",
+    top: 0,
+    left: 18,
+  },
+  {
+    src: "https://assets.coingecko.com/coins/images/279/small/ethereum.png",
+    alt: "ETH",
+    top: 18,
+    left: 0,
+  },
+  {
+    src: "https://assets.coingecko.com/coins/images/325/small/Tether.png",
+    alt: "USDT",
+    top: 22,
+    left: 30,
+  },
 ];
 
 export default function FastReliableBanner({ style }) {
@@ -40,7 +55,9 @@ export default function FastReliableBanner({ style }) {
       `}</style>
 
       {/* Overlapping coin logos */}
-      <div style={{ position: "relative", width: 62, height: 58, flexShrink: 0 }}>
+      <div
+        style={{ position: "relative", width: 62, height: 58, flexShrink: 0 }}
+      >
         {LOGOS.map((l) => (
           <img
             key={l.alt}
@@ -62,10 +79,17 @@ export default function FastReliableBanner({ style }) {
       </div>
 
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
           <span
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1rem",
               color: textClr,
@@ -112,7 +136,8 @@ export default function FastReliableBanner({ style }) {
           width: 42,
           height: 30,
           borderRadius: 99,
-          background: "linear-gradient(90deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.55) 100%)",
+          background:
+            "linear-gradient(90deg, rgba(245,158,11,0) 0%, rgba(245,158,11,0.55) 100%)",
           display: "flex",
           alignItems: "center",
           justifyContent: "flex-end",
@@ -123,7 +148,9 @@ export default function FastReliableBanner({ style }) {
           letterSpacing: "-2px",
         }}
       >
-        <span style={{ animation: "frChevron 1.2s ease-in-out infinite" }}>›››</span>
+        <span style={{ animation: "frChevron 1.2s ease-in-out infinite" }}>
+          ›››
+        </span>
       </div>
     </div>
   );

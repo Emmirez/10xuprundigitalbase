@@ -107,7 +107,7 @@ export default function Press() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,
@@ -196,7 +196,7 @@ export default function Press() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,
@@ -259,7 +259,7 @@ export default function Press() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,

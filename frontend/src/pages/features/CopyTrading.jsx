@@ -174,7 +174,7 @@ export default function CopyTrading() {
           </div>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 900,
               fontSize: "clamp(2rem,5vw,3.5rem)",
               color: headClr,
@@ -251,7 +251,7 @@ export default function CopyTrading() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.8rem",
                   color: "#f59e0b",
@@ -272,7 +272,7 @@ export default function CopyTrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -425,7 +425,7 @@ export default function CopyTrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -478,7 +478,9 @@ export default function CopyTrading() {
                     marginBottom: 14,
                   }}
                 >
-                  <step.icon style={{ width: 18, height: 18, color: "#f59e0b" }} />
+                  <step.icon
+                    style={{ width: 18, height: 18, color: "#f59e0b" }}
+                  />
                 </div>
                 <div
                   style={{
@@ -508,7 +510,7 @@ export default function CopyTrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -546,7 +548,9 @@ export default function CopyTrading() {
                     marginBottom: 14,
                   }}
                 >
-                  <feature.icon style={{ width: 18, height: 18, color: "#f59e0b" }} />
+                  <feature.icon
+                    style={{ width: 18, height: 18, color: "#f59e0b" }}
+                  />
                 </div>
                 <div
                   style={{
@@ -600,7 +604,7 @@ export default function CopyTrading() {
           />
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,

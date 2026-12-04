@@ -133,9 +133,7 @@ export default function StatsGrid() {
   const items = [
     {
       labelKey: "total_balance",
-      value: balanceLoading
-        ? "—"
-        : money(totalBalance, { decimals: 2 }),
+      value: balanceLoading ? "—" : money(totalBalance, { decimals: 2 }),
       color: "#f59e0b",
       icon: Wallet,
       isLoading: balanceLoading,
@@ -229,7 +227,7 @@ export default function StatsGrid() {
             ) : (
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.3rem",
                   color: s.color,

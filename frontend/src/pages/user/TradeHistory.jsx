@@ -145,7 +145,7 @@ export default function TradesPage() {
             marginBottom: 20,
           }}
         >
-        <BackButton style={{ marginBottom: 0 }} />
+          <BackButton style={{ marginBottom: 0 }} />
         </div>
 
         <div
@@ -161,7 +161,7 @@ export default function TradesPage() {
           <div>
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.4rem,4vw,1.8rem)",
                 color: textClr,
@@ -443,7 +443,7 @@ export default function TradesPage() {
                             color: "#a78bfa",
                           }}
                         >
-                           {t("copy")}
+                          {t("copy")}
                         </span>
                       )}
                     </div>

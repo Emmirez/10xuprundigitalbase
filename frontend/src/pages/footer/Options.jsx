@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   TrendingUp,
   TrendingDown,
@@ -53,9 +53,19 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { value: "24/7", label: "opt_trading_hours", icon: Activity, color: "#f59e0b" },
+  {
+    value: "24/7",
+    label: "opt_trading_hours",
+    icon: Activity,
+    color: "#f59e0b",
+  },
   { value: "1H-3M", label: "opt_expiries", icon: Calendar, color: "#34d399" },
-  { value: "0.05%", label: "opt_options_fee", icon: DollarSign, color: "#60a5fa" },
+  {
+    value: "0.05%",
+    label: "opt_options_fee",
+    icon: DollarSign,
+    color: "#60a5fa",
+  },
   { value: "50+", label: "opt_pairs", icon: TrendingUp, color: "#a78bfa" },
 ];
 
@@ -113,7 +123,7 @@ export default function Options() {
               fontWeight: 700,
               fontSize: "1.2rem",
               marginBottom: 20,
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
             }}
           >
             {t("options_strategy_builder")}
@@ -290,14 +300,15 @@ export default function Options() {
 
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_trade_options_on")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_trade_options_on")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{
@@ -308,7 +319,12 @@ export default function Options() {
           }}
         >
           {FEATURES.map((f) => (
-            <FeatureCard key={f.title} {...f} title={t(f.title)} desc={t(f.desc)} />
+            <FeatureCard
+              key={f.title}
+              {...f}
+              title={t(f.title)}
+              desc={t(f.desc)}
+            />
           ))}
         </div>
       </div>

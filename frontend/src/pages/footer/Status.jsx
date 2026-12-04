@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   CheckCircle,
   XCircle,
@@ -206,7 +206,9 @@ export default function Status() {
     }
   };
 
-  const overallStatus = SERVICES.every((service) => service.status === "operational")
+  const overallStatus = SERVICES.every(
+    (service) => service.status === "operational",
+  )
     ? t("all_systems_operational")
     : t("some_systems_degraded");
 
@@ -285,7 +287,7 @@ export default function Status() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,
@@ -346,7 +348,7 @@ export default function Status() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,
@@ -438,7 +440,7 @@ export default function Status() {
         <div style={{ marginBottom: 60 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: textClr,

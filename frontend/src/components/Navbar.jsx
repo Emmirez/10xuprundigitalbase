@@ -152,7 +152,10 @@ export default function Navbar({ darkMode, setDarkMode }) {
               style={{ textDecoration: "none", minWidth: 0 }} 
             >
                        <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="navbar-logo-img w-10 h-10" style={{ objectFit: "contain", flexShrink: 0 }} />
-              <span className="font-display font-bold text-xl navbar-logo-text">
+                           <span
+                className="font-bold text-xl navbar-logo-text"
+                style={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 800, letterSpacing: "-0.02em" }}
+              > 
                 10xUprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>
               </span>
             </Link>

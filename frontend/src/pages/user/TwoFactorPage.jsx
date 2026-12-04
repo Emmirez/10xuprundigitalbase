@@ -188,7 +188,7 @@ export default function TwoFactorPage() {
           animation: "fadeUp 0.3s ease",
         }}
       >
-          <BackButton />
+        <BackButton />
         <div style={{ textAlign: "center", marginBottom: 28 }}>
           <div
             style={{
@@ -208,7 +208,7 @@ export default function TwoFactorPage() {
             )}
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.3rem,4vw,1.8rem)",
                 color: textClr,

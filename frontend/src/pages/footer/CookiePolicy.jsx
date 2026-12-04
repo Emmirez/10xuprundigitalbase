@@ -114,7 +114,7 @@ export default function CookiePolicy() {
         {/* Cookie Types */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -233,7 +233,7 @@ export default function CookiePolicy() {
         {/* How to Control Cookies */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -289,7 +289,7 @@ export default function CookiePolicy() {
         {/* FAQ */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,

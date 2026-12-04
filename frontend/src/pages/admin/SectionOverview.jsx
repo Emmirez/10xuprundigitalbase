@@ -182,7 +182,7 @@ export default function SectionOverview({
             <div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 800,
                   fontSize: "1.2rem",
                   color: c.color,

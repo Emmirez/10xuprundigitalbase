@@ -478,7 +478,7 @@ export default function PortfolioPage() {
     try {
       const [txRes, tradeRes] = await Promise.all([
         api.get("/users/transactions?limit=50"),
-        api.get("/trades/all-history?limit=50"), 
+        api.get("/trades/all-history?limit=50"),
       ]);
       setTransactions(txRes.data?.data || []);
       setTrades(tradeRes.data?.data?.trades || []);
@@ -542,10 +542,10 @@ export default function PortfolioPage() {
   };
 
   // Get translated display for transaction filter
-const getTxFilterLabel = (filter) => {
-  if (filter === "all") return t("all");
-  return t(filter);
-};
+  const getTxFilterLabel = (filter) => {
+    if (filter === "all") return t("all");
+    return t(filter);
+  };
 
   return (
     <div
@@ -573,7 +573,7 @@ const getTxFilterLabel = (filter) => {
         <div style={{ marginBottom: 28 }}>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "clamp(1.6rem,4vw,2.2rem)",
               color: textClr,
@@ -653,7 +653,7 @@ const getTxFilterLabel = (filter) => {
               ) : s.isCount ? (
                 <div
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 800,
                     fontSize: "1.8rem",
                     color: textClr,
@@ -664,7 +664,7 @@ const getTxFilterLabel = (filter) => {
               ) : s.isPct ? (
                 <div
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 800,
                     fontSize: "1.8rem",
                     color: (s.pct ?? 0) >= 0 ? "#34d399" : "#f87171",
@@ -676,7 +676,7 @@ const getTxFilterLabel = (filter) => {
                 <>
                   <div
                     style={{
-                      fontFamily: '"Playfair Display",serif',
+                      fontFamily: '"Montserrat",sans-serif',
                       fontWeight: 800,
                       fontSize: "clamp(1.4rem,3vw,1.8rem)",
                       color: (s.value || 0) >= 0 ? "#34d399" : "#f87171",
@@ -707,7 +707,7 @@ const getTxFilterLabel = (filter) => {
                 <>
                   <div
                     style={{
-                      fontFamily: '"Playfair Display",serif',
+                      fontFamily: '"Montserrat",sans-serif',
                       fontWeight: 800,
                       fontSize: "clamp(1.4rem,3vw,1.8rem)",
                       color: textClr,
@@ -779,7 +779,7 @@ const getTxFilterLabel = (filter) => {
               {displayValue != null && (
                 <div
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 800,
                     fontSize: "1.5rem",
                     color: textClr,

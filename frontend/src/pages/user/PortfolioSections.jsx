@@ -306,7 +306,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
               <span
                 style={{ color: textClr, fontWeight: 700, fontSize: "0.95rem" }}
               >
-                 {t("portfolio_value")}
+                {t("portfolio_value")}
               </span>
               <button
                 className="refresh-btn"
@@ -368,7 +368,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
               <>
                 <div
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 800,
                     fontSize: "clamp(1.5rem,4vw,2.1rem)",
                     color: textClr,
@@ -404,7 +404,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
                     }}
                   >
                     {isUp ? "+" : ""}
-                    {portfolio24hPct.toFixed(2)}%  {t("today")}
+                    {portfolio24hPct.toFixed(2)}% {t("today")}
                   </span>
                 </div>
               </>
@@ -483,7 +483,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
                     fontSize: "0.78rem",
                   }}
                 >
-                   {t("no_chart_data")}
+                  {t("no_chart_data")}
                 </div>
               )}
             </div>
@@ -525,11 +525,11 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
           <span
             style={{ color: textClr, fontWeight: 700, fontSize: "0.95rem" }}
           >
-             {t("my_assets")}
+            {t("my_assets")}
           </span>
           {!priceLoading && !priceError && (
             <span style={{ color: muted, fontSize: "0.68rem" }}>
-               {t("live_prices")}
+              {t("live_prices")}
             </span>
           )}
         </div>
@@ -714,7 +714,9 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
                       fontFamily: "monospace",
                     }}
                   >
-                    {money(price, { decimals: price < 1 ? 4 : price < 10 ? 3 : 2 })}
+                    {money(price, {
+                      decimals: price < 1 ? 4 : price < 10 ? 3 : 2,
+                    })}
                   </span>
                 ) : (
                   <span style={{ color: "#f87171", fontSize: "0.68rem" }}>
@@ -834,7 +836,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
                   flexShrink: 0,
                 }}
               >
-                  {t("retry")}
+                {t("retry")}
               </button>
             </div>
           )}
@@ -869,7 +871,7 @@ export default function PortfolioSections({ darkMode, userHoldings }) {
               e.currentTarget.style.borderColor = border;
             }}
           >
-           {t("view_portfolio")}
+            {t("view_portfolio")}
           </Link>
         </div>
       </div>

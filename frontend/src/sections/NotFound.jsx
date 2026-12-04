@@ -94,14 +94,14 @@ export default function NotFound() {
           marginBottom: 48,
         }}
       >
-             <img
+        <img
           src="/android-chrome-192x192.png"
           alt="10xUprunDigitalBase"
           style={{ width: 42, height: 42, flexShrink: 0, objectFit: "contain" }}
         />
         <span
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.2rem",
             color: textClr,
@@ -129,7 +129,7 @@ export default function NotFound() {
         {/* 404 number */}
         <div
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontSize: "clamp(6rem,20vw,10rem)",
             fontWeight: 900,
             lineHeight: 1,
@@ -146,14 +146,14 @@ export default function NotFound() {
 
         <h1
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "clamp(1.4rem,4vw,2rem)",
             color: textClr,
             marginBottom: 12,
           }}
         >
-          {t('page_not_found')}
+          {t("page_not_found")}
         </h1>
         <p
           style={{
@@ -163,7 +163,7 @@ export default function NotFound() {
             marginBottom: 32,
           }}
         >
-          {t('page_not_found_desc')}
+          {t("page_not_found_desc")}
         </p>
 
         {/* Countdown */}
@@ -317,7 +317,8 @@ export default function NotFound() {
           marginTop: 24,
         }}
       >
-        © {new Date().getFullYear()} 10xUprunDigitalBase Ltd. {t('all_rights_reserved')}
+        © {new Date().getFullYear()} 10xUprunDigitalBase Ltd.{" "}
+        {t("all_rights_reserved")}
       </p>
 
       <style>{`

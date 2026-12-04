@@ -205,7 +205,7 @@ export default function CashManagement() {
   return (
     <FeaturePage>
       <FeatureHero
-       badge={t("cash_management")}
+        badge={t("cash_management")}
         title={t("make_your_cash")}
         highlight={t("work_harder")}
         subtitle={t("cash_management_subtitle")}
@@ -230,7 +230,7 @@ export default function CashManagement() {
         {/* Plan cards */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -364,7 +364,7 @@ export default function CashManagement() {
                 fontWeight: 700,
                 fontSize: "1.05rem",
                 marginBottom: 4,
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
               }}
             >
               {t("earnings_calculator")}
@@ -547,7 +547,7 @@ export default function CashManagement() {
                 fontWeight: 700,
                 fontSize: "1.05rem",
                 marginBottom: 4,
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
               }}
             >
               {t("live_rates")}
@@ -628,7 +628,7 @@ export default function CashManagement() {
         {/* Historical / projected returns */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -709,7 +709,7 @@ export default function CashManagement() {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -735,7 +735,7 @@ export default function CashManagement() {
         {/* FAQ */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,

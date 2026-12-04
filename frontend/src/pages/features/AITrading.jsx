@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   Cpu,
@@ -228,7 +228,7 @@ export default function AITrading() {
           </div>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 900,
               fontSize: "clamp(2rem,5vw,3.5rem)",
               color: headClr,
@@ -264,7 +264,8 @@ export default function AITrading() {
               fontSize: "0.95rem",
             }}
           >
-            {t("access_ai_signals")} <ArrowRight style={{ width: 16, height: 16 }} />
+            {t("access_ai_signals")}{" "}
+            <ArrowRight style={{ width: 16, height: 16 }} />
           </Link>
         </div>
 
@@ -304,7 +305,7 @@ export default function AITrading() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.8rem",
                   color: "#f59e0b",
@@ -325,7 +326,7 @@ export default function AITrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -660,7 +661,7 @@ export default function AITrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -752,7 +753,7 @@ export default function AITrading() {
           />
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -786,7 +787,8 @@ export default function AITrading() {
               position: "relative",
             }}
           >
-            {t("get_ai_access")} <ArrowRight style={{ width: 16, height: 16 }} />
+            {t("get_ai_access")}{" "}
+            <ArrowRight style={{ width: 16, height: 16 }} />
           </Link>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   Briefcase,
   MapPin,
@@ -152,7 +152,9 @@ export default function Careers() {
   ];
 
   const filtered =
-    activeDept === t("dept_all") ? JOBS : JOBS.filter((j) => j.dept === activeDept);
+    activeDept === t("dept_all")
+      ? JOBS
+      : JOBS.filter((j) => j.dept === activeDept);
 
   const cardBg = darkMode ? "rgba(15,23,42,0.8)" : "rgba(255,255,255,0.95)";
   const textClr = darkMode ? "#f1f5f9" : "#0f172a";
@@ -191,7 +193,7 @@ export default function Careers() {
             >
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "2rem",
                   color: s.color,
@@ -211,14 +213,15 @@ export default function Careers() {
         {/* Perks */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 6,
           }}
         >
-          {t("why_work_at")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_work_at")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <p style={{ color: mutedClr, fontSize: "0.875rem", marginBottom: 24 }}>
           {t("careers_perks_subtitle")}
@@ -239,7 +242,7 @@ export default function Careers() {
         {/* Open roles */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -401,7 +404,9 @@ export default function Careers() {
                       marginBottom: 16,
                     }}
                   >
-                    {t("job_description_prefix")} {job.title} {t("job_description_suffix")} {job.dept} {t("job_description_team")}
+                    {t("job_description_prefix")} {job.title}{" "}
+                    {t("job_description_suffix")} {job.dept}{" "}
+                    {t("job_description_team")}
                   </p>
                   <div
                     style={{
@@ -451,10 +456,7 @@ export default function Careers() {
           ))}
         </div>
       </div>
-      <CTABanner
-        title={t("cta_dont_see_role")}
-        subtitle={t("cta_send_cv")}
-      />
+      <CTABanner title={t("cta_dont_see_role")} subtitle={t("cta_send_cv")} />
     </FeaturePage>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import {
   Search,
   HelpCircle,
@@ -106,7 +106,8 @@ export default function HelpCenter() {
   const { t } = useTranslation();
   const { darkMode } = useTheme();
   // Translate built-in content (fallback articles use i18n keys); live feed text is shown as-is
-  const tr = (s) => (typeof s === "string" && /^help_[a-z0-9_]+$/.test(s) ? t(s) : s);
+  const tr = (s) =>
+    typeof s === "string" && /^help_[a-z0-9_]+$/.test(s) ? t(s) : s;
   const faqs = FAQS.map((f) => ({ q: t(f.q), a: t(f.a) }));
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedFaq, setExpandedFaq] = useState(null);
@@ -292,7 +293,7 @@ export default function HelpCenter() {
             >
               <h2
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.5rem",
                   color: textClr,
@@ -327,7 +328,8 @@ export default function HelpCenter() {
                 }}
               >
                 <p style={{ color: mutedClr }}>
-                  {t("no_results_found")} "{searchQuery}". {t("try_different_keywords")}
+                  {t("no_results_found")} "{searchQuery}".{" "}
+                  {t("try_different_keywords")}
                 </p>
               </div>
             ) : (
@@ -438,7 +440,8 @@ export default function HelpCenter() {
                                 gap: 4,
                               }}
                             >
-                              {t("read_article")} <ExternalLink className="w-3 h-3" />
+                              {t("read_article")}{" "}
+                              <ExternalLink className="w-3 h-3" />
                             </div>
                           </div>
                         </a>
@@ -529,7 +532,7 @@ export default function HelpCenter() {
           <div style={{ marginBottom: 60 }}>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.8rem",
                 color: textClr,
@@ -653,14 +656,15 @@ export default function HelpCenter() {
           <div style={{ marginBottom: 60 }}>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.8rem",
                 color: textClr,
                 marginBottom: 24,
               }}
             >
-              {t("frequently_asked_questions")}  <span className="gold-text">{t("questions")}</span>
+              {t("frequently_asked_questions")}{" "}
+              <span className="gold-text">{t("questions")}</span>
             </h2>
             <div style={{ display: "grid", gap: 12 }}>
               {faqs.map((faq, idx) => (

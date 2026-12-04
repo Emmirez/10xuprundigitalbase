@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
   TrendingUp,
@@ -193,7 +193,7 @@ export default function Staking() {
         {/* Staking Plans */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -312,7 +312,7 @@ export default function Staking() {
               fontWeight: 700,
               fontSize: "1.2rem",
               marginBottom: 20,
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
             }}
           >
             {t("staking_calculator")}
@@ -400,7 +400,9 @@ export default function Staking() {
                     marginBottom: 8,
                   }}
                 >
-                  <span style={{ color: mutedClr }}>{t("est_annual_reward")}</span>
+                  <span style={{ color: mutedClr }}>
+                    {t("est_annual_reward")}
+                  </span>
                   <span style={{ color: "#f59e0b", fontWeight: 600 }}>
                     ≈{" "}
                     {(
@@ -416,7 +418,9 @@ export default function Staking() {
                     marginBottom: 8,
                   }}
                 >
-                  <span style={{ color: mutedClr }}>{t("est_monthly_reward")}</span>
+                  <span style={{ color: mutedClr }}>
+                    {t("est_monthly_reward")}
+                  </span>
                   <span style={{ color: "#34d399", fontWeight: 600 }}>
                     ≈{" "}
                     {(
@@ -430,7 +434,9 @@ export default function Staking() {
                 <div
                   style={{ display: "flex", justifyContent: "space-between" }}
                 >
-                  <span style={{ color: mutedClr }}>{t("est_daily_reward")}</span>
+                  <span style={{ color: mutedClr }}>
+                    {t("est_daily_reward")}
+                  </span>
                   <span style={{ color: "#60a5fa", fontWeight: 600 }}>
                     ≈{" "}
                     {(
@@ -476,14 +482,15 @@ export default function Staking() {
 
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_stake_with")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_stake_with")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{
@@ -494,7 +501,12 @@ export default function Staking() {
           }}
         >
           {FEATURES.map((feature) => (
-            <FeatureCard key={feature.title} {...feature} title={t(feature.title)} desc={t(feature.desc)} />
+            <FeatureCard
+              key={feature.title}
+              {...feature}
+              title={t(feature.title)}
+              desc={t(feature.desc)}
+            />
           ))}
         </div>
       </div>

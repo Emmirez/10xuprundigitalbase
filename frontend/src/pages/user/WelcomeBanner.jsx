@@ -340,7 +340,7 @@ export default function WelcomeBanner() {
           </div>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "clamp(1.3rem,3vw,1.8rem)",
               color: textClr,
@@ -401,7 +401,7 @@ export default function WelcomeBanner() {
           </div>
           <div
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 800,
               fontSize: "1.4rem",
               color: "#f59e0b",
@@ -525,7 +525,7 @@ export default function WelcomeBanner() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 800,
                   fontSize: "1.3rem",
                   color: active.color,

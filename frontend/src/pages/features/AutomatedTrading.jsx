@@ -1,5 +1,5 @@
 import React from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import {
   Cpu,
@@ -125,7 +125,7 @@ export default function AutomatedTrading() {
           </div>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 900,
               fontSize: "clamp(2rem,5vw,3.5rem)",
               color: headClr,
@@ -161,7 +161,8 @@ export default function AutomatedTrading() {
               fontSize: "0.95rem",
             }}
           >
-            {t("start_automating")} <ArrowRight style={{ width: 16, height: 16 }} />
+            {t("start_automating")}{" "}
+            <ArrowRight style={{ width: 16, height: 16 }} />
           </Link>
         </div>
 
@@ -201,7 +202,7 @@ export default function AutomatedTrading() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.8rem",
                   color: "#f59e0b",
@@ -263,8 +264,9 @@ export default function AutomatedTrading() {
                 # 10xUprunDigitalBase {t("automated_strategy")}
               </div>
               <div style={{ color: "#60a5fa" }}>
-                from <span style={{ color: "#f1f5f9" }}>10xuprundigitalbase</span> import
-                Strategy
+                from{" "}
+                <span style={{ color: "#f1f5f9" }}>10xuprundigitalbase</span>{" "}
+                import Strategy
               </div>
               <br />
               <div style={{ color: "#60a5fa" }}>
@@ -368,7 +370,7 @@ export default function AutomatedTrading() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -460,7 +462,7 @@ export default function AutomatedTrading() {
           />
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -494,7 +496,8 @@ export default function AutomatedTrading() {
               position: "relative",
             }}
           >
-            {t("create_free_account")} <ArrowRight style={{ width: 16, height: 16 }} />
+            {t("create_free_account")}{" "}
+            <ArrowRight style={{ width: 16, height: 16 }} />
           </Link>
         </div>
       </div>

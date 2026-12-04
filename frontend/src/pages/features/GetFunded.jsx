@@ -155,7 +155,7 @@ export default function GetFunded() {
           </div>
           <h1
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 900,
               fontSize: "clamp(2rem,5vw,3.5rem)",
               color: headClr,
@@ -232,7 +232,7 @@ export default function GetFunded() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.8rem",
                   color: "#f59e0b",
@@ -253,7 +253,7 @@ export default function GetFunded() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -336,7 +336,7 @@ export default function GetFunded() {
         <div style={{ marginBottom: 56 }}>
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,
@@ -411,7 +411,7 @@ export default function GetFunded() {
                       style={{
                         color: plan.color,
                         fontSize: "1.4rem",
-                        fontFamily: '"Playfair Display",serif',
+                        fontFamily: '"Montserrat",sans-serif',
                         fontWeight: 700,
                       }}
                     >
@@ -543,7 +543,7 @@ export default function GetFunded() {
           />
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.8rem",
               color: headClr,

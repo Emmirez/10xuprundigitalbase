@@ -503,11 +503,12 @@ export default function DashboardNav() {
               alt="10xUprunDigitalBase"
               style={{ width: 36, height: 36, flexShrink: 0, objectFit: "contain" }}
             />
-              <span
+                    <span
               className="dash-brand-text"
               style={{
-                fontFamily: '"Playfair Display",serif',
-                fontWeight: 700,
+                fontFamily: '"Montserrat", sans-serif',
+                fontWeight: 800,
+                letterSpacing: "-0.02em",
                 color: textClr,
               }}
             >

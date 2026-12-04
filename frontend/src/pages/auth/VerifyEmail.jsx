@@ -67,14 +67,14 @@ export default function VerifyEmail() {
           marginBottom: 40,
         }}
       >
-             <img
+        <img
           src="/android-chrome-192x192.png"
           alt="10xUprunDigitalBase"
           style={{ width: 42, height: 42, flexShrink: 0, objectFit: "contain" }}
         />
         <span
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.2rem",
             color: textClr,
@@ -125,7 +125,7 @@ export default function VerifyEmail() {
             </div>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.6rem",
                 color: textClr,
@@ -161,7 +161,7 @@ export default function VerifyEmail() {
             </div>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.6rem",
                 color: textClr,
@@ -218,7 +218,7 @@ export default function VerifyEmail() {
             </div>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.6rem",
                 color: textClr,
@@ -277,7 +277,7 @@ export default function VerifyEmail() {
                   fontWeight: 700,
                 }}
               >
-                 {t("register_again")}
+                {t("register_again")}
               </Link>
             </div>
           </>

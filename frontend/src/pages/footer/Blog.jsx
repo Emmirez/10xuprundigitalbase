@@ -357,7 +357,7 @@ export default function Blog() {
                 fontSize: large ? "1.2rem" : "0.95rem",
                 lineHeight: 1.4,
                 marginBottom: 10,
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
               }}
             >
               {post.title}
@@ -433,7 +433,7 @@ export default function Blog() {
           >
             <Loader2 className="w-8 h-8 text-yellow-500 animate-spin" />
             <span style={{ color: mutedClr, marginLeft: 12 }}>
-             {t('loading_articles')}
+              {t("loading_articles")}
             </span>
           </div>
         )}
@@ -452,7 +452,7 @@ export default function Blog() {
                 cursor: "pointer",
               }}
             >
-               {t('try_again')}
+              {t("try_again")}
             </button>
           </div>
         )}
@@ -465,14 +465,15 @@ export default function Blog() {
               <>
                 <h2
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.4rem",
                     color: textClr,
                     marginBottom: 20,
                   }}
                 >
-                   {t('featured_articles')} <span className="gold-text">{t("articles")}</span>
+                  {t("featured_articles")}{" "}
+                  <span className="gold-text">{t("articles")}</span>
                 </h2>
                 <div
                   style={{
@@ -538,7 +539,7 @@ export default function Blog() {
             ) : (
               <div style={{ textAlign: "center", padding: "60px 24px" }}>
                 <p style={{ color: mutedClr, fontSize: "0.9rem" }}>
-                  {t('no_posts_found')}
+                  {t("no_posts_found")}
                 </p>
               </div>
             )}

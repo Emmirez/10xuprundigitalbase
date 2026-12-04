@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { AuthHeader, AuthFooter } from "../../components/AuthLayout";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import authService from "../../services/authService";
 
 export default function ForgotPassword() {
@@ -22,11 +22,11 @@ export default function ForgotPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!email.trim()) {
-     setError(t("email_required"));
+      setError(t("email_required"));
       return;
     }
     if (!/\S+@\S+\.\S+/.test(email)) {
-    setError(t("valid_email_required"));
+      setError(t("valid_email_required"));
       return;
     }
     setError("");
@@ -35,10 +35,7 @@ export default function ForgotPassword() {
       await authService.forgotPassword(email);
       setSent(true);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-            t("something_went_wrong"),
-      );
+      setError(err.response?.data?.message || t("something_went_wrong"));
     } finally {
       setLoading(false);
     }
@@ -98,7 +95,7 @@ export default function ForgotPassword() {
                 </div>
                 <h3
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.5rem",
                     color: textClr,
@@ -115,7 +112,7 @@ export default function ForgotPassword() {
                     marginBottom: 8,
                   }}
                 >
-                   {t("reset_link_sent")}
+                  {t("reset_link_sent")}
                 </p>
                 <p
                   style={{
@@ -168,7 +165,7 @@ export default function ForgotPassword() {
                   }}
                 >
                   <ArrowLeft style={{ width: 15, height: 15 }} />
-                   {t("back_to_sign_in")}
+                  {t("back_to_sign_in")}
                 </Link>
               </div>
             ) : (
@@ -192,14 +189,14 @@ export default function ForgotPassword() {
 
                 <h3
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 700,
                     fontSize: "1.6rem",
                     color: textClr,
                     marginBottom: 8,
                   }}
                 >
-                   {t("forgot_password")}
+                  {t("forgot_password")}
                 </h3>
                 <p
                   style={{
@@ -209,7 +206,7 @@ export default function ForgotPassword() {
                     marginBottom: 28,
                   }}
                 >
-                 {t("forgot_password_desc")}
+                  {t("forgot_password_desc")}
                 </p>
 
                 <form
@@ -319,7 +316,7 @@ export default function ForgotPassword() {
                     ) : (
                       <>
                         <ArrowRight style={{ width: 17, height: 17 }} /> Send
-                         {t("send_reset_link")}
+                        {t("send_reset_link")}
                       </>
                     )}
                   </button>
@@ -345,7 +342,7 @@ export default function ForgotPassword() {
                     }}
                   >
                     <ArrowLeft style={{ width: 14, height: 14 }} />
-                     {t("back_to_sign_in")}
+                    {t("back_to_sign_in")}
                   </Link>
                 </div>
               </>

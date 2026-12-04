@@ -124,8 +124,8 @@ export default function TransactionsPage() {
   const muted = darkMode ? "#64748b" : "#94a3b8";
   const border = darkMode ? "rgba(245,158,11,0.15)" : "rgba(0,0,0,0.08)";
   const divLine = darkMode ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.06)";
-  
-    const getFilterLabel = (filterKey) => {
+
+  const getFilterLabel = (filterKey) => {
     const filterMap = {
       all: t("all"),
       deposit: t("deposit"),
@@ -140,7 +140,7 @@ export default function TransactionsPage() {
     return filterMap[filterKey] || filterKey;
   };
 
-   const getTxTypeLabel = (type) => {
+  const getTxTypeLabel = (type) => {
     const typeMap = {
       deposit: t("deposit"),
       withdrawal: t("withdraw"),
@@ -156,7 +156,7 @@ export default function TransactionsPage() {
     return typeMap[type] || type;
   };
 
- const getStatusLabel = (status) => {
+  const getStatusLabel = (status) => {
     const statusMap = {
       completed: t("completed"),
       pending: t("pending"),
@@ -203,7 +203,7 @@ export default function TransactionsPage() {
             marginBottom: 20,
           }}
         >
-        <BackButton style={{ marginBottom: 0 }} />
+          <BackButton style={{ marginBottom: 0 }} />
         </div>
 
         <div
@@ -219,14 +219,14 @@ export default function TransactionsPage() {
           <div>
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.4rem,4vw,1.8rem)",
                 color: textClr,
                 margin: 0,
               }}
             >
-               {t("transactions")}
+              {t("transactions")}
             </h1>
             {total > 0 && (
               <div style={{ color: muted, fontSize: "0.78rem", marginTop: 4 }}>

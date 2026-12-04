@@ -340,7 +340,8 @@ export default function Gold() {
       const grams = ((parseFloat(amount) / price) * 31.1035).toFixed(4);
       toast({
         type: "gold",
-        title: side === "buy" ? t("buy_order_executed") : t("sell_order_executed"),
+        title:
+          side === "buy" ? t("buy_order_executed") : t("sell_order_executed"),
         message: `$${parseFloat(amount).toLocaleString()} · ${price.toFixed(2)}/oz · ${t("grams_gold", { grams })}`,
       });
       setAmount("");
@@ -547,7 +548,7 @@ export default function Gold() {
               }}
             >
               <span style={{ color: mutedClr, fontSize: "0.68rem" }}>
-                 {t("thirty_ticks")}
+                {t("thirty_ticks")}
               </span>
               <span style={{ color: mutedClr, fontSize: "0.68rem" }}>
                 {t("live_updates")}
@@ -570,7 +571,7 @@ export default function Gold() {
                 fontWeight: 700,
                 fontSize: "1.05rem",
                 marginBottom: 18,
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
               }}
             >
               {t("trade_gold_title")}
@@ -623,7 +624,7 @@ export default function Gold() {
                   marginBottom: 6,
                 }}
               >
-                  {t("amount_usd")}
+                {t("amount_usd")}
               </label>
               <input
                 type="number"
@@ -726,7 +727,7 @@ export default function Gold() {
                 marginTop: 10,
               }}
             >
-               {t("gold_trade_footer")}
+              {t("gold_trade_footer")}
             </p>
           </div>
         </div>
@@ -734,14 +735,15 @@ export default function Gold() {
         {/* Historical returns */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 6,
           }}
         >
-          {t("historical_returns")} <span className="gold-text">{t("returns")}</span>
+          {t("historical_returns")}{" "}
+          <span className="gold-text">{t("returns")}</span>
         </h2>
         <p style={{ color: mutedClr, fontSize: "0.875rem", marginBottom: 20 }}>
           {t("gold_performance_desc")}
@@ -811,14 +813,15 @@ export default function Gold() {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_gold_on")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_gold_on")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{
@@ -836,14 +839,15 @@ export default function Gold() {
         {/* FAQ */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-           {t("frequently_asked_questions")} <span className="gold-text">{t("questions")}</span>
+          {t("frequently_asked_questions")}{" "}
+          <span className="gold-text">{t("questions")}</span>
         </h2>
         <div
           style={{
@@ -926,7 +930,7 @@ export default function Gold() {
       </div>
 
       <CTABanner
-         title={t("start_trading_gold_today")}
+        title={t("start_trading_gold_today")}
         subtitle={t("start_trading_gold_subtitle")}
       />
 

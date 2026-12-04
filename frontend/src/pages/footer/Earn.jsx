@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
   DollarSign,
@@ -117,9 +117,19 @@ const FEATURES = [
 
 const STATS = [
   { value: "10.2%", label: "max_apy", icon: TrendingUp, color: "#34d399" },
-  { value: "$850M", label: "earn_total_staked", icon: DollarSign, color: "#f59e0b" },
+  {
+    value: "$850M",
+    label: "earn_total_staked",
+    icon: DollarSign,
+    color: "#f59e0b",
+  },
   { value: "6", label: "earn_earn_products", icon: Gift, color: "#60a5fa" },
-  { value: "earn_daily", label: "earn_payouts", icon: RefreshCw, color: "#a78bfa" },
+  {
+    value: "earn_daily",
+    label: "earn_payouts",
+    icon: RefreshCw,
+    color: "#a78bfa",
+  },
 ];
 
 export default function Earn() {
@@ -201,13 +211,18 @@ export default function Earn() {
           }}
         >
           {STATS.map((s) => (
-            <StatCard key={s.label} {...s} label={t(s.label)} value={s.value === "earn_daily" ? t(s.value) : s.value} />
+            <StatCard
+              key={s.label}
+              {...s}
+              label={t(s.label)}
+              value={s.value === "earn_daily" ? t(s.value) : s.value}
+            />
           ))}
         </div>
 
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -354,14 +369,15 @@ export default function Earn() {
 
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
             marginBottom: 20,
           }}
         >
-          {t("why_earn_on")} <span className="gold-text">10xUprunDigitalBase</span>
+          {t("why_earn_on")}{" "}
+          <span className="gold-text">10xUprunDigitalBase</span>
         </h2>
         <div
           style={{
@@ -372,7 +388,12 @@ export default function Earn() {
           }}
         >
           {FEATURES.map((f) => (
-            <FeatureCard key={f.title} {...f} title={t(f.title)} desc={t(f.desc)} />
+            <FeatureCard
+              key={f.title}
+              {...f}
+              title={t(f.title)}
+              desc={t(f.desc)}
+            />
           ))}
         </div>
       </div>

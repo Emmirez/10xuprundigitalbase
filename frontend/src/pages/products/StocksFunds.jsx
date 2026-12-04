@@ -473,7 +473,7 @@ export default function StocksFunds() {
 
             <h3
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 700,
                 fontSize: "1.4rem",
                 color: textClr,
@@ -623,7 +623,9 @@ export default function StocksFunds() {
                       tab === tabKey ? "rgba(96,165,250,0.1)" : "transparent",
                     border: "none",
                     borderBottom:
-                      tab === tabKey ? "2px solid #60a5fa" : "2px solid transparent",
+                      tab === tabKey
+                        ? "2px solid #60a5fa"
+                        : "2px solid transparent",
                     color: tab === tabKey ? "#60a5fa" : mutedClr,
                     fontWeight: 600,
                     fontSize: "0.85rem",
@@ -759,7 +761,7 @@ export default function StocksFunds() {
                 fontWeight: 700,
                 fontSize: "1.05rem",
                 marginBottom: 6,
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
               }}
             >
               {t("stocks_trade_stocks")}
@@ -926,7 +928,7 @@ export default function StocksFunds() {
         {/* Historical returns */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -1004,7 +1006,7 @@ export default function StocksFunds() {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -1030,7 +1032,7 @@ export default function StocksFunds() {
         {/* FAQ */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,

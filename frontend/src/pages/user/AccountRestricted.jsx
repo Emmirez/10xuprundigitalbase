@@ -87,15 +87,27 @@ export default function AccountRestricted() {
           borderBottom: `1px solid ${border}`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-                <img
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            minWidth: 0,
+          }}
+        >
+          <img
             src="/android-chrome-192x192.png"
             alt="10xUprunDigitalBase"
-            style={{ width: 36, height: 36, flexShrink: 0, objectFit: "contain" }}
+            style={{
+              width: 36,
+              height: 36,
+              flexShrink: 0,
+              objectFit: "contain",
+            }}
           />
           <span
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "0.95rem",
               color: textClr,
@@ -193,7 +205,7 @@ export default function AccountRestricted() {
 
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.3rem,4.5vw,1.7rem)",
                 color: textClr,
@@ -201,7 +213,9 @@ export default function AccountRestricted() {
                 lineHeight: 1.25,
               }}
             >
-              {isBanned ? t("account_blocked_title") : t("account_suspended_title")}
+              {isBanned
+                ? t("account_blocked_title")
+                : t("account_suspended_title")}
             </h1>
             <p
               style={{
@@ -211,7 +225,9 @@ export default function AccountRestricted() {
                 margin: "0 0 22px",
               }}
             >
-              {isBanned ? t("account_blocked_desc") : t("account_suspended_desc")}
+              {isBanned
+                ? t("account_blocked_desc")
+                : t("account_suspended_desc")}
             </p>
 
             {user?.statusReason && (
@@ -249,7 +265,9 @@ export default function AccountRestricted() {
                   {user.statusReason}
                 </div>
                 {changedAt && (
-                  <div style={{ color: muted, fontSize: "0.72rem", marginTop: 8 }}>
+                  <div
+                    style={{ color: muted, fontSize: "0.72rem", marginTop: 8 }}
+                  >
                     {t("restriction_date", { date: changedAt })}
                   </div>
                 )}

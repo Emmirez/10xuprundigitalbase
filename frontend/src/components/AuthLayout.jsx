@@ -25,7 +25,7 @@ export function AuthHeader() {
       {/* Logo */}
       <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
                <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" style={{ width: 38, height: 38, flexShrink: 0, objectFit: 'contain' }} />
-        <span style={{ fontFamily: '"Playfair Display",serif', fontWeight: 700, fontSize: '1.15rem', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
+                <span style={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 800, letterSpacing: '-0.02em', fontSize: '1.1rem', color: darkMode ? '#f1f5f9' : '#0f172a' }}>
           10xUprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>
         </span>
       </Link>

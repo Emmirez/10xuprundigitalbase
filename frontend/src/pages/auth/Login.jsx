@@ -139,14 +139,20 @@ export default function Login() {
             }}
           />
           <div style={{ position: "relative" }}>
-                      <img
+            <img
               src="/android-chrome-192x192.png"
               alt="10xUprunDigitalBase"
-              style={{ width: 60, height: 60, objectFit: "contain", marginBottom: 24, display: "block" }}
+              style={{
+                width: 60,
+                height: 60,
+                objectFit: "contain",
+                marginBottom: 24,
+                display: "block",
+              }}
             />
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 900,
                 fontSize: "clamp(2rem,3.5vw,2.8rem)",
                 color: headClr,
@@ -232,7 +238,7 @@ export default function Login() {
             >
               <h3
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 700,
                   fontSize: "1.5rem",
                   color: headClr,

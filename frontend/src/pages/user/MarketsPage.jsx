@@ -363,7 +363,7 @@ export default function MarketsPage() {
           <div>
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.6rem,4vw,2.2rem)",
                 color: textClr,
@@ -474,7 +474,7 @@ export default function MarketsPage() {
                 </div>
                 <div
                   style={{
-                    fontFamily: '"Playfair Display",serif',
+                    fontFamily: '"Montserrat",sans-serif',
                     fontWeight: 800,
                     fontSize: "1.15rem",
                     color: s.color,

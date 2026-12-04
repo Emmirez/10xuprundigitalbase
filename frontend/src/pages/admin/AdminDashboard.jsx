@@ -28,7 +28,7 @@ import {
   Bot,
   Coins,
   UserCog,
-  DollarSign
+  DollarSign,
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
@@ -285,15 +285,20 @@ export default function AdminDashboard() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                       <img
+            <img
               src="/android-chrome-192x192.png"
               alt="10xUprunDigitalBase"
-              style={{ width: 34, height: 34, flexShrink: 0, objectFit: "contain" }}
+              style={{
+                width: 34,
+                height: 34,
+                flexShrink: 0,
+                objectFit: "contain",
+              }}
             />
             <div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 800,
                   fontSize: "0.95rem",
                   color: textClr,

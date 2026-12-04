@@ -168,7 +168,7 @@ export default function ReferralPage() {
           animation: "fadeUp 0.3s ease",
         }}
       >
-              <BackButton />
+        <BackButton />
 
         <div style={{ marginBottom: 24 }}>
           <div
@@ -181,7 +181,7 @@ export default function ReferralPage() {
           >
             <h1
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.5rem,4vw,2rem)",
                 color: textClr,
@@ -242,50 +242,64 @@ export default function ReferralPage() {
               gap: 14,
             }}
           >
-            {HOW_IT_WORKS_STEPS.map(({ icon: Icon, color, titleKey, descKey, bonus, referrerBonus, commissionRate }) => (
-              <div
-                key={titleKey}
-                style={{ display: "flex", alignItems: "flex-start", gap: 10 }}
-              >
+            {HOW_IT_WORKS_STEPS.map(
+              ({
+                icon: Icon,
+                color,
+                titleKey,
+                descKey,
+                bonus,
+                referrerBonus,
+                commissionRate,
+              }) => (
                 <div
-                  style={{
-                    width: 34,
-                    height: 34,
-                    borderRadius: 10,
-                    background: `${color}18`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexShrink: 0,
-                  }}
+                  key={titleKey}
+                  style={{ display: "flex", alignItems: "flex-start", gap: 10 }}
                 >
-                  <Icon style={{ width: 15, height: 15, color }} />
-                </div>
-                <div>
                   <div
                     style={{
-                      color: textClr,
-                      fontWeight: 700,
-                      fontSize: "0.8rem",
-                      marginBottom: 2,
+                      width: 34,
+                      height: 34,
+                      borderRadius: 10,
+                      background: `${color}18`,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
                     }}
                   >
-                    {t(titleKey)}
+                    <Icon style={{ width: 15, height: 15, color }} />
                   </div>
-                  <div
-                    style={{
-                      color: muted,
-                      fontSize: "0.72rem",
-                      lineHeight: 1.4,
-                    }}
-                  >
-                    {bonus && t(descKey, { bonus: money(bonus) })}
-                    {referrerBonus && t(descKey, { referrerBonus: money(referrerBonus), commissionRate })}
-                    {!bonus && !referrerBonus && t(descKey)}
+                  <div>
+                    <div
+                      style={{
+                        color: textClr,
+                        fontWeight: 700,
+                        fontSize: "0.8rem",
+                        marginBottom: 2,
+                      }}
+                    >
+                      {t(titleKey)}
+                    </div>
+                    <div
+                      style={{
+                        color: muted,
+                        fontSize: "0.72rem",
+                        lineHeight: 1.4,
+                      }}
+                    >
+                      {bonus && t(descKey, { bonus: money(bonus) })}
+                      {referrerBonus &&
+                        t(descKey, {
+                          referrerBonus: money(referrerBonus),
+                          commissionRate,
+                        })}
+                      {!bonus && !referrerBonus && t(descKey)}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ),
+            )}
           </div>
         </div>
 
@@ -443,7 +457,8 @@ export default function ReferralPage() {
               gap: 7,
             }}
           >
-            <Share2 style={{ width: 15, height: 15 }} /> {t("share_referral_link")}
+            <Share2 style={{ width: 15, height: 15 }} />{" "}
+            {t("share_referral_link")}
           </button>
         </div>
 
@@ -484,7 +499,11 @@ export default function ReferralPage() {
                 <div
                   style={{ color: muted, fontSize: "0.72rem", lineHeight: 1.4 }}
                 >
-                  {t("bonus_unlock_message", { amount: money(user?.wallet?.bonusLocked || 0, { decimals: 2 }) })}
+                  {t("bonus_unlock_message", {
+                    amount: money(user?.wallet?.bonusLocked || 0, {
+                      decimals: 2,
+                    }),
+                  })}
                 </div>
               </div>
             </div>
@@ -526,7 +545,7 @@ export default function ReferralPage() {
               </div>
               <div
                 style={{
-                  fontFamily: '"Playfair Display",serif',
+                  fontFamily: '"Montserrat",sans-serif',
                   fontWeight: 800,
                   fontSize: "1.2rem",
                   color,
@@ -779,7 +798,8 @@ export default function ReferralPage() {
                     fontSize: "0.85rem",
                   }}
                 >
-                  +{["USD", "USDT"].includes(txn.currency || "USD")
+                  +
+                  {["USD", "USDT"].includes(txn.currency || "USD")
                     ? money(txn.amount, { decimals: 2 })
                     : `${fmt(txn.amount)} ${txn.currency}`}
                 </div>

@@ -226,7 +226,7 @@ export default function AboutUs() {
             </p>
             <h2
               style={{
-                fontFamily: '"Playfair Display",serif',
+                fontFamily: '"Montserrat",sans-serif',
                 fontWeight: 800,
                 fontSize: "clamp(1.6rem,4vw,2.5rem)",
                 color: textClr,
@@ -234,11 +234,11 @@ export default function AboutUs() {
                 marginBottom: 20,
               }}
             >
-               {t("democratise_access")}{" "}
+              {t("democratise_access")}{" "}
               <span className="gold-text">{t("professional_trading")}</span>
             </h2>
             <p style={{ color: mutedClr, fontSize: "1rem", lineHeight: 1.8 }}>
-             {t("democratise_access_desc")}
+              {t("democratise_access_desc")}
             </p>
           </div>
         </div>
@@ -246,7 +246,7 @@ export default function AboutUs() {
         {/* Values */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -274,7 +274,7 @@ export default function AboutUs() {
         {/* Timeline */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -284,7 +284,7 @@ export default function AboutUs() {
           {t("journey_lead")} <span className="gold-text">{t("journey")}</span>
         </h2>
         <p style={{ color: mutedClr, fontSize: "0.875rem", marginBottom: 24 }}>
-           {t("journey_subtitle")}
+          {t("journey_subtitle")}
         </p>
         <div
           style={{
@@ -358,7 +358,7 @@ export default function AboutUs() {
         {/* Team */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -368,7 +368,7 @@ export default function AboutUs() {
           {t("team_lead")} <span className="gold-text">{t("team")}</span>
         </h2>
         <p style={{ color: mutedClr, fontSize: "0.875rem", marginBottom: 24 }}>
-           {t("team_subtitle")}
+          {t("team_subtitle")}
         </p>
         <div
           style={{

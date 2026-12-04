@@ -205,7 +205,7 @@ export default function Exchange() {
         >
           <h2
             style={{
-              fontFamily: '"Playfair Display",serif',
+              fontFamily: '"Montserrat",sans-serif',
               fontWeight: 700,
               fontSize: "1.5rem",
               color: textClr,
@@ -543,7 +543,7 @@ export default function Exchange() {
         {/* Features */}
         <h2
           style={{
-            fontFamily: '"Playfair Display",serif',
+            fontFamily: '"Montserrat",sans-serif',
             fontWeight: 700,
             fontSize: "1.5rem",
             color: textClr,
@@ -561,7 +561,12 @@ export default function Exchange() {
           }}
         >
           {FEATURES.map((f) => (
-            <FeatureCard key={f.title} {...f} title={t(f.title)} desc={t(f.desc)} />
+            <FeatureCard
+              key={f.title}
+              {...f}
+              title={t(f.title)}
+              desc={t(f.desc)}
+            />
           ))}
         </div>
       </div>
