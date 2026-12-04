@@ -10,6 +10,7 @@ import {
   ChevronUp,
   User as UserIcon,
   Loader2,
+  Trash2,
 } from "lucide-react";
 import api from "../../services/apiService";
 
@@ -73,6 +74,8 @@ export default function SectionSendEmail({
   const [hPages, setHPages] = useState(1);
   const [hLoading, setHLoading] = useState(true);
   const [openId, setOpenId] = useState(null);
+  const [delTarget, setDelTarget] = useState(null); // history item waiting for delete confirm
+  const [deleting, setDeleting] = useState(false);
 
   const gold = "#f59e0b";
   const lStyle = {
@@ -148,6 +151,24 @@ export default function SectionSendEmail({
   useEffect(() => {
     loadHistory(1);
   }, [loadHistory]);
+
+  const deleteEmail = async () => {
+    if (!delTarget) return;
+    setDeleting(true);
+    try {
+      await api.delete(`/admin/emails/${delTarget._id}`);
+      showToast("Email removed from history");
+      setDelTarget(null);
+      if (openId === delTarget._id) setOpenId(null);
+      // Go back a page if this was the last item on it
+      const page = history.length === 1 && hPage > 1 ? hPage - 1 : hPage;
+      loadHistory(page);
+    } catch (err) {
+      showToast(err.response?.data?.message || "Could not delete", "error");
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const canSend =
     selected && subject.trim().length >= 3 && message.trim().length >= 5 && !sending;
@@ -499,11 +520,13 @@ export default function SectionSendEmail({
                     overflow: "hidden",
                   }}
                 >
+                  <div style={{ display: "flex", alignItems: "center" }}>
                   <button
                     type="button"
                     onClick={() => setOpenId(open ? null : h._id)}
                     style={{
-                      width: "100%",
+                      flex: 1,
+                      minWidth: 0,
                       display: "flex",
                       alignItems: "center",
                       gap: 10,
@@ -551,6 +574,28 @@ export default function SectionSendEmail({
                       <ChevronDown style={{ width: 16, height: 16, color: muted, flexShrink: 0 }} />
                     )}
                   </button>
+                  <button
+                    type="button"
+                    title="Delete from history"
+                    onClick={() => setDelTarget(h)}
+                    style={{
+                      width: 32,
+                      height: 32,
+                      marginRight: 8,
+                      flexShrink: 0,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 9,
+                      border: "1px solid rgba(248,113,113,0.25)",
+                      background: "rgba(248,113,113,0.08)",
+                      color: "#f87171",
+                      cursor: "pointer",
+                    }}
+                  >
+                    <Trash2 style={{ width: 14, height: 14 }} />
+                  </button>
+                  </div>
                   {open && (
                     <div
                       style={{
@@ -716,6 +761,114 @@ export default function SectionSendEmail({
               >
                 <Send style={{ width: 15, height: 15 }} />
                 {sending ? "Sending…" : "Send Email"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete confirm modal */}
+      {delTarget && (
+        <div
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 9999,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={deleting ? undefined : () => setDelTarget(null)}
+            style={{
+              position: "absolute",
+              inset: 0,
+              background: "rgba(0,0,0,0.6)",
+              backdropFilter: "blur(4px)",
+            }}
+          />
+          <div
+            style={{
+              position: "relative",
+              width: "100%",
+              maxWidth: 400,
+              background: darkMode ? "#0f172a" : "#ffffff",
+              border: "1px solid rgba(248,113,113,0.3)",
+              borderRadius: 20,
+              padding: 22,
+              boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
+              textAlign: "center",
+            }}
+          >
+            <div
+              style={{
+                width: 48,
+                height: 48,
+                margin: "0 auto 12px",
+                borderRadius: 14,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "rgba(248,113,113,0.12)",
+                color: "#f87171",
+              }}
+            >
+              <Trash2 style={{ width: 22, height: 22 }} />
+            </div>
+            <div style={{ color: textClr, fontWeight: 800, fontSize: "1.02rem", marginBottom: 6 }}>
+              Delete this email?
+            </div>
+            <div style={{ color: muted, fontSize: "0.8rem", lineHeight: 1.55, marginBottom: 18 }}>
+              <strong style={{ color: textClr }}>{delTarget.subject}</strong>
+              <br />
+              to {delTarget.to}
+              <br />
+              It will be removed from the history only. The user has already received it.
+            </div>
+            <div style={{ display: "flex", gap: 10 }}>
+              <button
+                type="button"
+                onClick={() => setDelTarget(null)}
+                disabled={deleting}
+                style={{
+                  flex: 1,
+                  padding: 11,
+                  borderRadius: 12,
+                  border: `1px solid ${border}`,
+                  background: "transparent",
+                  color: textClr,
+                  fontWeight: 600,
+                  fontSize: "0.85rem",
+                  cursor: "pointer",
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={deleteEmail}
+                disabled={deleting}
+                style={{
+                  flex: 1,
+                  padding: 11,
+                  borderRadius: 12,
+                  border: "none",
+                  background: "#ef4444",
+                  color: "#fff",
+                  fontWeight: 700,
+                  fontSize: "0.85rem",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: 8,
+                  cursor: deleting ? "wait" : "pointer",
+                  opacity: deleting ? 0.7 : 1,
+                }}
+              >
+                <Trash2 style={{ width: 15, height: 15 }} />
+                {deleting ? "Deleting…" : "Delete"}
               </button>
             </div>
           </div>

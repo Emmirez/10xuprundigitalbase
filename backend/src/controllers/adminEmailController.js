@@ -64,3 +64,16 @@ export const getSentEmails = async (req, res) => {
     return errorResponse(res, 500, err.message);
   }
 };
+
+
+// DELETE /api/admin/emails/:id — removes the record from the history only
+// (the email itself has already been delivered and can't be recalled)
+export const deleteSentEmail = async (req, res) => {
+  try {
+    const deleted = await AdminEmail.findByIdAndDelete(req.params.id);
+    if (!deleted) return errorResponse(res, 404, "Email record not found");
+    return successResponse(res, 200, "Email removed from history", { id: deleted._id });
+  } catch (err) {
+    return errorResponse(res, 500, err.message);
+  }
+};

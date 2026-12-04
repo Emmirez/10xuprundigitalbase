@@ -30,6 +30,7 @@ router.get("/dashboard", adminController.getDashboardOverview);
 // Admin → user emails (sent through Brevo)
 router.post("/emails", adminEmail.sendUserEmail);
 router.get("/emails", adminEmail.getSentEmails);
+router.delete("/emails/:id", adminEmail.deleteSentEmail);
 //deposit-settings
 router.get("/deposit-settings", depositSettings.getDepositSettings);
 router.patch("/deposit-settings/coins", depositSettings.updateCoinAddresses);
