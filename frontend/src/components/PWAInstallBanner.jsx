@@ -140,7 +140,7 @@ const PWAInstallBanner = ({ darkMode, bottom = 16 }) => {
 
   if (showIOSBanner) {
     return (
-           <div className="fixed left-0 right-0 z-50 px-4" style={{ bottom }}> 
+        <div className="pwa-banner-wrap fixed left-0 right-0 z-50 px-4" style={{ bottom }}>  
         <div
           className="max-w-lg mx-auto rounded-2xl p-4 shadow-2xl"
           style={{

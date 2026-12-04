@@ -394,3 +394,9 @@ body:has([data-bottom-nav]) .zsiq_floatmain,
 body:has([data-bottom-nav]) #zsiq_float {
   bottom: 84px !important;
 }
+/* Install banner: leave room for the Zoho chat button on phones */
+@media (max-width: 640px) {
+  .pwa-banner-wrap {
+    padding-right: 84px !important;
+  }
+}
