@@ -307,7 +307,7 @@ export default function AdminDashboard() {
                   color: textClr,
                 }}
               >
-                              Uprun<span style={{ color: "#f59e0b" }}>Digital</span>Base 
+              Uprun<span style={{ color: "#f59e0b" }}>Digital</span>Base 
               </div>
               <div
                 style={{

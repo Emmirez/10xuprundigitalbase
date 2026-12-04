@@ -22,6 +22,7 @@ export default function AdminBottomNav({ section, setSection }) {
   return (
     <>
       <div
+        data-bottom-nav
         style={{
           position: "fixed",
           bottom: 0,
