@@ -29,6 +29,7 @@ import {
   Coins,
   UserCog,
   DollarSign,
+  Mail,
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
@@ -56,6 +57,7 @@ import SectionUserDetails from "./SectionUserDetails";
 import SectionAdminProfile from "./SectionAdminProfile";
 import SectionTraderStories from "./SectionCopyVideosTrader";
 import SectionUserLimits from "./SectionUserLimits";
+import SectionSendEmail from "./SectionSendEmail";
 
 const NAV = [
   {
@@ -127,6 +129,7 @@ const NAV = [
     color: "#60a5fa",
   },
   { key: "announcements", label: "News", icon: Megaphone, color: "#f59e0b" },
+  { key: "send-email", label: "Send Email", icon: Mail, color: "#60a5fa" },
   { key: "settings", label: "Settings", icon: Settings, color: "#f59e0b" },
 ];
 
@@ -1024,7 +1027,8 @@ export default function AdminDashboard() {
           {section === "trader-stories" && (
             <SectionTraderStories {...sharedProps} />
           )}
-          {section === "user-limits" && <SectionUserLimits {...sharedProps} />}
+                  {section === "user-limits" && <SectionUserLimits {...sharedProps} />}
+          {section === "send-email" && <SectionSendEmail {...sharedProps} />} 
         </main>
 
         <BottomNav section={section} setSection={setSection} />

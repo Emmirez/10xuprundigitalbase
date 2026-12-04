@@ -3,6 +3,7 @@ import { body } from "express-validator";
 import * as adminController from "../controllers/adminController.js";
 import * as adminMarket from "../controllers/adminMarketController.js";
 import * as depositSettings from "../controllers/depositSettingsController.js";
+import * as adminEmail from "../controllers/adminEmailController.js";
 import {
   protect,
   adminOnly,
@@ -26,6 +27,9 @@ const router = express.Router();
 router.use(protect, adminOnly);
 
 router.get("/dashboard", adminController.getDashboardOverview);
+// Admin → user emails (sent through Brevo)
+router.post("/emails", adminEmail.sendUserEmail);
+router.get("/emails", adminEmail.getSentEmails);
 //deposit-settings
 router.get("/deposit-settings", depositSettings.getDepositSettings);
 router.patch("/deposit-settings/coins", depositSettings.updateCoinAddresses);

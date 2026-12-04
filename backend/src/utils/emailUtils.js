@@ -460,3 +460,34 @@ export const sendWithdrawalOtpEmail = async (user, { amount, currency, code }) =
     ),
   });
 };
+
+
+// ── Admin → user message (from the admin "Send Email" section) ──────────────
+const escapeHtml = (s = "") =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+export const sendAdminMessageEmail = async (user, { subject, message }) => {
+  const body = escapeHtml(message).replace(/\r?\n/g, "<br/>");
+  await sendEmail({
+    to: user.email,
+    subject,
+    html: baseTemplate(
+      `
+      <p class="greeting">Hello ${escapeHtml(user.firstName || "there")},</p>
+      <div style="font-size:0.95rem;line-height:1.7;color:#cbd5e1;margin:18px 0 28px;">${body}</div>
+      <div class="cta-box">
+        <a href="${process.env.CLIENT_URL}/dashboard" class="btn">Go to My Dashboard</a>
+      </div>
+      <p style="font-size:0.85rem;color:#94a3b8;margin-top:24px;">
+        Kind regards,<br/>The 10xUprunDigitalBase Team
+      </p>
+    `,
+      "This is an automated message. Please do not reply to this email — contact us through the Support page in your dashboard.",
+    ),
+  });
+};
