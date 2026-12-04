@@ -92,7 +92,7 @@ const PWAInstallBanner = ({ darkMode, bottom = 16 }) => {
     return (
         <div className="fixed left-0 right-0 z-50 px-4" style={{ bottom }}>
         <div
-          className="max-w-lg mx-auto rounded-2xl p-4 shadow-2xl flex items-center gap-4"
+                  className="relative max-w-lg mx-auto rounded-2xl p-4 shadow-2xl flex items-center gap-4"  
           style={{
             background: bannerBg,
             border: `1px solid ${borderColor}`,
@@ -123,16 +123,32 @@ const PWAInstallBanner = ({ darkMode, bottom = 16 }) => {
             {t("badge_install")}
           </button>
 
-          {/* Dismiss */}
+                  {/* Dismiss: top-right corner, clear of the chat button */}
           <button
             onClick={dismissAndroid}
-            className="flex-shrink-0 transition-colors"
-            style={{ color: textSecondary }}
+            aria-label="Close"
+            style={{
+              position: "absolute",
+              top: -10,
+              right: -6,
+              width: 26,
+              height: 26,
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              background: darkMode ? "#1e293b" : "#ffffff",
+              border: `1px solid ${borderColor}`,
+              color: textSecondary,
+              boxShadow: "0 4px 12px rgba(0,0,0,0.35)",
+              cursor: "pointer",
+              zIndex: 2,
+            }}
             onMouseEnter={(e) => (e.currentTarget.style.color = "#f59e0b")}
             onMouseLeave={(e) => (e.currentTarget.style.color = textSecondary)}
           >
-            <X size={16} />
-          </button>
+            <X size={14} />
+          </button>  
         </div>
       </div>
     );
