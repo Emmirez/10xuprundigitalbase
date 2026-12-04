@@ -1,4 +1,4 @@
-const CACHE_NAME = "10xuprundigitalbase-v2"; // bumped for new logo
+const CACHE_NAME = "10xuprundigitalbase-v3"; // bumped for new 10x logo
 
 const urlsToCache = ["/", "/index.html"];
 
