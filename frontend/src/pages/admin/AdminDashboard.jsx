@@ -287,13 +287,13 @@ export default function AdminDashboard() {
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
             <img
               src="/android-chrome-192x192.png"
               alt="10xUprunDigitalBase"
               style={{
-                width: 34,
-                height: 34,
+                width: 40,
+                height: 40,
                 flexShrink: 0,
                 objectFit: "contain",
               }}
@@ -307,7 +307,7 @@ export default function AdminDashboard() {
                   color: textClr,
                 }}
               >
-                10xUprun<span style={{ color: "#f59e0b" }}>DigitalBase</span>
+                              Uprun<span style={{ color: "#f59e0b" }}>Digital</span>Base 
               </div>
               <div
                 style={{
@@ -526,9 +526,7 @@ export default function AdminDashboard() {
               >
                 {NAV.find((n) => n.key === section)?.label || "Admin"}
               </div>
-              <div style={{ color: muted, fontSize: "0.68rem" }}>
-                10xUprunDigitalBase Admin Panel
-              </div>
+            
             </div>
           </div>
 
