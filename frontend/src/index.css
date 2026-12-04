@@ -388,3 +388,9 @@ html:not(.dark) footer a {
 html:not(.dark) footer a:hover {
   color: #f59e0b !important;
 }
+
+/* Zoho SalesIQ chat button: sit above the dashboard bottom nav */
+body:has([data-bottom-nav]) .zsiq_floatmain,
+body:has([data-bottom-nav]) #zsiq_float {
+  bottom: 84px !important;
+}
