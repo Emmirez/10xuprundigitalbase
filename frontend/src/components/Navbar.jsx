@@ -127,7 +127,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
         @media (max-width:640px){
           .navbar-logo-text{font-size:1.05rem!important;}
           .navbar-logo-img{width:36px!important;height:36px!important;}
-          .navbar-logo-link{gap:8px!important;}
+          .navbar-logo-link{gap:4px!important;}
           .navbar-right{gap:6px!important;}
         }
         @media (max-width:420px){
@@ -148,7 +148,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
             {/* Logo */}
             <Link
               to="/"
-                          className="navbar-logo-link flex items-center gap-2.5"
+                          className="navbar-logo-link flex items-center gap-1"     
               style={{ textDecoration: "none", minWidth: 0 }} 
             >
                        <img src="/android-chrome-192x192.png" alt="10xUprunDigitalBase" className="navbar-logo-img w-10 h-10" style={{ objectFit: "contain", flexShrink: 0 }} />
@@ -156,7 +156,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
                 className="font-bold text-xl navbar-logo-text"
                 style={{ fontFamily: '"Montserrat", sans-serif', fontWeight: 800, letterSpacing: "-0.02em" }}
               > 
-                10xUprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>
+                             Uprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>  
               </span>
             </Link>
 

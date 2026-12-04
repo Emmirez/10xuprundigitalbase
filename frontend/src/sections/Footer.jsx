@@ -63,9 +63,9 @@ export default function Footer(darkMode,) {
             <Link
               to="/"
               style={{
-                display: "flex",
+                             display: "flex",
                 alignItems: "center",
-                gap: 10,
+                gap: 4,
                 marginBottom: 16,
                 textDecoration: "none",
               }}
@@ -75,7 +75,7 @@ export default function Footer(darkMode,) {
                 className="font-display font-bold text-xl"
                 style={{ color: "#f1f5f9" }}
               >
-                10xUprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>
+                            Uprun<span className="gold-text">Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>   
               </span>
             </Link>
 

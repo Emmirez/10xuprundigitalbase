@@ -488,12 +488,12 @@ export default function DashboardNav() {
               <Menu style={{ width: 15, height: 15 }} />
             )}
           </button>
-          <Link
+               <Link
             to="/"
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 10,
+              gap: 4,
               textDecoration: "none",
             }}
           >
@@ -512,7 +512,7 @@ export default function DashboardNav() {
                 color: textClr,
               }}
             >
-              10xUprun<span style={{ color: "#f59e0b" }}>Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>
+                        Uprun<span style={{ color: "#f59e0b" }}>Digital</span><span style={{ color: darkMode ? "#ffffff" : "#0f172a" }}>Base</span>  
             </span>
           </Link>
         </div>
