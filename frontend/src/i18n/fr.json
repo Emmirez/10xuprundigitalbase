@@ -2651,5 +2651,5 @@
   "pay_with": "Payer avec",
   "pay_will_use": "{{amount}} sera utilisé",
   "pay_not_enough": "Pas assez de {{coin}} — choisissez une autre crypto ou réduisez le montant",
-  "pay_paid_back_usdt": "Les gains et rendements sont versés en USDT"
+   "pay_paid_back_usdt": "Les gains et rendements sont versés dans la crypto utilisée pour payer"
 }

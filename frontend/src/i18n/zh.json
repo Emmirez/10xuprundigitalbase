@@ -2651,5 +2651,5 @@
   "pay_with": "支付方式",
   "pay_will_use": "将使用 {{amount}}",
   "pay_not_enough": "{{coin}} 余额不足——请选择其他币种或降低金额",
-  "pay_paid_back_usdt": "收益和回报以 USDT 返还"
+  "pay_paid_back_usdt": "收益和回报将以您支付所用的币种返还"
 }

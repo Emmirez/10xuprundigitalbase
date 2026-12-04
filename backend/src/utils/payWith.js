@@ -81,3 +81,60 @@ export const paidWithNote = (q) =>
 /** Fields to store on a record (trade, investment…) so you can see how it was paid */
 export const paidWithFields = (q) =>
   q ? { payCoin: q.coin, payAmount: q.coinAmount, payPrice: q.price } : {};
+
+/**
+ * Pay a USD amount back in the coin the user paid with, at the live price.
+ * Returns { coin, amount, price, inc, note } — spread `inc` into a $inc update.
+ * Falls back to USDT if the coin's price is unavailable.
+ */
+export const payoutIn = async (coin, usdAmount) => {
+  const usd = parseFloat(Number(usdAmount || 0).toFixed(8));
+  let c = normalizePayWith(coin) || "USDT";
+  let price = 1;
+  if (!STABLE.includes(c)) {
+    // Only pay out at a real live price — never the hard-coded fallback
+    let live = null;
+    try {
+      live = Number((await getLiveRates())?.[c]) || null;
+    } catch {
+      /* feed down */
+    }
+    if (live) price = live;
+    else c = "USDT"; // price unknown → pay the dollar amount in USDT instead
+  }
+  const amount = STABLE.includes(c)
+    ? usd
+    : Math.trunc((usd / price) * 1e8) / 1e8; // round down to 8 decimals
+  return {
+    coin: c,
+    amount,
+    price,
+    inc: { [`wallet.balances.${c}`]: amount },
+    note: STABLE.includes(c)
+      ? ""
+      : ` — paid back as ${amount} ${c} @ $${price.toLocaleString()}`,
+  };
+};
+
+/**
+ * Refund exactly what was charged (e.g. a cancelled pending order).
+ * Uses the stored payCoin/payAmount; older records without them refund in USDT.
+ */
+export const refundExact = (record, usdAmount) => {
+  if (record?.payCoin && record.payAmount > 0) {
+    return {
+      coin: record.payCoin,
+      amount: record.payAmount,
+      inc: { [`wallet.balances.${record.payCoin}`]: record.payAmount },
+      note: STABLE.includes(record.payCoin)
+        ? ""
+        : ` — returned ${record.payAmount} ${record.payCoin}`,
+    };
+  }
+  return {
+    coin: "USDT",
+    amount: usdAmount,
+    inc: { "wallet.balances.USDT": usdAmount },
+    note: "",
+  };
+};

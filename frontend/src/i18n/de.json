@@ -2640,17 +2640,16 @@
   "restriction_reason": "Grund",
   "restriction_date": "Seit {{date}}",
   "withdraw_method_title": "Wählen Sie Ihre Auszahlungsmethode",
-"fast_reliable_title": "Schnelles und zuverlässiges System",
-"hot_badge": "HOT",
-"payout_details": "Auszahlungsdaten",
-"account_number_iban": "Kontonummer / IBAN",
-"paypal_email": "PayPal-E-Mail",
-"skrill_email": "Skrill-E-Mail",
-"fiat_withdraw_note": "Wird von Ihrem USDT-Guthaben (inkl. USD) ausgezahlt. Bearbeitung innerhalb von 24 Stunden nach Prüfung.",
-"payout_details_required": "Bitte füllen Sie alle Auszahlungsdaten aus",
+  "fast_reliable_title": "Schnelles und zuverlässiges System",
+  "hot_badge": "HOT",
+  "payout_details": "Auszahlungsdaten",
+  "account_number_iban": "Kontonummer / IBAN",
+  "paypal_email": "PayPal-E-Mail",
+  "skrill_email": "Skrill-E-Mail",
+  "fiat_withdraw_note": "Wird von Ihrem USDT-Guthaben (inkl. USD) ausgezahlt. Bearbeitung innerhalb von 24 Stunden nach Prüfung.",
+  "payout_details_required": "Bitte füllen Sie alle Auszahlungsdaten aus",
   "pay_with": "Bezahlen mit",
   "pay_will_use": "{{amount}} werden verwendet",
   "pay_not_enough": "Nicht genug {{coin}} – wählen Sie eine andere Währung oder einen kleineren Betrag",
-  "pay_paid_back_usdt": "Gewinne und Erträge werden in USDT ausgezahlt"
-  
+  "pay_paid_back_usdt": "Gewinne und Erträge werden in der Währung ausgezahlt, mit der Sie bezahlen"
 }

@@ -2180,7 +2180,7 @@
   "withdrawal_failed_withdraw": "Kon opname niet indienen",
   "withdrawal_submitted": "Opname Ingediend!",
   "withdrawal_submitted_message": "Je opname van {{amount}} {{coin}} wordt verwerkt. Het geld wordt binnenkort naar je wallet gestuurd. Handel meer en verdien meer!",
-"withdrawal_submitted_message_account": "Je opname van {{amount}} {{coin}} wordt verwerkt. Het geld wordt binnenkort naar je rekening gestuurd. Handel meer en verdien meer!",
+  "withdrawal_submitted_message_account": "Je opname van {{amount}} {{coin}} wordt verwerkt. Het geld wordt binnenkort naar je rekening gestuurd. Handel meer en verdien meer!",
   "to_address": "Naar Adres",
   "pending_processing": "In Afwachting van Verwerking",
   "new_withdrawal": "Nieuwe Opname",
@@ -2648,9 +2648,8 @@
   "skrill_email": "Skrill-e-mail",
   "fiat_withdraw_note": "Betaald uit je USDT-saldo (incl. USD). Verwerkt binnen 24 uur na controle.",
   "payout_details_required": "Vul alle uitbetalingsgegevens in",
-    "pay_with": "Betalen met",
+  "pay_with": "Betalen met",
   "pay_will_use": "{{amount}} wordt gebruikt",
   "pay_not_enough": "Niet genoeg {{coin}} — kies een andere munt of verlaag het bedrag",
-  "pay_paid_back_usdt": "Winsten en rendementen worden uitbetaald in USDT"
-  
+  "pay_paid_back_usdt": "Winsten en rendementen worden uitbetaald in de munt waarmee je betaalt"
 }

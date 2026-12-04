@@ -2651,6 +2651,6 @@
   "pay_with": "Şununla öde",
   "pay_will_use": "{{amount}} kullanılacak",
   "pay_not_enough": "Yeterli {{coin}} yok — başka bir coin seçin veya tutarı düşürün",
-  "pay_paid_back_usdt": "Kârlar ve getiriler USDT olarak ödenir"
+  "pay_paid_back_usdt": "Kârlar ve getiriler ödediğiniz coin ile geri ödenir"
   
 }

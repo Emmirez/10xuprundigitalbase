@@ -15,6 +15,8 @@ import {
   chargePayment,
   insufficientMessage,
   paidWithNote,
+  payoutIn,
+  refundExact,
 } from "../utils/payWith.js";
 
 function uploadAvatarBuffer(buffer, folder) {
@@ -789,12 +791,23 @@ export const closeTraderTrade = async (req, res) => {
     const copyTradeUpdates = [];
     const copiedTradeUpdates = [];
 
+    // Coin each follower paid with → results go back in that coin
+    const followCoins = {};
+    (
+      await CopyTrade.find({
+        _id: { $in: openCopiedTrades.map((c) => c.copyTrade) },
+      })
+        .select("payWith")
+        .lean()
+    ).forEach((f) => (followCoins[String(f._id)] = f.payWith || "USDT"));
+
     for (const ct of openCopiedTrades) {
       const invested = ct.amountInvested || 0;
       const profit = invested * (profitPercent / 100);
       const returned = invested + profit; // less than invested on a loss
+      const payout = await payoutIn(followCoins[String(ct.copyTrade)], returned);
 
-      walletUpdates.push({ userId: ct.follower, credit: returned });
+      walletUpdates.push({ userId: ct.follower, inc: payout.inc });
 
       transactionDocs.push({
         user: ct.follower,
@@ -802,7 +815,7 @@ export const closeTraderTrade = async (req, res) => {
         status: "completed",
         amount: Math.abs(profit),
         currency: "USDT",
-        note: `Copy trade closed: ${traderTrade.side.toUpperCase()} ${traderTrade.symbol} @ $${exitPrice} | P&L: ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)} (${profitPercent.toFixed(2)}%)`,
+        note: `Copy trade closed: ${traderTrade.side.toUpperCase()} ${traderTrade.symbol} @ $${exitPrice} | P&L: ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)} (${profitPercent.toFixed(2)}%)${payout.note}`,
         processedAt: new Date(),
         reference: `TXN-${Date.now()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`,
       });
@@ -832,10 +845,8 @@ export const closeTraderTrade = async (req, res) => {
       ),
 
       // 2. Credit wallets — returned = principal + profit (or principal - loss)
-      ...walletUpdates.map(({ userId, credit }) =>
-        User.findByIdAndUpdate(userId, {
-          $inc: { "wallet.balances.USDT": credit },
-        }),
+      ...walletUpdates.map(({ userId, inc }) =>
+        User.findByIdAndUpdate(userId, { $inc: inc }),
       ),
 
       // 3. Insert profit/loss transactions

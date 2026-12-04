@@ -22,6 +22,8 @@ import {
   insufficientMessage,
   paidWithFields,
   paidWithNote,
+  payoutIn,
+  refundExact,
 } from "../utils/payWith.js";
 
 // Get all transactions (admin) — filterable by type/status/user
@@ -736,19 +738,22 @@ export const adminCloseTrade = async (req, res) => {
       refundAmount = parseFloat((entryVal + pnl).toFixed(8)); // total refund
     }
 
+    // Pay back in the coin the trade was paid with, at the closing price
+    const payout = await payoutIn(trade.payCoin, refundAmount);
+
     // Update trade
     trade.pnl = pnl;
     trade.closePrice = parseFloat(closePrice);
     trade.closedAt = new Date();
     trade.status = "closed";
-    trade.notes = `[Admin closed] at $${closePrice} | P&L: ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}${note ? " | " + note : ""}`;
+    trade.notes = `[Admin closed] at $${closePrice} | P&L: ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}${payout.note}${note ? " | " + note : ""}`;
     await trade.save();
 
     // FIRE AND FORGET - Update balances
     if (trade.side === "buy") {
       User.findByIdAndUpdate(trade.user, {
         $inc: {
-          "wallet.balances.USDT": refundAmount,
+          ...payout.inc,
           "wallet.locked": -entryVal,
         },
       }).catch((err) =>
@@ -757,7 +762,7 @@ export const adminCloseTrade = async (req, res) => {
     } else if (trade.side === "sell") {
       User.findByIdAndUpdate(trade.user, {
         $inc: {
-          "wallet.balances.USDT": refundAmount,
+          ...payout.inc,
           "wallet.locked": -entryVal,
         },
       }).catch((err) =>

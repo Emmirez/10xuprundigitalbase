@@ -2651,5 +2651,5 @@
   "pay_with": "支払い方法",
   "pay_will_use": "{{amount}} を使用します",
   "pay_not_enough": "{{coin}} が不足しています — 別のコインを選ぶか金額を減らしてください",
-  "pay_paid_back_usdt": "利益とリターンは USDT で支払われます"
+  "pay_paid_back_usdt": "利益とリターンは支払いに使ったコインで返されます"
 }

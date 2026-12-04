@@ -14,6 +14,8 @@ import {
   chargePayment,
   insufficientMessage,
   paidWithNote,
+  payoutIn,
+  refundExact,
 } from "../utils/payWith.js";
 
 //  USER 
@@ -476,6 +478,24 @@ export const adminCloseBotTrade = async (req, res) => {
     const notifications = [];
     const subUpdates = [];
 
+    // Coin each subscriber paid with → results go back in that coin
+    const subCoins = {};
+    (
+      await BotSubscription.find({
+        _id: { $in: copiedTrades.map((c) => c.subscription) },
+      })
+        .select("payWith")
+        .lean()
+    ).forEach((s) => (subCoins[String(s._id)] = s.payWith || "USDT"));
+    const payouts = {};
+    for (const ct of copiedTrades) {
+      const returned = (ct.amountInvested || 0) * (1 + profitPercent / 100);
+      payouts[String(ct._id)] = await payoutIn(
+        subCoins[String(ct.subscription)],
+        returned,
+      );
+    }
+
     for (const ct of copiedTrades) {
       const invested = ct.amountInvested || 0;
       const profit = invested * (profitPercent / 100);
@@ -486,7 +506,7 @@ export const adminCloseBotTrade = async (req, res) => {
         status: "completed",
         amount: Math.abs(profit),
         currency: "USDT",
-        note: `Bot trade closed: ${botTrade.side.toUpperCase()} ${botTrade.symbol} @ $${exitPrice}. P&L: ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)}`,
+        note: `Bot trade closed: ${botTrade.side.toUpperCase()} ${botTrade.symbol} @ $${exitPrice}. P&L: ${profit >= 0 ? "+" : ""}$${profit.toFixed(2)}${payouts[String(ct._id)].note}`,
         processedAt: new Date(),
       });
 
@@ -519,12 +539,11 @@ export const adminCloseBotTrade = async (req, res) => {
         });
       }),
       // Credit wallet.balances.USD with returned amount (invested + profit)
-      ...copiedTrades.map((ct) => {
-        const returned = (ct.amountInvested || 0) * (1 + profitPercent / 100);
-        return User.findByIdAndUpdate(ct.user, {
-          $inc: { "wallet.balances.USDT": returned },
-        });
-      }),
+      ...copiedTrades.map((ct) =>
+        User.findByIdAndUpdate(ct.user, {
+          $inc: payouts[String(ct._id)].inc,
+        }),
+      ),
       // ✅ Use create() so pre-save hook runs and reference is auto-generated
       ...transactions.map((txn) => Transaction.create(txn)),
       // Update subscription totals

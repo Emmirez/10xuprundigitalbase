@@ -15,6 +15,8 @@ import {
   insufficientMessage,
   paidWithFields,
   paidWithNote,
+  payoutIn,
+  refundExact,
 } from "../utils/payWith.js";
 
 // USER CONTROLLERS
@@ -227,8 +229,11 @@ export const cancelInvestment = async (req, res) => {
     const refundAmount = investment.amount - penalty;
     const currency     = investment.currency;
 
+    // Refund in the coin the investment was paid with, at the live price
+    const payout = await payoutIn(investment.payCoin || currency, refundAmount);
+
     investment.status = "cancelled";
-    investment.notes  = `${investment.notes || ""} Cancelled early with ${penalty} penalty`.trim();
+    investment.notes  = `${investment.notes || ""} Cancelled early with ${penalty} penalty${payout.note}`.trim();
     await investment.save();
 
     // Respond immediately
@@ -237,7 +242,7 @@ export const cancelInvestment = async (req, res) => {
     //  Fire and forget
     User.findByIdAndUpdate(req.user._id, {
       $inc: {
-        [`wallet.balances.${currency}`]: refundAmount,
+        ...payout.inc,
         "wallet.balance":                refundAmount,
       }
     }).catch(err => console.error("[cancelInvestment] wallet credit:", err.message));
@@ -248,7 +253,7 @@ export const cancelInvestment = async (req, res) => {
       status:      "completed",
       amount:      refundAmount,
       currency,
-      note:        `Early withdrawal from investment - penalty: $${penalty}`,
+      note:        `Early withdrawal from investment - penalty: $${penalty}${payout.note}`,
       processedAt: new Date(),
     }).catch(err => console.error("[cancelInvestment] txn:", err.message));
 
@@ -282,16 +287,15 @@ export const matureInvestment = async (req, res) => {
     investment.paidAt = new Date();
     await investment.save();
 
-    const user = await User.findById(investment.user);
     const currency = investment.currency;
-
-    user.wallet.balances[currency] = parseFloat(
-      (user.wallet.balances[currency] + investment.amount + returns).toFixed(8),
+    // Pay principal + returns in the coin the investment was paid with
+    const payout = await payoutIn(
+      investment.payCoin || currency,
+      investment.amount + returns,
     );
-    user.wallet.balance = parseFloat(
-      (user.wallet.balance + investment.amount + returns).toFixed(8),
-    );
-    await user.save({ validateBeforeSave: false });
+    await User.findByIdAndUpdate(investment.user, {
+      $inc: { ...payout.inc, "wallet.balance": investment.amount + returns },
+    });
 
     await Transaction.create({
       user: investment.user,
@@ -299,7 +303,7 @@ export const matureInvestment = async (req, res) => {
       status: "completed",
       amount: returns,
       currency,
-      note: `Investment returns: ${returns} from ${investment.market}`,
+      note: `Investment returns: ${returns} from ${investment.market}${payout.note}`,
       processedAt: new Date(),
     });
 
@@ -486,11 +490,16 @@ export const withdrawInvestment = async (req, res) => {
     investment.paidAt  = new Date();
     await investment.save();
 
-    successResponse(res, 200, "Investment withdrawn successfully", { investment, returns, total });
+    // Pay principal + returns in the coin the investment was paid with
+    const payout = await payoutIn(investment.payCoin || currency, total);
+
+    successResponse(res, 200, "Investment withdrawn successfully", {
+      investment, returns, total, payoutCoin: payout.coin, payoutAmount: payout.amount,
+    });
 
     User.findByIdAndUpdate(req.user._id, {
       $inc: {
-        [`wallet.balances.${currency}`]: total,
+        ...payout.inc,
         "wallet.balance":                total,
       },
     }).catch(err => console.error("[withdrawInvestment] wallet:", err.message));
@@ -501,7 +510,7 @@ export const withdrawInvestment = async (req, res) => {
       status:      "completed",
       amount:      returns,
       currency,
-      note:        `Matured investment returns from ${investment.market}`,
+      note:        `Matured investment returns from ${investment.market}${payout.note}`,
       processedAt: new Date(),
     }).catch(err => console.error("[withdrawInvestment] txn:", err.message));
 

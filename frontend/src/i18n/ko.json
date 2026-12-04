@@ -2651,5 +2651,5 @@
   "pay_with": "결제 수단",
   "pay_will_use": "{{amount}}이(가) 사용됩니다",
   "pay_not_enough": "{{coin}} 잔액 부족 — 다른 코인을 선택하거나 금액을 줄이세요",
-  "pay_paid_back_usdt": "수익과 리턴은 USDT로 지급됩니다"
+  "pay_paid_back_usdt": "수익과 리턴은 결제한 코인으로 지급됩니다"
 }

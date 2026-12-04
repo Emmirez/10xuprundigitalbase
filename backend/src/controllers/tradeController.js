@@ -18,6 +18,8 @@ import {
   insufficientMessage,
   paidWithFields,
   paidWithNote,
+  payoutIn,
+  refundExact,
 } from "../utils/payWith.js";
 
 const genRef = () =>
@@ -255,10 +257,13 @@ export const closeTrade = async (req, res) => {
     // Refund = margin + leveraged P&L
     const refund = parseFloat((margin + pnl).toFixed(8));
 
+    // Pay back in the coin the trade was paid with, at the closing price
+    const payout = await payoutIn(trade.payCoin, refund);
+
     //  Save trade
     trade.status = "closed";
     trade.pnl = pnl;
-    trade.notes = `Closed @ $${closePrice} | P&L: ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (ROE ${pnlPct >= 0 ? "+" : ""}${pnlPct}%) | ${trade.leverage}x leverage`;
+    trade.notes = `Closed @ $${closePrice} | P&L: ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)} (ROE ${pnlPct >= 0 ? "+" : ""}${pnlPct}%) | ${trade.leverage}x leverage${payout.note}`;
     await trade.save();
 
     //  Respond immediately
@@ -268,6 +273,8 @@ export const closeTrade = async (req, res) => {
       pnlPct,
       closePrice: parseFloat(closePrice),
       refunded: refund,
+      refundCoin: payout.coin,
+      refundCoinAmount: payout.amount,
       leverage: trade.leverage,
       margin,
     });
@@ -275,7 +282,7 @@ export const closeTrade = async (req, res) => {
     //  Fire and forget — credit refund, release locked margin
     User.findByIdAndUpdate(req.user._id, {
       $inc: {
-        "wallet.balances.USDT": refund, // return margin ± pnl
+        ...payout.inc, // return margin ± pnl in the coin used
         "wallet.locked": -margin, // release only what was locked (margin)
       },
     }).catch((err) => console.error("[closeTrade] wallet:", err.message));
@@ -379,9 +386,11 @@ export const cancelTrade = async (req, res) => {
     const refund = margin + fee;
 
     if (refund > 0) {
+      // Give back exactly the coin amount that was charged
+      const back = refundExact(trade, refund);
       User.findByIdAndUpdate(req.user._id, {
         $inc: {
-          "wallet.balances.USDT": refund,
+          ...back.inc,
           "wallet.locked": -margin,
         },
       }).catch((err) => console.error("[cancelTrade] refund:", err.message));
@@ -393,7 +402,7 @@ export const cancelTrade = async (req, res) => {
         amount: refund,
         currency: "USDT",
         reference: genRef(),
-        note: `Cancelled ${trade.leverage}x ${trade.side.toUpperCase()} ${trade.symbol} — margin + fee returned`,
+        note: `Cancelled ${trade.leverage}x ${trade.side.toUpperCase()} ${trade.symbol} — margin + fee returned${back.note}`,
         processedAt: new Date(),
       }).catch(() => {});
     }

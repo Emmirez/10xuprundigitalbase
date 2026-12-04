@@ -2476,21 +2476,25 @@ export default function TradePage() {
       const res = await api.post(`/trades/${tradeId}/close`, {
         closePrice: currentPrice,
       });
-      const { pnl, refunded } = res.data?.data || {};
+      const { pnl, refunded, refundCoin, refundCoinAmount } = res.data?.data || {};
       showToast(
         t("position_closed_message", { pnl: money(pnl, { decimals: 2, signed: true }) }),
         pnl >= 0 ? "success" : "error",
       );
-      if (updateUser && refunded)
+      // Money comes back in the coin the trade was paid with
+      if (updateUser && refunded) {
+        const coin = refundCoin || "USDT";
+        const back = refundCoinAmount ?? refunded;
         updateUser({
           wallet: {
             ...user.wallet,
             balances: {
               ...user.wallet.balances,
-              USDT: availBalance + refunded,
+              [coin]: (Number(user.wallet?.balances?.[coin]) || 0) + back,
             },
           },
         });
+      }
       await fetchOrders();
     } catch (err) {
       showToast(err.response?.data?.message || t("close_failed"), "error");

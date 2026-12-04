@@ -2651,5 +2651,5 @@
   "pay_with": "Pagar com",
   "pay_will_use": "Serão usados {{amount}}",
   "pay_not_enough": "{{coin}} insuficiente — escolha outra moeda ou reduza o valor",
-  "pay_paid_back_usdt": "Lucros e retornos são pagos em USDT"
+  "pay_paid_back_usdt": "Lucros e retornos são pagos na moeda que você usar"
 }

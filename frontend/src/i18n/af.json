@@ -2651,6 +2651,6 @@
   "pay_with": "Betaal met",
   "pay_will_use": "{{amount}} sal gebruik word",
   "pay_not_enough": "Nie genoeg {{coin}} nie — kies 'n ander munt of verlaag die bedrag",
-  "pay_paid_back_usdt": "Winste en opbrengste word in USDT terugbetaal"
+  "pay_paid_back_usdt": "Winste en opbrengste word terugbetaal in die munt waarmee jy betaal"
   
 }
