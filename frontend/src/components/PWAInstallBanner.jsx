@@ -2,14 +2,50 @@ import { useState, useEffect } from "react";
 import { X, Download, Smartphone, TrendingUp } from "lucide-react";
 import { useTranslation, Trans } from "react-i18next";
 
-const PWAInstallBanner = ({ darkMode }) => {
+const DISMISS_KEY = "pwa-banner-dismissed-at";
+const DISMISS_DAYS = 3;
+const recentlyDismissed = () => {
+  try {
+    const at = Number(localStorage.getItem(DISMISS_KEY) || 0);
+    return Date.now() - at < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+  } catch {
+    return false;
+  }
+};
+const rememberDismiss = () => {
+  try {
+    localStorage.setItem(DISMISS_KEY, String(Date.now()));
+  } catch {
+    /* ignore */
+  }
+};
+
+// bottom: distance from the bottom of the screen (px). Use ~84 above a bottom nav bar.
+const PWAInstallBanner = ({ darkMode, bottom = 16 }) => {
   const { t } = useTranslation();
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showAndroidBanner, setShowAndroidBanner] = useState(false);
   const [showIOSBanner, setShowIOSBanner] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(display-mode: standalone)").matches) return;
+       // Already installed, or closed in the last few days → don't show
+    if (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true ||
+      recentlyDismissed()
+    )
+      return;
+
+    // iPhone / iPad Safari has no install prompt → show the "Add to Home Screen" tip
+    const ua = window.navigator.userAgent || "";
+    const isIOS =
+      /iPad|iPhone|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
+    if (isIOS && isSafari) {
+      const timer = setTimeout(() => setShowIOSBanner(true), 3000);
+      return () => clearTimeout(timer);
+    }
 
     if (window.__pwaInstallPrompt) {
       setDeferredPrompt(window.__pwaInstallPrompt);
@@ -36,10 +72,12 @@ const PWAInstallBanner = ({ darkMode }) => {
   };
 
   const dismissAndroid = () => {
+    rememberDismiss();
     setShowAndroidBanner(false);
   };
 
   const dismissIOS = () => {
+    rememberDismiss();
     setShowIOSBanner(false);
   };
 
@@ -52,7 +90,7 @@ const PWAInstallBanner = ({ darkMode }) => {
 
   if (showAndroidBanner) {
     return (
-      <div className="fixed bottom-4 left-0 right-0 z-50 px-4">
+        <div className="fixed left-0 right-0 z-50 px-4" style={{ bottom }}>
         <div
           className="max-w-lg mx-auto rounded-2xl p-4 shadow-2xl flex items-center gap-4"
           style={{
@@ -102,7 +140,7 @@ const PWAInstallBanner = ({ darkMode }) => {
 
   if (showIOSBanner) {
     return (
-      <div className="fixed bottom-4 left-0 right-0 z-50 px-4">
+           <div className="fixed left-0 right-0 z-50 px-4" style={{ bottom }}> 
         <div
           className="max-w-lg mx-auto rounded-2xl p-4 shadow-2xl"
           style={{

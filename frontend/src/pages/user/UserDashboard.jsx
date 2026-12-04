@@ -11,6 +11,7 @@ import RecentTrades from "./RecentTrades";
 import RecentTransactions from "./RecentTransactions";
 import Ticker from "../../sections/Ticker";
 import BottomNav from "./BottomNav";
+import PWAInstallBanner from "../../components/PWAInstallBanner";
 import DemoAccountCard from "./DemoAccountCard";
 import { useAuth } from "../../context/AuthContext";
 
@@ -103,7 +104,8 @@ export default function UserDashboard() {
           <RecentTrades />
           <RecentTransactions />
         </div>
-        <BottomNav />
+         <BottomNav />
+        <PWAInstallBanner darkMode={darkMode} bottom={84} />
       </div>
     </div>
   );
