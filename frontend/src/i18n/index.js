@@ -17,6 +17,14 @@ import tr from "./tr.json";
 import ko from "./ko.json";
 import af from "./af.json";
 import hi from "./hi.json";
+import sv from "./sv.json";
+import nb from "./no.json";
+import da from "./da.json";
+import fi from "./fi.json";
+import pl from "./pl.json";
+import el from "./el.json";
+import ro from "./ro.json";
+import cs from "./cs.json";
 
 i18n
   .use(LanguageDetector)
@@ -38,6 +46,14 @@ i18n
       ko: { translation: ko },
       af: { translation: af },
       hi: { translation: hi },
+      sv: { translation: sv },
+      no: { translation: nb },
+      da: { translation: da },
+      fi: { translation: fi },
+      pl: { translation: pl },
+      el: { translation: el },
+      ro: { translation: ro },
+      cs: { translation: cs },
     },
     fallbackLng: "en",
     interpolation: { escapeValue: false },

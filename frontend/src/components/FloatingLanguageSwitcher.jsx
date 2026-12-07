@@ -19,6 +19,14 @@ const LANGUAGES = [
   { code: "tr", name: "Türkçe", flag: "https://flagcdn.com/w40/tr.png" },
   { code: "af", name: "Afrikaans", flag: "https://flagcdn.com/w40/za.png" },
   { code: "hi", name: "हिन्दी", flag: "https://flagcdn.com/w40/in.png" },
+  { code: "sv", name: "Svenska", flag: "https://flagcdn.com/w40/se.png" },
+  { code: "no", name: "Norsk", flag: "https://flagcdn.com/w40/no.png" },
+  { code: "da", name: "Dansk", flag: "https://flagcdn.com/w40/dk.png" },
+  { code: "fi", name: "Suomi", flag: "https://flagcdn.com/w40/fi.png" },
+  { code: "pl", name: "Polski", flag: "https://flagcdn.com/w40/pl.png" },
+  { code: "el", name: "Ελληνικά", flag: "https://flagcdn.com/w40/gr.png" },
+  { code: "ro", name: "Română", flag: "https://flagcdn.com/w40/ro.png" },
+  { code: "cs", name: "Čeština", flag: "https://flagcdn.com/w40/cz.png" },
 ];
 
 // Height of the dashboard bottom navigation bar (see pages/user/BottomNav.jsx)
