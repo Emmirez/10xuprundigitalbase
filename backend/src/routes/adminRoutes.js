@@ -47,6 +47,7 @@ router.delete("/deposit-settings/qr", depositSettings.removeNetworkQr);
 
 //users
 router.get("/users", adminController.getAllUsers);
+router.get("/users/search", adminController.searchUsers);
 router.get("/users/:id", adminController.getUserById);
 router.patch("/users/:id/status", adminController.updateUserStatus);
 router.patch("/users/:id/role", adminController.updateUserRole);
@@ -94,7 +95,7 @@ router.post(
 router.get("/trades", adminMarket.getAllTrades);
 router.post("/trades", adminMarket.adminOpenTrade);
 router.post("/trades/:id/close", adminMarket.adminCloseTrade);
-router.get("/users/search", adminController.searchUsers);
+
 router.get("/users/:userId/balance", adminController.getUserBalance);
 
 export default router;
