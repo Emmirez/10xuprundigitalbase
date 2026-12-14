@@ -1,4 +1,5 @@
 // backend/src/controllers/signalController.js
+import mongoose from "mongoose";
 import Signal from "../models/SignalModel.js";
 import SignalSubscription from "../models/SignalSubscriptionModel.js";
 import User from "../models/UserModel.js";
@@ -17,6 +18,38 @@ import {
   paidWithNote,
 } from "../utils/payWith.js";
 
+// Signals this user is allowed to see (all-user signals + ones targeted at them)
+const visibleTo = (userId) => ({
+  $or: [{ audience: { $ne: "users" } }, { targetUsers: userId }],
+});
+
+const canSee = (signal, userId) =>
+  signal.audience !== "users" ||
+  (signal.targetUsers || []).some(
+    (u) => String(u?._id || u) === String(userId),
+  );
+
+// Clean + validate the target user list sent by admin
+const parseAudience = async (audience, targetUsers) => {
+  if (audience !== "users") return { audience: "all", targetUsers: [] };
+  const ids = [...new Set((targetUsers || []).map(String))].filter((id) =>
+    mongoose.isValidObjectId(id),
+  );
+  const found = await User.find({ _id: { $in: ids } }).select("_id").lean();
+  if (!found.length) throw new Error("Select at least one user for this signal");
+  return { audience: "users", targetUsers: found.map((u) => u._id) };
+};
+
+const notifyNewSignal = (userId, signal) =>
+  sendNotification(
+    userId,
+    "signal",
+    "New Signal For You!",
+    `${signal.symbol} ${signal.signalType.toUpperCase()} signal: Entry $${signal.entryPrice}, Target $${signal.targetPrice}`,
+    { signalId: signal._id, symbol: signal.symbol },
+    "/signals",
+  );
+
 //  USER CONTROLLERS
 
 // Get available signals (based on subscription)
@@ -27,7 +60,7 @@ export const getSignals = async (req, res) => {
     const skip = (page - 1) * limit;
     const { market, type, riskLevel } = req.query;
 
-    const filter = { status: "active" };
+      const filter = { status: "active", ...visibleTo(req.user._id) }; 
     if (market) filter.market = market;
     if (type) filter.signalType = type;
     if (riskLevel) filter.riskLevel = riskLevel;
@@ -77,7 +110,7 @@ export const getSignalById = async (req, res) => {
       "user",
       "firstName lastName email",
     );
-    if (!signal) {
+      if (!signal || !canSee(signal, req.user._id)) {
       return errorResponse(res, 404, "Signal not found");
     }
 
@@ -447,7 +480,14 @@ export const createSignal = async (req, res) => {
       confidence,
       expiryDate,
       isPremium,
-    } = req.body;
+        } = req.body;
+
+    let target;
+    try {
+      target = await parseAudience(req.body.audience, req.body.targetUsers);
+    } catch (e) {
+      return errorResponse(res, 400, e.message);
+    }
 
     const signal = await Signal.create({
       user: req.user._id,
@@ -465,11 +505,18 @@ export const createSignal = async (req, res) => {
           ? Math.max(0, Math.min(100, Math.round(Number(confidence) || 0)))
           : 70,
       expiryDate: expiryDate || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-      isPremium: isPremium !== undefined ? isPremium : true,
+          isPremium: isPremium !== undefined ? isPremium : true,
+      audience: target.audience,
+      targetUsers: target.targetUsers,
     });
 
-    // Notify premium subscribers if signal is premium
-    if (signal.isPremium) {
+    if (signal.audience === "users") {
+      // Targeted signal: notify only the chosen users
+      for (const uid of signal.targetUsers) {
+        await notifyNewSignal(uid, signal);
+      }
+    } else if (signal.isPremium) {
+      // Notify premium subscribers if signal is premium
       const subscribers = await SignalSubscription.find({
         isActive: true,
         endDate: { $gt: new Date() },
@@ -497,7 +544,8 @@ export const createSignal = async (req, res) => {
 export const getAllSignals = async (req, res) => {
   try {
     const signals = await Signal.find()
-      .populate("user", "firstName lastName email")
+        .populate("user", "firstName lastName email")
+      .populate("targetUsers", "firstName lastName email")
       .sort({ createdAt: -1 });
     return successResponse(res, 200, "All signals fetched", { signals });
   } catch (err) {
@@ -538,12 +586,33 @@ export const updateSignalStatus = async (req, res) => {
       );
     }
 
+        // Audience change: notify users who were newly added
+    let newlyTargeted = [];
+    if (req.body.audience !== undefined) {
+      let target;
+      try {
+        target = await parseAudience(req.body.audience, req.body.targetUsers);
+      } catch (e) {
+        return errorResponse(res, 400, e.message);
+      }
+      const before = new Set(
+        signal.audience === "users" ? signal.targetUsers.map(String) : [],
+      );
+      newlyTargeted = target.targetUsers.filter((id) => !before.has(String(id)));
+      signal.audience = target.audience;
+      signal.targetUsers = target.targetUsers;
+    }
+
     const statusChanged = status && status !== signal.status;
     if (status) signal.status = status;
     if (performance) {
       signal.performance = performance;
     }
     await signal.save();
+
+       for (const uid of newlyTargeted) {
+      await notifyNewSignal(uid, signal);
+    }
 
     // Notify subscribers only when the status actually changes
     if (statusChanged) {
@@ -571,7 +640,10 @@ export const getLatestSignalStrength = async (req, res) => {
     const now = new Date();
     const signal = await Signal.findOne({
       status: "active",
-      $or: [{ expiryDate: { $gt: now } }, { expiryDate: null }],
+           $and: [
+        { $or: [{ expiryDate: { $gt: now } }, { expiryDate: null }] },
+        visibleTo(req.user._id),
+      ],
     })
       .sort({ createdAt: -1 })
       .select("symbol signalType confidence createdAt")

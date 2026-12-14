@@ -23,6 +23,7 @@ import {
   signalLevel,
   LEVELS,
 } from "../../components/SignalStrengthCard";
+import SignalAudiencePicker from "./SignalAudiencePicker";
 import { fmtDate, Badge, Skel, PaginationBar } from "./AdminShared";
 
 // Custom Select Component
@@ -169,6 +170,8 @@ function SignalModal({
       ? new Date(signal.expiryDate).toISOString().slice(0, 16)
       : "",
     isPremium: signal?.isPremium !== undefined ? signal.isPremium : true,
+    audience: signal?.audience === "users" ? "users" : "all",
+    targetUsers: (signal?.targetUsers || []).filter((u) => u && u._id),
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -221,8 +224,12 @@ function SignalModal({
       setError("Target price must be greater than 0");
       return;
     }
-    if (form.stopLoss <= 0) {
+       if (form.stopLoss <= 0) {
       setError("Stop loss must be greater than 0");
+      return;
+    }
+    if (form.audience === "users" && form.targetUsers.length === 0) {
+      setError("Select at least one user, or send to all users");
       return;
     }
 
@@ -230,8 +237,10 @@ function SignalModal({
     setError("");
 
     try {
-      const payload = {
+            const payload = {
         ...form,
+        targetUsers:
+          form.audience === "users" ? form.targetUsers.map((u) => u._id) : [],
         expiryDate:
           form.expiryDate ||
           new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
@@ -669,6 +678,19 @@ function SignalModal({
             onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
           />
         </div>
+
+          <SignalAudiencePicker
+          audience={form.audience}
+          users={form.targetUsers}
+          onChange={({ audience, users }) =>
+            setForm({ ...form, audience, targetUsers: users })
+          }
+          cardBg={cardBg}
+          textClr={textClr}
+          muted={muted}
+          border={border}
+          inputBg={inputBg}
+        />
 
         <div style={{ marginBottom: 12 }}>
           <label
@@ -1170,9 +1192,30 @@ const deleteSignal = async () => {
                       </span>
                     </div>
                     <div>
-                      <div style={{ color: textClr, fontWeight: 600 }}>
+                                          <div style={{ color: textClr, fontWeight: 600 }}>
                         {signal.title}
                       </div>
+                      {signal.audience === "users" && (
+                        <div
+                          title={(signal.targetUsers || [])
+                            .map((u) => u?.email)
+                            .filter(Boolean)
+                            .join(", ")}
+                          style={{
+                            display: "inline-block",
+                            marginTop: 3,
+                            padding: "1px 8px",
+                            borderRadius: 99,
+                            background: "rgba(96,165,250,0.12)",
+                            color: "#60a5fa",
+                            fontSize: "0.6rem",
+                            fontWeight: 700,
+                          }}
+                        >
+                          {(signal.targetUsers || []).length} user
+                          {(signal.targetUsers || []).length === 1 ? "" : "s"}
+                        </div>
+                      )}  
                       <div style={{ color: muted, fontSize: "0.65rem" }}>
                         {signal.description?.slice(0, 30)}
                       </div>

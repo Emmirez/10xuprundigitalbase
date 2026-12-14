@@ -50,9 +50,21 @@ const signalSchema = new mongoose.Schema(
       max: 100,
       default: 70,
     },
-    expiryDate: {
+      expiryDate: {
       type: Date,
     },
+    // Who can see this signal: everyone, or only the listed users
+    audience: {
+      type: String,
+      enum: ["all", "users"],
+      default: "all",
+    },
+    targetUsers: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
     status: {
       type: String,
       enum: ["active", "expired", "hit", "stopped"],
