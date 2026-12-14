@@ -2658,6 +2658,15 @@
   "profile_photo_updated": "Profielfoto opgedateer",
   "profile_photo_removed": "Profielfoto verwyder",
   "profile_photo_failed": "Kon nie die foto oplaai nie. Probeer 'n ander prent.",
-  "profile_photo_too_big": "Prent moet 5 MB of kleiner wees"
-  
+  "profile_photo_too_big": "Prent moet 5 MB of kleiner wees",
+  "signal_strength_title": "Sterkte van handelsein",
+  "signal_weak": "Swak sein",
+  "signal_moderate": "Matige sein",
+  "signal_strong": "Sterk sein",
+  "signal_scale_weak": "0% Swak",
+  "signal_scale_moderate": "25% Matig",
+  "signal_scale_strong": "50%+ Sterk",
+  "signal_msg_weak": "Seinsterkte is laag. Oorweeg om vir beter marktoestande te wag.",
+  "signal_msg_moderate": "Seinsterkte is matig. Handel versigtig en bestuur jou risiko.",
+  "signal_msg_strong": "Seinsterkte is sterk. Marktoestande lyk gunstig."
 }

@@ -2658,6 +2658,15 @@
   "profile_photo_updated": "Profil fotoğrafı güncellendi",
   "profile_photo_removed": "Profil fotoğrafı kaldırıldı",
   "profile_photo_failed": "Fotoğraf yüklenemedi. Lütfen başka bir görsel deneyin.",
-  "profile_photo_too_big": "Görsel en fazla 5 MB olmalıdır"
-  
+  "profile_photo_too_big": "Görsel en fazla 5 MB olmalıdır",
+  "signal_strength_title": "İşlem sinyali gücü",
+  "signal_weak": "Zayıf sinyal",
+  "signal_moderate": "Orta sinyal",
+  "signal_strong": "Güçlü sinyal",
+  "signal_scale_weak": "%0 Zayıf",
+  "signal_scale_moderate": "%25 Orta",
+  "signal_scale_strong": "%50+ Güçlü",
+  "signal_msg_weak": "Sinyal gücü düşük. Daha iyi piyasa koşullarını beklemeyi düşünün.",
+  "signal_msg_moderate": "Sinyal gücü orta. Dikkatli işlem yapın ve riskinizi yönetin.",
+  "signal_msg_strong": "Sinyal gücü yüksek. Piyasa koşulları olumlu görünüyor."
 }

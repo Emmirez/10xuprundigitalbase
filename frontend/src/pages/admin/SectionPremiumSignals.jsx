@@ -19,6 +19,10 @@ import {
   Clock,
 } from "lucide-react";
 import api from "../../services/apiService";
+import {
+  signalLevel,
+  LEVELS,
+} from "../../components/SignalStrengthCard";
 import { fmtDate, Badge, Skel, PaginationBar } from "./AdminShared";
 
 // Custom Select Component
@@ -160,7 +164,7 @@ function SignalModal({
     targetPrice: signal?.targetPrice || 0,
     stopLoss: signal?.stopLoss || 0,
     riskLevel: signal?.riskLevel || "Medium",
-    confidence: signal?.confidence || 70,
+    confidence: signal?.confidence ?? 70,
     expiryDate: signal?.expiryDate
       ? new Date(signal.expiryDate).toISOString().slice(0, 16)
       : "",
@@ -553,30 +557,97 @@ function SignalModal({
               }
             />
           </div>
-          <div>
-            <label
-              style={{
-                color: muted,
-                fontSize: "0.7rem",
-                fontWeight: 600,
-                display: "block",
-                marginBottom: 4,
-              }}
-            >
-              Confidence (%)
-            </label>
-            <input
-              type="number"
-              step="1"
-              min="0"
-              max="100"
-              style={iStyle}
-              value={form.confidence}
-              onChange={(e) =>
-                setForm({ ...form, confidence: parseInt(e.target.value) || 0 })
-              }
-            />
           </div>
+
+        {/* Signal strength (stored in `confidence`) */}
+        <div
+          style={{
+            marginBottom: 12,
+            padding: 14,
+            borderRadius: 14,
+            border: `1px solid ${border}`,
+          }}
+        >
+          {(() => {
+            const lvl = signalLevel(form.confidence);
+            const color = LEVELS[lvl].color;
+            return (
+              <>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginBottom: 8,
+                  }}
+                >
+                  <label
+                    style={{ color: muted, fontSize: "0.7rem", fontWeight: 600 }}
+                  >
+                    Signal Strength
+                  </label>
+                  <span style={{ color, fontWeight: 800, fontSize: "0.95rem" }}>
+                    {form.confidence}% ·{" "}
+                    {lvl.charAt(0).toUpperCase() + lvl.slice(1)}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={form.confidence}
+                  onChange={(e) =>
+                    setForm({ ...form, confidence: parseInt(e.target.value, 10) })
+                  }
+                  className="ss-range"
+                  style={{
+                    width: "100%",
+                    accentColor: color,
+                    background: `linear-gradient(90deg, ${color} ${form.confidence}%, rgba(148,163,184,0.2) ${form.confidence}%)`,
+                  }}
+                />
+                <div
+                  style={{ display: "flex", gap: 8, marginTop: 10, flexWrap: "wrap" }}
+                >
+                  {[
+                    { label: "Weak", value: 15 },
+                    { label: "Moderate", value: 35 },
+                    { label: "Strong", value: 75 },
+                  ].map((p) => {
+                    const pc = LEVELS[signalLevel(p.value)].color;
+                    const active = signalLevel(p.value) === lvl;
+                    return (
+                      <button
+                        key={p.label}
+                        type="button"
+                        onClick={() => setForm({ ...form, confidence: p.value })}
+                        style={{
+                          padding: "6px 14px",
+                          borderRadius: 99,
+                          border: `1px solid ${active ? pc : border}`,
+                          background: active ? `${pc}1f` : "transparent",
+                          color: active ? pc : textClr,
+                          fontSize: "0.72rem",
+                          fontWeight: 700,
+                          cursor: "pointer",
+                        }}
+                      >
+                        {p.label} · {p.value}%
+                      </button>
+                    );
+                  })}
+                </div>
+                <div style={{ color: muted, fontSize: "0.65rem", marginTop: 8 }}>
+                  0–24% Weak · 25–49% Moderate · 50%+ Strong
+                </div>
+              </>
+            );
+          })()}
+          <style>{`
+            .ss-range{-webkit-appearance:none;appearance:none;height:8px;border-radius:99px;outline:none;cursor:pointer;}
+            .ss-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid #f59e0b;box-shadow:0 2px 6px rgba(0,0,0,.3);}
+            .ss-range::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #f59e0b;}
+          `}</style>
         </div>
 
         <div style={{ marginBottom: 12 }}>

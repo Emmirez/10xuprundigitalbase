@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profilfoto aktualisiert",
   "profile_photo_removed": "Profilfoto entfernt",
   "profile_photo_failed": "Foto konnte nicht hochgeladen werden. Bitte ein anderes Bild versuchen.",
-  "profile_photo_too_big": "Das Bild darf höchstens 5 MB groß sein"
+  "profile_photo_too_big": "Das Bild darf höchstens 5 MB groß sein",
+  "signal_strength_title": "Stärke des Handelssignals",
+  "signal_weak": "Schwaches Signal",
+  "signal_moderate": "Mittleres Signal",
+  "signal_strong": "Starkes Signal",
+  "signal_scale_weak": "0 % Schwach",
+  "signal_scale_moderate": "25 % Mittel",
+  "signal_scale_strong": "50 %+ Stark",
+  "signal_msg_weak": "Die Signalstärke ist gering. Warten Sie besser auf günstigere Marktbedingungen.",
+  "signal_msg_moderate": "Die Signalstärke ist mittel. Handeln Sie vorsichtig und steuern Sie Ihr Risiko.",
+  "signal_msg_strong": "Die Signalstärke ist hoch. Die Marktbedingungen sehen günstig aus."
 }

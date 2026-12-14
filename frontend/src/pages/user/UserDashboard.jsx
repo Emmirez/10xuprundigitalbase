@@ -13,6 +13,7 @@ import Ticker from "../../sections/Ticker";
 import BottomNav from "./BottomNav";
 import PWAInstallBanner from "../../components/PWAInstallBanner";
 import DemoAccountCard from "./DemoAccountCard";
+import SignalStrengthCard from "../../components/SignalStrengthCard";
 import { useAuth } from "../../context/AuthContext";
 
 // Global thin-scrollbar CSS (applied once at the top level)
@@ -70,6 +71,9 @@ export default function UserDashboard() {
         style={{ maxWidth: 1200, margin: "0 auto", padding: "20px 24px 100px" }}
       >
                <AnnouncementBanner darkMode={darkMode} />
+
+        {/* Admin-controlled signal strength */}
+        <SignalStrengthCard style={{ marginBottom: 20 }} />
 
         {/* Demo account card (below the ticker) */}
         <div style={{ marginBottom: 20 }}>

@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profielfoto bijgewerkt",
   "profile_photo_removed": "Profielfoto verwijderd",
   "profile_photo_failed": "Foto kon niet worden geüpload. Probeer een andere afbeelding.",
-  "profile_photo_too_big": "Afbeelding mag maximaal 5 MB zijn"
+  "profile_photo_too_big": "Afbeelding mag maximaal 5 MB zijn",
+  "signal_strength_title": "Sterkte van het handelssignaal",
+  "signal_weak": "Zwak signaal",
+  "signal_moderate": "Matig signaal",
+  "signal_strong": "Sterk signaal",
+  "signal_scale_weak": "0% Zwak",
+  "signal_scale_moderate": "25% Matig",
+  "signal_scale_strong": "50%+ Sterk",
+  "signal_msg_weak": "De signaalsterkte is laag. Overweeg te wachten op betere marktomstandigheden.",
+  "signal_msg_moderate": "De signaalsterkte is matig. Handel voorzichtig en beheer je risico.",
+  "signal_msg_strong": "De signaalsterkte is hoog. De marktomstandigheden zien er gunstig uit."
 }

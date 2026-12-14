@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profile photo updated",
   "profile_photo_removed": "Profile photo removed",
   "profile_photo_failed": "Could not upload the photo. Please try another image.",
-  "profile_photo_too_big": "Image must be 5MB or smaller"
+  "profile_photo_too_big": "Image must be 5MB or smaller",
+  "signal_strength_title": "Trading signal strength",
+  "signal_weak": "Weak signal",
+  "signal_moderate": "Moderate signal",
+  "signal_strong": "Strong signal",
+  "signal_scale_weak": "0% Weak",
+  "signal_scale_moderate": "25% Moderate",
+  "signal_scale_strong": "50%+ Strong",
+  "signal_msg_weak": "Signal strength is low. Consider waiting for better market conditions.",
+  "signal_msg_moderate": "Signal strength is moderate. Trade with caution and manage your risk.",
+  "signal_msg_strong": "Signal strength is strong. Market conditions look favourable."
 }

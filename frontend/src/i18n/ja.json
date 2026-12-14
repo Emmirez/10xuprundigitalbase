@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "プロフィール写真を更新しました",
   "profile_photo_removed": "プロフィール写真を削除しました",
   "profile_photo_failed": "写真をアップロードできませんでした。別の画像をお試しください。",
-  "profile_photo_too_big": "画像は5MB以下にしてください"
+  "profile_photo_too_big": "画像は5MB以下にしてください",
+  "signal_strength_title": "取引シグナルの強さ",
+  "signal_weak": "弱いシグナル",
+  "signal_moderate": "中程度のシグナル",
+  "signal_strong": "強いシグナル",
+  "signal_scale_weak": "0% 弱",
+  "signal_scale_moderate": "25% 中",
+  "signal_scale_strong": "50%+ 強",
+  "signal_msg_weak": "シグナルの強さが低いです。より良い市場環境を待つことをご検討ください。",
+  "signal_msg_moderate": "シグナルの強さは中程度です。慎重に取引し、リスクを管理してください。",
+  "signal_msg_strong": "シグナルの強さが高いです。市場環境は良好に見えます。"
 }

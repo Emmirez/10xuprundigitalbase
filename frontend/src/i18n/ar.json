@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "تم تحديث صورة الملف الشخصي",
   "profile_photo_removed": "تمت إزالة صورة الملف الشخصي",
   "profile_photo_failed": "تعذّر رفع الصورة. جرّب صورة أخرى.",
-  "profile_photo_too_big": "يجب ألا يتجاوز حجم الصورة 5 ميغابايت"
+  "profile_photo_too_big": "يجب ألا يتجاوز حجم الصورة 5 ميغابايت",
+  "signal_strength_title": "قوة إشارة التداول",
+  "signal_weak": "إشارة ضعيفة",
+  "signal_moderate": "إشارة متوسطة",
+  "signal_strong": "إشارة قوية",
+  "signal_scale_weak": "0% ضعيفة",
+  "signal_scale_moderate": "25% متوسطة",
+  "signal_scale_strong": "+50% قوية",
+  "signal_msg_weak": "قوة الإشارة منخفضة. يُفضّل انتظار ظروف سوق أفضل.",
+  "signal_msg_moderate": "قوة الإشارة متوسطة. تداول بحذر وأدِر مخاطرك.",
+  "signal_msg_strong": "قوة الإشارة عالية. تبدو ظروف السوق مواتية."
 }

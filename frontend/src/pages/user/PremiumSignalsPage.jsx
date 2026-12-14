@@ -22,6 +22,7 @@ import {
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
 import DashboardNav from "./DashboardNav";
+import { SignalStrengthMini } from "../../components/SignalStrengthCard";
 import BottomNav from "./BottomNav";
 import api from "../../services/apiService";
 import { useCurrency } from "../../context/CurrencyContext";
@@ -787,6 +788,8 @@ export default function PremiumSignalsPage() {
             </div>
           </div>
 
+  
+
           {/* Subscription Status */}
           {hasSubscription ? (
             <div
@@ -1189,12 +1192,13 @@ export default function PremiumSignalsPage() {
                               {t(signal.riskLevel?.toLowerCase() || "medium")}{" "}
                               {t("risk")}
                             </span>
-                            <span
-                              style={{ color: "#f59e0b", fontSize: "0.7rem" }}
-                            >
-                              {signal.confidence}% {t("confidence")}
-                            </span>
-                          </div>
+                            </div>
+
+                          {/* Signal strength set by admin */}
+                          <SignalStrengthMini
+                            value={signal.confidence}
+                            style={{ marginTop: 12 }}
+                          />
 
                           <button
                             onClick={() => handleExecuteTrade(signal)}

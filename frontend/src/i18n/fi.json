@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profiilikuva päivitetty",
   "profile_photo_removed": "Profiilikuva poistettu",
   "profile_photo_failed": "Kuvan lataaminen epäonnistui. Kokeile toista kuvaa.",
-  "profile_photo_too_big": "Kuvan on oltava enintään 5 Mt"
+  "profile_photo_too_big": "Kuvan on oltava enintään 5 Mt",
+  "signal_strength_title": "Kaupankäyntisignaalin vahvuus",
+  "signal_weak": "Heikko signaali",
+  "signal_moderate": "Kohtalainen signaali",
+  "signal_strong": "Vahva signaali",
+  "signal_scale_weak": "0 % Heikko",
+  "signal_scale_moderate": "25 % Kohtalainen",
+  "signal_scale_strong": "50 %+ Vahva",
+  "signal_msg_weak": "Signaalin vahvuus on alhainen. Harkitse parempien markkinaolosuhteiden odottamista.",
+  "signal_msg_moderate": "Signaalin vahvuus on kohtalainen. Käy kauppaa varoen ja hallitse riskiäsi.",
+  "signal_msg_strong": "Signaalin vahvuus on hyvä. Markkinaolosuhteet näyttävät suotuisilta."
 }

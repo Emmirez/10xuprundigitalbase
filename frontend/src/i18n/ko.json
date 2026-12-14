@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "프로필 사진이 업데이트되었습니다",
   "profile_photo_removed": "프로필 사진이 삭제되었습니다",
   "profile_photo_failed": "사진을 업로드할 수 없습니다. 다른 이미지를 시도해 주세요.",
-  "profile_photo_too_big": "이미지는 5MB 이하여야 합니다"
+  "profile_photo_too_big": "이미지는 5MB 이하여야 합니다",
+  "signal_strength_title": "거래 신호 강도",
+  "signal_weak": "약한 신호",
+  "signal_moderate": "보통 신호",
+  "signal_strong": "강한 신호",
+  "signal_scale_weak": "0% 약함",
+  "signal_scale_moderate": "25% 보통",
+  "signal_scale_strong": "50%+ 강함",
+  "signal_msg_weak": "신호 강도가 낮습니다. 더 나은 시장 상황을 기다리는 것을 고려하세요.",
+  "signal_msg_moderate": "신호 강도가 보통입니다. 신중하게 거래하고 위험을 관리하세요.",
+  "signal_msg_strong": "신호 강도가 강합니다. 시장 상황이 유리해 보입니다."
 }

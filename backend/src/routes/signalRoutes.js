@@ -32,6 +32,7 @@ router.delete("/admin/:id", adminOnly, signalController.deleteSignal);
 
 router.get("/", signalController.getSignals);
 router.get("/subscription", signalController.getSubscriptionStatus);
+router.get("/strength", signalController.getLatestSignalStrength);
 router.get("/:id", signalController.getSignalById);
 router.post("/subscribe", signalController.subscribeToSignals);
 router.post("/:id/received", protect, signalController.incrementSignalReceived);

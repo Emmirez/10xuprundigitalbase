@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Fotografia de profil a fost actualizată",
   "profile_photo_removed": "Fotografia de profil a fost eliminată",
   "profile_photo_failed": "Încărcarea nu a reușit. Încearcă altă imagine.",
-  "profile_photo_too_big": "Imaginea trebuie să aibă maximum 5 MB"
+  "profile_photo_too_big": "Imaginea trebuie să aibă maximum 5 MB",
+  "signal_strength_title": "Puterea semnalului de tranzacționare",
+  "signal_weak": "Semnal slab",
+  "signal_moderate": "Semnal moderat",
+  "signal_strong": "Semnal puternic",
+  "signal_scale_weak": "0% Slab",
+  "signal_scale_moderate": "25% Moderat",
+  "signal_scale_strong": "50%+ Puternic",
+  "signal_msg_weak": "Puterea semnalului este scăzută. Ia în considerare să aștepți condiții de piață mai bune.",
+  "signal_msg_moderate": "Puterea semnalului este moderată. Tranzacționează cu prudență și gestionează-ți riscul.",
+  "signal_msg_strong": "Puterea semnalului este ridicată. Condițiile de piață par favorabile."
 }

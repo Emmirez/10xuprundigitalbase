@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profilfotot har uppdaterats",
   "profile_photo_removed": "Profilfotot har tagits bort",
   "profile_photo_failed": "Det gick inte att ladda upp fotot. Prova en annan bild.",
-  "profile_photo_too_big": "Bilden får vara högst 5 MB"
+  "profile_photo_too_big": "Bilden får vara högst 5 MB",
+  "signal_strength_title": "Handelssignalens styrka",
+  "signal_weak": "Svag signal",
+  "signal_moderate": "Måttlig signal",
+  "signal_strong": "Stark signal",
+  "signal_scale_weak": "0 % Svag",
+  "signal_scale_moderate": "25 % Måttlig",
+  "signal_scale_strong": "50 %+ Stark",
+  "signal_msg_weak": "Signalstyrkan är låg. Överväg att vänta på bättre marknadsförhållanden.",
+  "signal_msg_moderate": "Signalstyrkan är måttlig. Handla försiktigt och hantera din risk.",
+  "signal_msg_strong": "Signalstyrkan är stark. Marknadsförhållandena ser gynnsamma ut."
 }

@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Фото профиля обновлено",
   "profile_photo_removed": "Фото профиля удалено",
   "profile_photo_failed": "Не удалось загрузить фото. Попробуйте другое изображение.",
-  "profile_photo_too_big": "Размер изображения — не более 5 МБ"
+  "profile_photo_too_big": "Размер изображения — не более 5 МБ",
+  "signal_strength_title": "Сила торгового сигнала",
+  "signal_weak": "Слабый сигнал",
+  "signal_moderate": "Умеренный сигнал",
+  "signal_strong": "Сильный сигнал",
+  "signal_scale_weak": "0% Слабый",
+  "signal_scale_moderate": "25% Умеренный",
+  "signal_scale_strong": "50%+ Сильный",
+  "signal_msg_weak": "Сила сигнала низкая. Возможно, стоит дождаться лучших рыночных условий.",
+  "signal_msg_moderate": "Сила сигнала умеренная. Торгуйте осторожно и контролируйте риски.",
+  "signal_msg_strong": "Сила сигнала высокая. Рыночные условия выглядят благоприятными."
 }

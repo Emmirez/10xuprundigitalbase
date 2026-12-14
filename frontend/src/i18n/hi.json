@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "प्रोफ़ाइल फ़ोटो अपडेट हुई",
   "profile_photo_removed": "प्रोफ़ाइल फ़ोटो हटाई गई",
   "profile_photo_failed": "फ़ोटो अपलोड नहीं हो सकी। कोई दूसरी इमेज आज़माएँ।",
-  "profile_photo_too_big": "इमेज 5MB या उससे छोटी होनी चाहिए"
+  "profile_photo_too_big": "इमेज 5MB या उससे छोटी होनी चाहिए",
+  "signal_strength_title": "ट्रेडिंग सिग्नल की ताकत",
+  "signal_weak": "कमज़ोर सिग्नल",
+  "signal_moderate": "मध्यम सिग्नल",
+  "signal_strong": "मज़बूत सिग्नल",
+  "signal_scale_weak": "0% कमज़ोर",
+  "signal_scale_moderate": "25% मध्यम",
+  "signal_scale_strong": "50%+ मज़बूत",
+  "signal_msg_weak": "सिग्नल की ताकत कम है। बेहतर बाज़ार स्थितियों का इंतज़ार करने पर विचार करें।",
+  "signal_msg_moderate": "सिग्नल की ताकत मध्यम है। सावधानी से ट्रेड करें और अपना जोखिम संभालें।",
+  "signal_msg_strong": "सिग्नल की ताकत मज़बूत है। बाज़ार की स्थितियाँ अनुकूल दिख रही हैं।"
 }

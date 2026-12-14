@@ -460,7 +460,10 @@ export const createSignal = async (req, res) => {
       targetPrice,
       stopLoss,
       riskLevel: riskLevel || "Medium",
-      confidence: confidence || 70,
+            confidence:
+        confidence !== undefined && confidence !== ""
+          ? Math.max(0, Math.min(100, Math.round(Number(confidence) || 0)))
+          : 70,
       expiryDate: expiryDate || new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
       isPremium: isPremium !== undefined ? isPremium : true,
     });
@@ -511,25 +514,77 @@ export const updateSignalStatus = async (req, res) => {
       return errorResponse(res, 404, "Signal not found");
     }
 
-    signal.status = status;
+    // Fields the admin edit form can change
+    const editable = [
+      "title",
+      "description",
+      "market",
+      "symbol",
+      "signalType",
+      "entryPrice",
+      "targetPrice",
+      "stopLoss",
+      "riskLevel",
+      "expiryDate",
+      "isPremium",
+    ];
+    editable.forEach((f) => {
+      if (req.body[f] !== undefined) signal[f] = req.body[f];
+    });
+    if (req.body.confidence !== undefined && req.body.confidence !== "") {
+      signal.confidence = Math.max(
+        0,
+        Math.min(100, Math.round(Number(req.body.confidence) || 0)),
+      );
+    }
+
+    const statusChanged = status && status !== signal.status;
+    if (status) signal.status = status;
     if (performance) {
       signal.performance = performance;
     }
     await signal.save();
 
-    // Notify users who subscribed to this signal
-    for (const subscriber of signal.subscribers) {
-      await sendNotification(
-        subscriber.user,
-        "signal",
-        `Signal ${status.toUpperCase()}`,
-        `${signal.symbol} signal has been ${status}`,
-        { signalId: signal._id },
-        "/signals",
-      );
+    // Notify subscribers only when the status actually changes
+    if (statusChanged) {
+      for (const subscriber of signal.subscribers) {
+        await sendNotification(
+          subscriber.user,
+          "signal",
+          `Signal ${status.toUpperCase()}`,
+          `${signal.symbol} signal has been ${status}`,
+          { signalId: signal._id },
+          "/signals",
+        );
+      }
     }
 
     return successResponse(res, 200, "Signal updated", { signal });
+  } catch (err) {
+    return errorResponse(res, 500, err.message);
+  }
+};
+
+// GET /api/signals/strength — strength of the newest active signal (dashboard card)
+export const getLatestSignalStrength = async (req, res) => {
+  try {
+    const now = new Date();
+    const signal = await Signal.findOne({
+      status: "active",
+      $or: [{ expiryDate: { $gt: now } }, { expiryDate: null }],
+    })
+      .sort({ createdAt: -1 })
+      .select("symbol signalType confidence createdAt")
+      .lean();
+
+    if (!signal) return successResponse(res, 200, "No active signal", null);
+
+    return successResponse(res, 200, "Signal strength", {
+      value: signal.confidence ?? 70,
+      symbol: signal.symbol,
+      signalType: signal.signalType,
+      createdAt: signal.createdAt,
+    });
   } catch (err) {
     return errorResponse(res, 500, err.message);
   }

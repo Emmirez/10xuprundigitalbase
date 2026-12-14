@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Zdjęcie profilowe zaktualizowane",
   "profile_photo_removed": "Zdjęcie profilowe usunięte",
   "profile_photo_failed": "Nie udało się przesłać zdjęcia. Spróbuj innego obrazu.",
-  "profile_photo_too_big": "Obraz może mieć maksymalnie 5 MB"
+  "profile_photo_too_big": "Obraz może mieć maksymalnie 5 MB",
+  "signal_strength_title": "Siła sygnału handlowego",
+  "signal_weak": "Słaby sygnał",
+  "signal_moderate": "Umiarkowany sygnał",
+  "signal_strong": "Silny sygnał",
+  "signal_scale_weak": "0% Słaby",
+  "signal_scale_moderate": "25% Umiarkowany",
+  "signal_scale_strong": "50%+ Silny",
+  "signal_msg_weak": "Siła sygnału jest niska. Rozważ poczekanie na lepsze warunki rynkowe.",
+  "signal_msg_moderate": "Siła sygnału jest umiarkowana. Handluj ostrożnie i zarządzaj ryzykiem.",
+  "signal_msg_strong": "Siła sygnału jest wysoka. Warunki rynkowe wyglądają korzystnie."
 }

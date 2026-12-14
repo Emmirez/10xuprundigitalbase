@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "头像已更新",
   "profile_photo_removed": "头像已移除",
   "profile_photo_failed": "照片上传失败，请换一张图片试试。",
-  "profile_photo_too_big": "图片不能超过 5MB"
+  "profile_photo_too_big": "图片不能超过 5MB",
+  "signal_strength_title": "交易信号强度",
+  "signal_weak": "信号弱",
+  "signal_moderate": "信号中等",
+  "signal_strong": "信号强",
+  "signal_scale_weak": "0% 弱",
+  "signal_scale_moderate": "25% 中等",
+  "signal_scale_strong": "50%+ 强",
+  "signal_msg_weak": "信号强度较低，建议等待更好的市场时机。",
+  "signal_msg_moderate": "信号强度中等，请谨慎交易并控制风险。",
+  "signal_msg_strong": "信号强度较高，市场状况看起来较为有利。"
 }

@@ -30,6 +30,7 @@ import {
   UserCog,
   DollarSign,
   Mail,
+  Gauge,
 } from "lucide-react";
 import { useTheme } from "../../context/ThemeContext";
 import { useAuth } from "../../context/AuthContext";
@@ -58,6 +59,7 @@ import SectionAdminProfile from "./SectionAdminProfile";
 import SectionTraderStories from "./SectionCopyVideosTrader";
 import SectionUserLimits from "./SectionUserLimits";
 import SectionSendEmail from "./SectionSendEmail";
+
 
 const NAV = [
   {
@@ -112,7 +114,8 @@ const NAV = [
     color: "#f87171",
   },
   { key: "trades", label: "Trades", icon: Activity, color: "#a78bfa" },
-  { key: "signals", label: "Signals", icon: Star, color: "#f59e0b" },
+    { key: "signals", label: "Signals", icon: Star, color: "#f59e0b" },
+
   { key: "copy-trading", label: "Copy Trading", icon: Users, color: "#a78bfa" },
   { key: "ai-bots", label: "AI Bots", icon: Bot, color: "#f472b6" },
   { key: "gold", label: "Gold", icon: Coins, color: "#f59e0b" },
@@ -1007,6 +1010,7 @@ export default function AdminDashboard() {
             <SectionCopyTrading {...sharedProps} />
           )}
           {section === "signals" && <SectionPremiumSignals {...sharedProps} />}
+          
           {section === "ai-bots" && <SectionAIBots {...sharedProps} />}
           {section === "gold" && <SectionGold {...sharedProps} />}
           {section === "promote-users" && (

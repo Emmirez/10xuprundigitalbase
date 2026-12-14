@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Foto profilo aggiornata",
   "profile_photo_removed": "Foto profilo rimossa",
   "profile_photo_failed": "Impossibile caricare la foto. Prova un'altra immagine.",
-  "profile_photo_too_big": "L'immagine deve essere di 5 MB o meno"
+  "profile_photo_too_big": "L'immagine deve essere di 5 MB o meno",
+  "signal_strength_title": "Forza del segnale di trading",
+  "signal_weak": "Segnale debole",
+  "signal_moderate": "Segnale moderato",
+  "signal_strong": "Segnale forte",
+  "signal_scale_weak": "0% Debole",
+  "signal_scale_moderate": "25% Moderato",
+  "signal_scale_strong": "50%+ Forte",
+  "signal_msg_weak": "La forza del segnale è bassa. Valuta di attendere condizioni di mercato migliori.",
+  "signal_msg_moderate": "La forza del segnale è moderata. Opera con cautela e gestisci il rischio.",
+  "signal_msg_strong": "La forza del segnale è alta. Le condizioni di mercato sembrano favorevoli."
 }

@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profilbildet er oppdatert",
   "profile_photo_removed": "Profilbildet er fjernet",
   "profile_photo_failed": "Kunne ikke laste opp bildet. Prøv et annet bilde.",
-  "profile_photo_too_big": "Bildet må være 5 MB eller mindre"
+  "profile_photo_too_big": "Bildet må være 5 MB eller mindre",
+  "signal_strength_title": "Styrken på handelssignalet",
+  "signal_weak": "Svakt signal",
+  "signal_moderate": "Moderat signal",
+  "signal_strong": "Sterkt signal",
+  "signal_scale_weak": "0 % Svak",
+  "signal_scale_moderate": "25 % Moderat",
+  "signal_scale_strong": "50 %+ Sterk",
+  "signal_msg_weak": "Signalstyrken er lav. Vurder å vente på bedre markedsforhold.",
+  "signal_msg_moderate": "Signalstyrken er moderat. Handle forsiktig og styr risikoen din.",
+  "signal_msg_strong": "Signalstyrken er sterk. Markedsforholdene ser gunstige ut."
 }

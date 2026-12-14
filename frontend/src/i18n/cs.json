@@ -2658,5 +2658,15 @@
   "profile_photo_updated": "Profilová fotka aktualizována",
   "profile_photo_removed": "Profilová fotka odebrána",
   "profile_photo_failed": "Nahrání se nezdařilo. Zkuste jiný obrázek.",
-  "profile_photo_too_big": "Obrázek může mít maximálně 5 MB"
+  "profile_photo_too_big": "Obrázek může mít maximálně 5 MB",
+  "signal_strength_title": "Síla obchodního signálu",
+  "signal_weak": "Slabý signál",
+  "signal_moderate": "Střední signál",
+  "signal_strong": "Silný signál",
+  "signal_scale_weak": "0 % Slabý",
+  "signal_scale_moderate": "25 % Střední",
+  "signal_scale_strong": "50 %+ Silný",
+  "signal_msg_weak": "Síla signálu je nízká. Zvažte vyčkání na lepší tržní podmínky.",
+  "signal_msg_moderate": "Síla signálu je střední. Obchodujte opatrně a řiďte riziko.",
+  "signal_msg_strong": "Síla signálu je vysoká. Tržní podmínky vypadají příznivě."
 }
