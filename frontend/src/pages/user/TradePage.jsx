@@ -2153,9 +2153,9 @@ export default function TradePage() {
     navigate(`/trade/${p.symbol}`);
   };
 
-  const fetchPrice = useCallback(async () => {
-    try {
-      if (selectedPair.binance) {
+   // Live price for any pair (not just the one on the chart)
+  const fetchPairPrice = async (pair) => {
+      if (pair.binance) {
         const res = await api.get("/markets/prices");
         const prices = res.data?.data || res.data;
         const MAP = {
@@ -2211,30 +2211,34 @@ export default function TradePage() {
           BEAMUSDT: "beam-2",
           "1INCHUSDT": "1inch",
         };
-        const d = prices[MAP[selectedPair.binance]];
+        const d = prices[MAP[pair.binance]];
         if (d?.usd) {
-          setPriceData({
+          return {
             price: d.usd,
             change24h: d.usd_24h_change || 0,
             high24h: d.usd * (1 + Math.abs(d.usd_24h_change || 0) / 200),
             low24h: d.usd * (1 - Math.abs(d.usd_24h_change || 0) / 200),
             volume24h: 0,
-          });
-          return;
+          };
         }
       }
-      const res = await api.get(
-        `/markets/${selectedPair.label.replace("/", "-")}`,
-      );
+      const res = await api.get(`/markets/${pair.label.replace("/", "-")}`);
       const d = res.data?.data;
       if (d?.price)
-        setPriceData({
+        return {
           price: d.price,
           change24h: d.change24h || 0,
           high24h: d.high || d.price * 1.01,
           low24h: d.low || d.price * 0.99,
           volume24h: d.volume || 0,
-        });
+        };
+      return null;
+  };
+
+  const fetchPrice = useCallback(async () => {
+    try {
+      const d = await fetchPairPrice(selectedPair);
+      if (d) setPriceData(d);
     } catch (err) {
       console.error("[price]", err.message);
       setPriceData(null);
@@ -2467,14 +2471,28 @@ export default function TradePage() {
   };
 
   const closePosition = async (tradeId) => {
-    if (!currentPrice) {
+    // Close at the price of the position's OWN market, not the chart's
+    const trade = openOrders.find((o) => o._id === tradeId);
+    setClosing(tradeId);
+    let closePrice = 0;
+    try {
+      if (!trade || trade.symbol === selectedPair.symbol) {
+        closePrice = currentPrice;
+      } else {
+        const pair = PAIRS.find((p) => p.symbol === trade.symbol);
+        closePrice = pair ? (await fetchPairPrice(pair))?.price || 0 : 0;
+      }
+    } catch {
+      closePrice = 0;
+    }
+    if (!closePrice) {
+      setClosing(null);
       showToast(t("price_not_available"), "error");
       return;
     }
-    setClosing(tradeId);
     try {
       const res = await api.post(`/trades/${tradeId}/close`, {
-        closePrice: currentPrice,
+        closePrice,
       });
       const { pnl, refunded, refundCoin, refundCoinAmount } = res.data?.data || {};
       showToast(

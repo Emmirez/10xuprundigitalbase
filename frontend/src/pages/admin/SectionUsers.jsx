@@ -388,7 +388,7 @@ function AdjustWalletModal({
           borderRadius: 20,
           width: "100%",
           maxWidth: 420,
-          maxHeight: "85vh",
+          maxHeight: "calc(100dvh - 40px)",
           overflowY: "auto",
           boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
           padding: "24px",

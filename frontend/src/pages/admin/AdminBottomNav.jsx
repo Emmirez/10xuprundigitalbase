@@ -28,7 +28,7 @@ export default function AdminBottomNav({ section, setSection }) {
           bottom: 0,
           left: 0,
           right: 0,
-          zIndex: 9999,
+          zIndex: 300,
           height: 64,
           display: "flex",
           background: darkMode ? "#0a1023" : "#ffffff",

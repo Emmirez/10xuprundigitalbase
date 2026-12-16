@@ -242,20 +242,35 @@ export const closeTrade = async (req, res) => {
     if (!trade) return errorResponse(res, 404, "Open trade not found");
 
     const ep = trade.filledPrice;
-    const closeVal = parseFloat((trade.quantity * closePrice).toFixed(8));
-    const closeFee = parseFloat((closeVal * FEE_RATE).toFixed(8));
-    const grossPnl =
-      trade.side === "buy"
-        ? (closePrice - ep) * trade.quantity
-        : (ep - closePrice) * trade.quantity;
-    const pnl = parseFloat((grossPnl - closeFee).toFixed(8));
+
+    // Reject a close price that can't belong to this market
+    // (e.g. the price of a different coin sent by mistake)
+    const ratio = closePrice / ep;
+    if (!ep || ratio > 5 || ratio < 0.2) {
+      return errorResponse(
+        res,
+        400,
+        `Close price $${closePrice} doesn't match ${trade.symbol} (entry $${ep}). Refresh the page and try again.`,
+      );
+    }
 
     // ROE% — based on margin (leveraged return), not notional
     const margin = trade.margin || trade.total; // fallback for old trades without margin
+
+    const closeVal = parseFloat((trade.quantity * closePrice).toFixed(8));
+    const closeFee = parseFloat((closeVal * FEE_RATE).toFixed(8));
+    // A position can never lose more than its margin (that's a liquidation)
+    const grossPnl = Math.max(
+      -margin,
+      trade.side === "buy"
+        ? (closePrice - ep) * trade.quantity
+        : (ep - closePrice) * trade.quantity,
+    );
+    const pnl = Math.max(-margin, parseFloat((grossPnl - closeFee).toFixed(8)));
     const pnlPct = parseFloat(((pnl / margin) * 100).toFixed(2));
 
-    // Refund = margin + leveraged P&L
-    const refund = parseFloat((margin + pnl).toFixed(8));
+       // Refund = margin + leveraged P&L (never below 0)
+    const refund = Math.max(0, parseFloat((margin + pnl).toFixed(8)));
 
     // Pay back in the coin the trade was paid with, at the closing price
     const payout = await payoutIn(trade.payCoin, refund);

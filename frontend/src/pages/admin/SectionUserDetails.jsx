@@ -325,36 +325,31 @@ const bonusLocked = wallet.bonusLocked || 0;
                   fontSize: "0.7rem",
                 }}
               >
-                {balances.USDT > 0 && (
-                  <span style={{ color: "#34d399" }}>
-                    💵 USDT: {balances.USDT.toFixed(2)}
-                  </span>
-                )}
-                {balances.BTC > 0 && (
-                  <span style={{ color: "#f59e0b" }}>
-                    ₿ BTC: {balances.BTC.toFixed(6)}
-                  </span>
-                )}
-                {balances.ETH > 0 && (
-                  <span style={{ color: "#a78bfa" }}>
-                    ⟠ ETH: {balances.ETH.toFixed(4)}
-                  </span>
-                )}
-                {balances.SOL > 0 && (
-                  <span style={{ color: "#60a5fa" }}>
-                    ◎ SOL: {balances.SOL.toFixed(2)}
-                  </span>
-                )}
-                {balances.BNB > 0 && (
-                  <span style={{ color: "#f59e0b" }}>
-                    🟡 BNB: {balances.BNB.toFixed(2)}
-                  </span>
-                )}
-                {balances.USD > 0 && (
-                  <span style={{ color: "#94a3b8" }}>
-                    💵 USD: {balances.USD.toFixed(2)}
-                  </span>
-                )}
+                {[
+                  { c: "USDT", icon: "💵", d: 2, color: "#34d399" },
+                  { c: "BTC", icon: "₿", d: 6, color: "#f59e0b" },
+                  { c: "ETH", icon: "⟠", d: 4, color: "#a78bfa" },
+                  { c: "SOL", icon: "◎", d: 2, color: "#60a5fa" },
+                  { c: "BNB", icon: "🟡", d: 2, color: "#f59e0b" },
+                  { c: "USD", icon: "💵", d: 2, color: "#94a3b8" },
+                ]
+                  .filter(({ c }) => Number(balances[c] || 0) !== 0)
+                  .map(({ c, icon, d, color }) => {
+                    const v = Number(balances[c]);
+                    const neg = v < 0;
+                    return (
+                      <span
+                        key={c}
+                        style={{
+                          color: neg ? "#f87171" : color,
+                          fontWeight: neg ? 700 : 400,
+                        }}
+                      >
+                        {icon} {c}: {v.toFixed(d)}
+                        {neg && " ⚠️"}
+                      </span>
+                    );
+                  })}
               </div>
             </div>
           )}

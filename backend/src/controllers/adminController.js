@@ -647,6 +647,14 @@ export const adjustWallet = async (req, res) => {
     // Get current balance for the specific currency
     const currentBalance = user.wallet.balances[currency] || 0;
     const newBalance = parseFloat((currentBalance + amount).toFixed(8));
+    // Block deductions that go below zero (credits are always allowed)
+    if (amount < 0 && newBalance < 0) {
+      return errorResponse(
+        res,
+        400,
+        `This would make the ${currency} balance negative (current: ${currentBalance} ${currency})`,
+      );
+    }
 
     // Update per-currency balance
     user.wallet.balances[currency] = newBalance;
@@ -662,14 +670,23 @@ export const adjustWallet = async (req, res) => {
 
     await user.save({ validateBeforeSave: false });
 
-    // Create transaction record
+    // Create transaction record — a deduction is saved as a debit ("fee")
+    // so it shows as "−" in the user's history, never as a bonus
+    const isDeduction = amount < 0;
+    const debitTypes = ["withdrawal", "fee", "loss"];
     await Transaction.create({
       user: user._id,
-      type: type || "bonus",
+      type: isDeduction
+        ? debitTypes.includes(type)
+          ? type
+          : "fee"
+        : type || "bonus",
       status: "completed",
       amount: Math.abs(amount),
       currency,
-      note: note || "Manual admin adjustment",
+      note: isDeduction
+        ? `Admin deduction${note ? `: ${note}` : ""}`
+        : note || "Manual admin adjustment",
       processedAt: new Date(),
     });
 

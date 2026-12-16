@@ -88,8 +88,9 @@ export const paidWithFields = (q) =>
  * Falls back to USDT if the coin's price is unavailable.
  */
 export const payoutIn = async (coin, usdAmount) => {
-  const usd = parseFloat(Number(usdAmount || 0).toFixed(8));
-  let c = normalizePayWith(coin) || "USDT";
+   // Never pay out a negative amount — a loss can't take more than was put in
+  const usd = Math.max(0, parseFloat(Number(usdAmount || 0).toFixed(8)) || 0);
+  let c = normalizePayWith(coin) || "USDT"; 
   let price = 1;
   if (!STABLE.includes(c)) {
     // Only pay out at a real live price — never the hard-coded fallback
