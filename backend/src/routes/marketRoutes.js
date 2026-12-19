@@ -1,7 +1,10 @@
 import express from "express";
 import NodeCache from "node-cache";
 import * as marketController from "../controllers/marketController.js";
-import { refreshRateCache, getLiveRates } from "../utils/rateCache.js";
+import {
+  refreshRateCache,
+  getCachedTickers,
+} from "../utils/rateCache.js";
 import { MARKET_DATA } from "../controllers/marketController.js";
 
 const router = express.Router();
@@ -68,110 +71,53 @@ async function cgFetch(path, retries = 2) {
 
 async function refreshPrices() {
   try {
-    // Use shared rate cache as base prices
-    const rates = await getLiveRates();
-    if (!rates?.BTC) throw new Error("No rates in cache");
+    // Built from the shared live-price cache (Binance) — no extra API call
+    const tickers = getCachedTickers();
+    if (!tickers?.BTC) throw new Error("No live prices yet");
 
     const data = {};
     for (const [cgId, meta] of Object.entries(COIN_MAP)) {
-      const price = rates[meta.symbol];
-      if (price) {
-        data[cgId] = {
-          usd:            price,
-          usd_24h_change: 0, // updated below if CoinGecko available
-        };
-      }
+      const t = tickers[meta.symbol];
+      if (t) data[cgId] = { usd: t.price, usd_24h_change: t.change24h };
     }
     data.tether = { usd: 1.0, usd_24h_change: 0 };
 
-    // Try to enrich with 24h change from CoinGecko
-    try {
-      const ids    = Object.keys(COIN_MAP).join(",");
-      const cgData = await cgFetch(
-        `/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`
-      );
-      // Merge 24h change into existing price data
-      for (const [cgId] of Object.entries(COIN_MAP)) {
-        if (cgData[cgId]?.usd_24h_change !== undefined) {
-          if (data[cgId]) data[cgId].usd_24h_change = cgData[cgId].usd_24h_change;
-        }
-      }
-    } catch {
-      // 24h change unavailable — prices still served from rateCache
-    }
-
     priceCache.set("prices", data);
     lastGoodPrices = data;
-    console.log("[prices] Cache refreshed");
-
   } catch (err) {
-    console.error("[prices] Background refresh failed:", err.message);
+    console.error("[prices] Refresh failed:", err.message);
   }
 }
 
 async function refreshMovers() {
   try {
-    //  Always fetch ALL coins from CoinGecko markets for full data + 24h change
-    const ids  = Object.keys(MOVER_MAP).join(",");
-    const data = await cgFetch(
-      `/coins/markets?vs_currency=usd&ids=${ids}` +
-      `&order=market_cap_desc&per_page=${Object.keys(MOVER_MAP).length}&page=1` +
-      `&sparkline=false&price_change_percentage=24h`
-    );
+    // Built from the shared live-price cache (Binance) — no extra API call
+    const tickers = getCachedTickers();
+    if (!tickers?.BTC) throw new Error("No live prices yet");
 
-    if (!Array.isArray(data) || data.length === 0) {
-      throw new Error("CoinGecko returned empty movers data");
-    }
-
-    const movers = data
-      .map((c) => ({
-        id:        c.id,
-        symbol:    c.symbol?.toUpperCase(),
-        name:      c.name,
-        image:     c.image,
-        price:     c.current_price,
-        change24h: c.price_change_percentage_24h ?? 0,
-        volume:    c.total_volume,
-      }))
-      .filter((c) => c.price > 0)
+    const movers = Object.entries(MOVER_MAP)
+      .map(([cgId, meta]) => {
+        const t = tickers[meta.symbol];
+        if (!t?.price) return null;
+        return {
+          id: cgId,
+          symbol: meta.symbol,
+          name: meta.name,
+          image: meta.image,
+          price: t.price,
+          change24h: t.change24h,
+          volume: t.volume,
+        };
+      })
+      .filter(Boolean)
       .sort((a, b) => Math.abs(b.change24h) - Math.abs(a.change24h));
 
-    moversCache.set("movers", movers);
-    lastGoodMovers = movers;
-    console.log(`[movers] Cache refreshed — ${movers.length} coins`);
-
-  } catch (err) {
-    console.error("[movers] Background refresh failed:", err.message);
-
-    //  Fallback — build from rateCache with all MOVER_MAP coins, change24h = 0
-    try {
-      const rates = await getLiveRates();
-      if (!rates) return; // nothing to do
-
-      const movers = Object.entries(MOVER_MAP)
-        .map(([cgId, meta]) => {
-          const price = rates[meta.symbol];
-          if (!price) return null;
-          return {
-            id:        cgId,
-            symbol:    meta.symbol,
-            name:      meta.name,
-            image:     meta.image,
-            price,
-            change24h: 0,
-            volume:    0,
-          };
-        })
-        .filter(Boolean);
-
-      if (movers.length > 0) {
-        moversCache.set("movers", movers);
-        lastGoodMovers = movers;
-        console.log(`[movers] Cache refreshed from rateCache fallback — ${movers.length} coins`);
-      }
-    } catch (fallbackErr) {
-      console.error("[movers] Fallback also failed:", fallbackErr.message);
+    if (movers.length) {
+      moversCache.set("movers", movers);
+      lastGoodMovers = movers;
     }
+  } catch (err) {
+    console.error("[movers] Refresh failed:", err.message);
   }
 }
 
@@ -180,15 +126,14 @@ async function refreshMovers() {
 export function startMarketPolling() {
   console.log("[market] Starting background polling...");
 
-  // Warm all caches immediately on boot
-  refreshRateCache();
-  refreshPrices();
-  refreshMovers();
-
-  // Refresh every 60s — reduces CoinGecko 429s
-  setInterval(refreshRateCache, 60_000);
-  setInterval(refreshPrices,    60_000);
-  setInterval(refreshMovers,    120_000); 
+  // One price fetch per minute (Binance); prices + movers are built from it
+  const tick = async () => {
+    await refreshRateCache();
+    refreshPrices();
+    refreshMovers();
+  };
+  tick(); // warm caches on boot
+  setInterval(tick, 60_000);
 }
 
 // Routes..serve from cache only, always instant 
